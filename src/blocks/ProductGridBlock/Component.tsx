@@ -87,30 +87,6 @@ export default async function ProductGridBlockComponent({ title, showHowToOrder 
           </div>
         </section>
       )}
-
-      {showHowToOrder !== false && (
-        <section className="how-to-order">
-          <h2 className="how-to-order__title">Zo bestel je</h2>
-          <div className="how-to-order__grid">
-            <div className="how-to-order__item">
-              <h3>In de kantine</h3>
-              <p>Kom langs en neem het direct mee.</p>
-              {kantine.length > 0 && (
-                <ul className="how-to-order__times">
-                  {kantine.map((line) => (
-                    <li key={line}>{line}</li>
-                  ))}
-                </ul>
-              )}
-            </div>
-            <div className="how-to-order__item">
-              <h3>Via het formulier</h3>
-              <p>Kies een artikel en vul op de productpagina het formulier in.</p>
-              {settings?.payAndPickup && <p>{settings.payAndPickup}</p>}
-            </div>
-          </div>
-        </section>
-      )}
     </div>
   )
 }
