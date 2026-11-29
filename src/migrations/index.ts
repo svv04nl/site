@@ -24,6 +24,7 @@ import * as migration_20261127_230200_training_times_links from './20261127_2302
 import * as migration_20261127_230300_first_team_training_times from './20261127_230300_first_team_training_times';
 import * as migration_20261128_150000_clubartikelen from './20261128_150000_clubartikelen';
 import * as migration_20261128_160000_clubartikelen_page from './20261128_160000_clubartikelen_page';
+import * as migration_20261129_221500_clubartikelen_compact from './20261129_221500_clubartikelen_compact';
 
 export const migrations = [
   {
@@ -155,5 +156,10 @@ export const migrations = [
     up: migration_20261128_160000_clubartikelen_page.up,
     down: migration_20261128_160000_clubartikelen_page.down,
     name: '20261128_160000_clubartikelen_page',
+  },
+  {
+    up: migration_20261129_221500_clubartikelen_compact.up,
+    down: migration_20261129_221500_clubartikelen_compact.down,
+    name: '20261129_221500_clubartikelen_compact',
   },
 ];
