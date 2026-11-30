@@ -843,7 +843,7 @@ Each block is a `config.ts` (Payload `Block` definition) + `Component.tsx` (rend
 - `ctaBlock` — a single action button (label + URL). Use for "Word vrijwilliger", "Direct aanmelden", etc.
 - `contactBlock` — one or more contact cards by contact ID.
 - `quoteBlock` — centered pull-quote for a policy statement or value the club wants to highlight. Wrap words in `*asterisks*` in the `text` field to render them in the club's accent color (this is a deliberate editorial choice per word, not automatic all-caps detection).
-- `documentDownloadBlock` — a downloadable file card (title, optional description, `file` upload). Opens in a new tab.
+- `documentCardsBlock` — documents as cards, two side by side, with an optional title as section header. Each card is an uploaded `file` or a `url` (e.g. a KNVB page), with a `kind` that sets its label and icon (`DOCUMENT_KINDS`). Used for Reglementen and the spelregels per age group.
 - `addressBlock` — address card with an embedded Google Maps card.
 - `pricingTableBlock`, `taskTableBlock` — tabular data (pricing tiers, volunteer tasks).
 - `qrCodeBlock`, `appStoreButtonsBlock` — small utility blocks for the app pages.
@@ -856,7 +856,7 @@ Each block is a `config.ts` (Payload `Block` definition) + `Component.tsx` (rend
 
 - `teamDirectoryBlock` — "wie is wie" cards per function or commission (title, names, optional linked `contacts` doc or role email). A linked contact supplies phone and email; people without a contact record only get a name (no private phone numbers on the site). Styles in `styles/pages/_board.scss`; the email link rule is shared in `src/lib/contact-links.ts`.
 
-All the centered "card" blocks (`quoteBlock`, `documentDownloadBlock`, `addressBlock`, `contact-person-card`) share one width via `$content-block-width` in `src/app/(frontend)/styles/_variables.scss` — change that one variable rather than each block's own `max-width`.
+All the centered "card" blocks (`quoteBlock`, `addressBlock`, `contact-person-card`) share one width via `$content-block-width` in `src/app/(frontend)/styles/_variables.scss` — change that one variable rather than each block's own `max-width`.
 
 ## Resources
 

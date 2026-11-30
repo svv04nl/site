@@ -19,6 +19,7 @@ import * as migration_20261127_190042_pages_audience from './20261127_190042_pag
 import * as migration_20261127_190100_pages_to_audiences from './20261127_190100_pages_to_audiences';
 import * as migration_20261130_170000_membership_fees from './20261130_170000_membership_fees';
 import * as migration_20261130_171000_lidmaatschap_page from './20261130_171000_lidmaatschap_page';
+import * as migration_20261130_190000_document_cards from './20261130_190000_document_cards';
 import * as migration_20261130_190000_jongste_jeugd_page from './20261130_190000_jongste_jeugd_page';
 
 export const migrations = [
@@ -126,6 +127,11 @@ export const migrations = [
     up: migration_20261130_171000_lidmaatschap_page.up,
     down: migration_20261130_171000_lidmaatschap_page.down,
     name: '20261130_171000_lidmaatschap_page',
+  },
+  {
+    up: migration_20261130_190000_document_cards.up,
+    down: migration_20261130_190000_document_cards.down,
+    name: '20261130_190000_document_cards',
   },
   {
     up: migration_20261130_190000_jongste_jeugd_page.up,
