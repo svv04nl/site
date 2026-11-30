@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: Props) {
   return page ? { title: `SVV'04 - ${page.title}` } : {}
 }
 
-/** A page of one audience, e.g. /ouders/jongste-jeugd: breadcrumb and sidebar of that audience. */
+/** A page of one audience, e.g. /ouders/jongste-jeugd: breadcrumb of that audience, full width (no sidebar). */
 export default async function AudiencePage({ params }: Props) {
   const { slug, path } = await params
   const audience = await getAudience(slug)
@@ -51,6 +51,7 @@ export default async function AudiencePage({ params }: Props) {
       sectionHref={`/${audience.slug}`}
       content={page.content}
       slug={leafSlug}
+      showSubpageMenu={false}
     />
   )
 }
