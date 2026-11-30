@@ -7,6 +7,7 @@ export type ContactFormOption = {
   label: string
   value: string
   name: string
+  role: string
   phone?: string | null
   email?: string | null
 }
@@ -100,8 +101,8 @@ export default function ContactForm({ afdelingen, defaultAfdeling }: Props) {
 
       {selected && (
         <div className="contact-form-selected-person">
-          <div className="contact-person-name">{selected.label}</div>
-          <div className="contact-person-role">{selected.name}</div>
+          <div className="contact-person-name">{selected.name}</div>
+          <div className="contact-person-role">{selected.role}</div>
           {selected.phone && (
             <div className="contact-info-row">
               <PhoneIcon />

@@ -13,7 +13,7 @@ export const roleKey = (role: ContactRole) => role.slug || role.title
 /**
  * A contact as the app shows it. `role` picks one of the person's functions (default: the first).
  * Phone and e-mail are what the contact record holds, and the site shows the same on /contact.
- * `whatsapp` is left out: the contact record has no consent field for it yet.
+ * `whatsapp` follows the contact's own checkbox, only with a valid number.
  */
 export function toContact(contact: Contact, role?: ContactRole): ContactDto {
   const shownRole = role ?? contact.roles?.[0]
@@ -25,6 +25,7 @@ export function toContact(contact: Contact, role?: ContactRole): ContactDto {
     ...(photo ? { photo } : {}),
     ...(phone ? { phone } : {}),
     ...(contact.email ? { email: contact.email } : {}),
+    ...(contact.whatsapp && phone ? { whatsapp: true } : {}),
   }
 }
 
