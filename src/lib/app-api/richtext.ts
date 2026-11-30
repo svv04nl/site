@@ -317,6 +317,7 @@ function blockOf(node: LexNode, ctx: RichTextContext): BlockDto[] {
         .flatMap((c) => [
           { type: 'heading' as const, level: 3 as const, text: c.title },
           { type: 'paragraph' as const, children: [{ text: c.text }] },
+          ...contactOf(c.contact),
         ])
     case 'pathwayBlock': {
       const steps = ((fields.steps ?? []) as any[]).filter((s) => s.label && s.text)

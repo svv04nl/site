@@ -1,6 +1,6 @@
 import type { Block } from 'payload'
 
-/** Two or three short cards side by side, each a title and a few lines. */
+/** Two or three short cards side by side, each a title, a few lines and optionally a contact. */
 export const InfoCardsBlock: Block = {
   slug: 'infoCardsBlock',
   labels: {
@@ -19,6 +19,13 @@ export const InfoCardsBlock: Block = {
       fields: [
         { name: 'title', type: 'text', label: 'Titel', required: true },
         { name: 'text', type: 'textarea', label: 'Tekst', required: true },
+        {
+          name: 'contact',
+          type: 'relationship',
+          relationTo: 'contacts',
+          label: 'Contactpersoon (optioneel)',
+          admin: { description: 'Komt als contactkaart onder de tekst.' },
+        },
       ],
     },
   ],
