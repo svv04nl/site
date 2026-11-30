@@ -1,10 +1,11 @@
 import React from 'react'
 import Link from 'next/link'
 import type { Contact } from '@/payload-types'
-import { PersonIcon, PhoneIcon, EmailIcon } from './ContactIcons'
+import { toE164 } from '@/lib/app-api/format'
+import { PersonIcon, PhoneIcon, EmailIcon, WhatsAppIcon } from './ContactIcons'
 
 type Props = {
-  contact: Pick<Contact, 'name' | 'roles' | 'phone' | 'email'>
+  contact: Pick<Contact, 'name' | 'roles' | 'phone' | 'email'> & Partial<Pick<Contact, 'whatsapp'>>
   /** Link het e-mailadres naar het contactformulier met dit contact voorgeselecteerd, in plaats van een mailto-link. */
   linkEmailToContactForm?: boolean
   /** 'card' = compacte, horizontale kaart (ContactBlock). 'stack' = verticale lijst (contactpagina). */
@@ -20,6 +21,7 @@ export function ContactPerson({ contact, linkEmailToContactForm, layout = 'stack
   const emailHref = linkEmailToContactForm
     ? `/contact?afdeling=${encodeURIComponent(primaryRoleSlug || contact.name)}`
     : `mailto:${contact.email}`
+  const whatsapp = contact.whatsapp ? toE164(contact.phone) : undefined
 
   if (layout === 'card') {
     return (
@@ -68,6 +70,18 @@ export function ContactPerson({ contact, linkEmailToContactForm, layout = 'stack
           <a href={emailHref}>{contact.email}</a>
         </div>
       )}
+      {whatsapp && (
+        <a
+          href={`https://wa.me/${whatsapp.slice(1)}`}
+          className="btn btn--whatsapp btn--block contact-whatsapp"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <WhatsAppIcon />
+          Stuur een WhatsApp
+        </a>
+      )}
     </div>
   )
 }
+
