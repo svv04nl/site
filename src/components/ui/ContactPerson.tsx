@@ -84,4 +84,3 @@ export function ContactPerson({ contact, linkEmailToContactForm, layout = 'stack
     </div>
   )
 }
-
