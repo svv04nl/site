@@ -6,6 +6,7 @@ import { SITE_URL } from '@/lib/app-api/config'
 import { appRouteWithParams, notFound, slugParam, TTL } from '@/lib/app-api/http'
 import { anchorsOf, lexicalToBlocks, markdownToBlocks } from '@/lib/app-api/richtext'
 import { resolvePagePath } from '@/lib/pages'
+import { findMembershipFees, hasBlock } from '@/lib/membership'
 
 export const dynamic = 'force-dynamic'
 
@@ -48,7 +49,10 @@ export const GET = appRouteWithParams<{ slug: string }>(TTL.content, async (_req
   }
 
   const webUrl = `${SITE_URL}${await resolvePagePath(payload, page)}`
-  const content = lexicalToBlocks(page.content, { webUrl })
+  const membershipFees = hasBlock(page.content, 'membershipBlock')
+    ? await findMembershipFees()
+    : null
+  const content = lexicalToBlocks(page.content, { webUrl, membershipFees })
   return {
     slug: page.slug,
     title: page.title,

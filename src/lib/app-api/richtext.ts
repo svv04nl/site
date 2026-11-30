@@ -1,4 +1,4 @@
-import type { Contact } from '@/payload-types'
+import type { Contact, MembershipFee } from '@/payload-types'
 import { toContact } from '@/lib/app-api/contacts'
 import { slugify } from '@/lib/app-api/format'
 import { hrefToTarget, linkToHref, screenTarget } from '@/lib/app-api/links'
@@ -13,6 +13,8 @@ type LexNode = { type?: string; children?: LexNode[]; [key: string]: any }
 export type RichTextContext = {
   /** Page on the website, for blocks the app cannot show ("Bekijk op de website"). */
   webUrl?: string
+  /** The global "Contributie", for the lidmaatschap block (it only points at the fees). */
+  membershipFees?: MembershipFee | null
 }
 
 // Lexical text format bit flags.
@@ -139,6 +141,77 @@ function pricingTable(fields: any): BlockDto {
   }
 }
 
+const paragraphOf = (text: string): BlockDto => ({ type: 'paragraph', children: [{ text }] })
+
+const contactOf = (value: unknown): BlockDto[] =>
+  value && typeof value === 'object'
+    ? [{ type: 'contact', contact: toContact(value as Contact) }]
+    : []
+
+/** The lidmaatschap block as plain blocks: every group one after the other, with its fees. */
+function membershipBlocks(fields: any, ctx: RichTextContext): BlockDto[] {
+  const out: BlockDto[] = []
+  const intro = fields.intro ?? {}
+  if (intro.title) {
+    out.push({ type: 'heading', level: 3, text: String(intro.title).replace(/\*/g, '') })
+  }
+  if (intro.text) {
+    out.push(paragraphOf(intro.text))
+  }
+  if (intro.signupUrl) {
+    const title = intro.signupLabel || 'Direct aanmelden'
+    out.push({ type: 'cta', title, action: linkToHref(title, intro.signupUrl) })
+  }
+  for (const group of (fields.groups ?? []) as any[]) {
+    if (!group.label) {
+      continue
+    }
+    out.push({ type: 'heading', level: 3, text: group.label })
+    if (group.info) {
+      out.push(paragraphOf(group.info))
+    }
+    const steps = ((group.steps ?? []) as any[]).map((s) => s.text).filter(Boolean)
+    if (steps.length) {
+      out.push({ type: 'list', ordered: true, items: steps.map((text: string) => [{ text }]) })
+    }
+    const rows = (ctx.membershipFees?.rows ?? []).filter((row) => row.target === group.target)
+    if (rows.length) {
+      out.push({
+        ...pricingTable({ rows }),
+        title: `Contributie ${String(group.label).toLowerCase()}`,
+        ...(ctx.membershipFees?.season ? { season: ctx.membershipFees.season } : {}),
+      } as BlockDto)
+    }
+    if (group.ctaLabel && group.ctaUrl) {
+      out.push({
+        type: 'cta',
+        title: group.ctaLabel,
+        action: linkToHref(group.ctaLabel, group.ctaUrl),
+      })
+    }
+    out.push(...contactOf(group.contact))
+  }
+  if (ctx.membershipFees?.note) {
+    out.push(paragraphOf(ctx.membershipFees.note))
+  }
+  const volunteer = fields.volunteer ?? {}
+  if (volunteer.text) {
+    out.push({ type: 'heading', level: 3, text: volunteer.title || 'Vrijwilligerswerk' })
+    out.push(paragraphOf(volunteer.text))
+    if (volunteer.url) {
+      const title = volunteer.linkLabel || 'Bekijk de mogelijkheden'
+      out.push({ type: 'cta', title, action: linkToHref(title, volunteer.url) })
+    }
+  }
+  const cancel = fields.cancel ?? {}
+  if (cancel.text) {
+    out.push({ type: 'heading', level: 3, text: cancel.title || 'Opzeggen' })
+    out.push(paragraphOf(cancel.text))
+    out.push(...contactOf(cancel.contact))
+  }
+  return out
+}
+
 function blockOf(node: LexNode, ctx: RichTextContext): BlockDto[] {
   const fields = node.fields ?? {}
   switch (fields.blockType) {
@@ -189,6 +262,8 @@ function blockOf(node: LexNode, ctx: RichTextContext): BlockDto[] {
       ]
     case 'pricingTableBlock':
       return [pricingTable(fields)]
+    case 'membershipBlock':
+      return membershipBlocks(fields, ctx)
     case 'appStoreButtonsBlock':
       return [{ type: 'appStoreButtons', app: 'voetbalnl' }]
     case 'galleryBlock':
