@@ -13,18 +13,58 @@ import { MigrateUpArgs, MigrateDownArgs, sql } from '@payloadcms/db-postgres'
 
 const STANNO_URL = 'https://clubs.stanno.com/nl/svv-04/clubcollectie'
 
-const PRODUCTS: { name: string; slug: string; price: number; summary: string | null; match: string }[] = [
+const PRODUCTS: {
+  name: string
+  slug: string
+  price: number
+  summary: string
+  description: string
+  match: string
+}[] = [
   {
     name: 'Dubbelzijdige supportersjaal',
     slug: 'supportersjaal',
     price: 10,
     summary: 'Dubbelzijdig jacquard gebreid, circa 130 x 17 cm',
+    description:
+      "Langs de lijn bij SVV'04? Met deze sjaal laat je zien voor wie je bent.\n\nDe sjaal is dubbelzijdig jacquard gebreid. Er staat SVV'04 op, met aan weerszijden het clublogo. Hij is circa 130 x 17 cm.",
     match: '%supporter%sjaal%',
   },
-  { name: 'Dubbelzijdige autosjaal', slug: 'autosjaal', price: 7.5, summary: null, match: '%autosjaal%' },
-  { name: 'Muts met geborduurd logo', slug: 'muts', price: 10, summary: null, match: '%muts%' },
-  { name: 'Pet met geborduurd logo', slug: 'pet', price: 10, summary: null, match: 'pet%' },
-  { name: 'Mini kits', slug: 'mini-kits', price: 7.5, summary: null, match: '%mini%kit%' },
+  {
+    name: 'Dubbelzijdige autosjaal',
+    slug: 'autosjaal',
+    price: 7.5,
+    summary: 'Dubbelzijdig, voor in de auto',
+    description:
+      "Laat ook onderweg zien dat je voor SVV'04 bent. Hang de sjaal in de auto, zodat iedereen het ziet.\n\nDe autosjaal is dubbelzijdig, dus hij is van twee kanten te zien.",
+    match: '%autosjaal%',
+  },
+  {
+    name: 'Muts met geborduurd logo',
+    slug: 'muts',
+    price: 10,
+    summary: 'Met geborduurd clublogo',
+    description:
+      "Warm langs de lijn op koude wedstrijddagen. De muts heeft het clublogo van SVV'04 erop geborduurd.",
+    match: '%muts%',
+  },
+  {
+    name: 'Pet met geborduurd logo',
+    slug: 'pet',
+    price: 10,
+    summary: 'Met geborduurd clublogo',
+    description:
+      "Voor zonnige wedstrijddagen en toernooien. De pet heeft het clublogo van SVV'04 erop geborduurd.",
+    match: 'pet%',
+  },
+  {
+    name: 'Mini kits',
+    slug: 'mini-kits',
+    price: 7.5,
+    summary: "Het SVV'04-tenue in het klein",
+    description: "Een mini-uitvoering van het tenue van SVV'04. Leuk als cadeautje voor een echte supporter.",
+    match: '%mini%kit%',
+  },
 ]
 
 type Node = Record<string, unknown>
@@ -182,8 +222,8 @@ export async function up({ db }: MigrateUpArgs): Promise<void> {
       continue
     }
     await db.execute(sql`
-      INSERT INTO "products" ("name", "slug", "price", "summary", "in_kantine", "via_form", "updated_at", "created_at")
-      VALUES (${p.name}, ${p.slug}, ${p.price}, ${p.summary}, false, true, now(), now());`)
+      INSERT INTO "products" ("name", "slug", "price", "summary", "description", "in_kantine", "via_form", "updated_at", "created_at")
+      VALUES (${p.name}, ${p.slug}, ${p.price}, ${p.summary}, ${p.description}, false, true, now(), now());`)
   }
 
   const { rows: settings } = await db.execute(sql`SELECT "id" FROM "shop_settings" LIMIT 1;`)
