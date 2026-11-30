@@ -58,7 +58,7 @@ export function ContactPerson({ contact, linkEmailToContactForm, layout = 'stack
         <span className="contact-person-name">{roleLabel || contact.name}</span>
       </div>
       {roleLabel && <p className="contact-person-role">{contact.name}</p>}
-      {contact.phone && (
+      {contact.phone && !whatsapp && (
         <div className="contact-info-row">
           <PhoneIcon />
           <a href={`tel:${contact.phone.replace(/\s/g, '')}`}>{contact.phone}</a>

@@ -60,12 +60,13 @@
 
   .contact-person-name {
     color: var(--color-dark);
-    font-weight: 600;
+    font-size: 1.15rem;
+    font-weight: 700;
   }
 
   .contact-person-role {
     color: #888;
-    font-size: 0.825rem;
+    font-size: 0.875rem;
     margin: 0.1rem 0 0.5rem;
   }
 
@@ -255,7 +256,8 @@
   }
 }
 
-.contact-whatsapp {
+.contact-whatsapp,
+.contact-route {
   margin-top: 0.5rem;
 }
 

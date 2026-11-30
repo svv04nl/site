@@ -8,6 +8,8 @@ import { ContactPerson } from '@/components/ui/ContactPerson'
 import { PhoneIcon, AddressIcon, BankIcon } from '@/components/ui/ContactIcons'
 import type { Contact } from '@/payload-types'
 import { ACCOMMODATIE, BANKRELATIE } from '@/lib/club-info'
+import { toE164 } from '@/lib/app-api/format'
+import { CLUB_ACCOMMODATION } from '@/lib/app-api/config'
 
 export const metadata = { title: "SVV'04 - Contact" }
 
@@ -38,7 +40,9 @@ export default async function ContactPage({ searchParams }: Props) {
           label: `${r.topic} (${r.title})`,
           value: r.slug || r.title,
           name: c.name,
+          role: r.title,
           phone: c.phone,
+          whatsapp: c.whatsapp ? toE164(c.phone) : undefined,
           email: c.email,
         })),
     )
@@ -78,6 +82,16 @@ export default async function ContactPage({ searchParams }: Props) {
         <div className="sidebar-col">
           <div className="sidebar-col__inner">
             <div>
+              {/* Contactpersonen (uit de database) */}
+              {groups.map((group) => (
+                <div key={group.title} className="contact-section">
+                  <h2 className="contact-section-title">{group.title}</h2>
+                  {group.persons.map((person) => (
+                    <ContactPerson key={person.id} contact={person} />
+                  ))}
+                </div>
+              ))}
+
               {/* Accommodatie (statisch) */}
               <div className="contact-section">
                 <h2 className="contact-section-title">{ACCOMMODATIE.title}</h2>
@@ -96,17 +110,15 @@ export default async function ContactPage({ searchParams }: Props) {
                     )}
                   </div>
                 ))}
+                <a
+                  href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(CLUB_ACCOMMODATION.mapsQuery)}`}
+                  className="btn btn--primary btn--block contact-route"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Route
+                </a>
               </div>
-
-              {/* Contactpersonen (uit de database) */}
-              {groups.map((group) => (
-                <div key={group.title} className="contact-section">
-                  <h2 className="contact-section-title">{group.title}</h2>
-                  {group.persons.map((person) => (
-                    <ContactPerson key={person.id} contact={person} />
-                  ))}
-                </div>
-              ))}
 
               {/* Bankrelatie (statisch) */}
               <div className="contact-section">
