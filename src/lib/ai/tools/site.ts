@@ -11,7 +11,6 @@ import { cached } from '@/lib/ai/cache'
 import { stripUi } from '@/lib/ai/tools/ui'
 import { filterTeamsByQuery, sortTeamsByPriority } from '@/lib/team-search'
 import { ACCOMMODATIE, BANKRELATIE } from '@/lib/club-info'
-import { feesToPlainText, findMembershipFees, hasBlock } from '@/lib/membership'
 
 const INDEX_TTL = 5 * 60 * 1000
 const MAX_RESULTS = 8
@@ -34,7 +33,7 @@ type IndexedDoc = {
 export function loadContentIndex(): Promise<IndexedDoc[]> {
   return cached('content-index', INDEX_TTL, async () => {
     const payload = await getPayload({ config })
-    const [pages, audiences, pdfs, fees] = await Promise.all([
+    const [pages, audiences, pdfs] = await Promise.all([
       payload.find({ collection: 'pages', limit: 200, depth: 2, pagination: false }),
       payload.find({ collection: 'audiences', limit: 50, depth: 1, pagination: false }),
       payload.find({
@@ -44,21 +43,13 @@ export function loadContentIndex(): Promise<IndexedDoc[]> {
         depth: 0,
         pagination: false,
       }),
-      findMembershipFees(),
     ])
-    // The fees live in a global; the lidmaatschap block only points at them.
-    const feesText = feesToPlainText(fees)
     return [
       ...pages.docs.map((page) => ({
         type: 'pagina' as const,
         title: page.title,
         url: pageHref(page),
-        text: [
-          richTextToPlainText(page.content),
-          hasBlock(page.content, 'membershipBlock') ? feesText : '',
-        ]
-          .filter(Boolean)
-          .join('\n'),
+        text: richTextToPlainText(page.content),
       })),
       ...audiences.docs.map((audience) => ({
         type: 'doelgroep' as const,

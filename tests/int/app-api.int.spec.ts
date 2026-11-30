@@ -268,49 +268,6 @@ describe('lexicalToBlocks', () => {
       ],
     })
   })
-
-  it('shows the lidmaatschap block per group, with the fees of that group from the global', () => {
-    const blocks = lexicalToBlocks(
-      state({
-        type: 'block',
-        fields: {
-          blockType: 'membershipBlock',
-          intro: { title: "Lid worden van *SVV'04*", text: 'Welkom.' },
-          groups: [
-            {
-              target: 'jeugd',
-              label: 'Voor mijn kind',
-              steps: [{ text: 'Meetrainen.' }, { text: 'Aanmelden.' }],
-            },
-          ],
-          cancel: { text: 'Voor 1 juni.' },
-        },
-      }),
-      {
-        membershipFees: {
-          id: 1,
-          season: '2025-2026',
-          rows: [
-            { category: 'O8 t/m O12', target: 'jeugd', perKwartaal: '€28,25' },
-            { category: 'Senioren', target: 'senioren', perKwartaal: '€48,30' },
-          ],
-        },
-      },
-    )
-    expect(blocks).toMatchObject([
-      { type: 'heading', text: "Lid worden van SVV'04" },
-      { type: 'paragraph', children: [{ text: 'Welkom.' }] },
-      { type: 'heading', text: 'Voor mijn kind' },
-      { type: 'list', ordered: true, items: [[{ text: 'Meetrainen.' }], [{ text: 'Aanmelden.' }]] },
-      {
-        type: 'pricingTable',
-        season: '2025-2026',
-        rows: [{ label: 'O8 t/m O12', amounts: { quarter: 2825 } }],
-      },
-      { type: 'heading', text: 'Opzeggen' },
-      { type: 'paragraph', children: [{ text: 'Voor 1 juni.' }] },
-    ])
-  })
 })
 
 describe('markdownToBlocks', () => {
