@@ -48,6 +48,8 @@
   }
 
   .membership-intro-title {
+    flex: 1 1 auto;
+    min-width: 0;
     color: var(--color-dark);
     font-family: var(--font-heading);
     font-size: 2rem;
@@ -82,7 +84,7 @@
     margin-bottom: 1rem;
 
     &::after {
-      background: linear-gradient(to right, var(--color-primary) 2.5rem, #e6e6e6 2.5rem);
+      background: var(--color-primary);
       content: '';
       display: block;
       height: 2px;
@@ -102,7 +104,7 @@
   }
 
   .membership-head-season {
-    color: var(--color-primary);
+    color: #666;
     font-family: var(--font-heading);
     font-size: 0.85rem;
     font-weight: 700;
@@ -350,6 +352,7 @@
       display: block;
       flex: 0 0 64px;
       height: 64px;
+      order: 1;
       overflow: hidden;
       position: relative;
 
