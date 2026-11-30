@@ -7,7 +7,6 @@ import AppStoreButtonsBlockComponent from '@/blocks/AppStoreButtonsBlock/Compone
 import AddressBlockComponent from '@/blocks/AddressBlock/Component'
 import TaskTableBlockComponent from '@/blocks/TaskTableBlock/Component'
 import QuoteBlockComponent from '@/blocks/QuoteBlock/Component'
-import DocumentDownloadBlockComponent from '@/blocks/DocumentDownloadBlock/Component'
 import DocumentCardsBlockComponent from '@/blocks/DocumentCardsBlock/Component'
 import FactsBlockComponent from '@/blocks/FactsBlock/Component'
 import OptionCardsBlockComponent from '@/blocks/OptionCardsBlock/Component'
@@ -91,13 +90,6 @@ export const cmsJsxConverters: JSXConvertersFunction = (args) => ({
     ),
     teamDirectoryBlock: ({ node }: { node: any }) => (
       <TeamDirectoryBlockComponent units={node.fields.units} />
-    ),
-    documentDownloadBlock: ({ node }: { node: any }) => (
-      <DocumentDownloadBlockComponent
-        title={node.fields.title}
-        description={node.fields.description}
-        file={node.fields.file}
-      />
     ),
     documentCardsBlock: ({ node }: { node: any }) => (
       <DocumentCardsBlockComponent
