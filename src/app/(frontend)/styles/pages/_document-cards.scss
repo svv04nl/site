@@ -8,7 +8,7 @@
     scroll-margin-top: calc(var(--topbar-height) + var(--mainbar-height) + 1rem);
   }
 
-  // Title, label and a rule that runs to the right edge.
+  // Title, label and a red rule that runs to the right edge.
   .document-cards-head {
     align-items: center;
     display: flex;
@@ -16,7 +16,7 @@
     margin-bottom: 1rem;
 
     &::after {
-      background: linear-gradient(to right, var(--color-primary) 2.5rem, #e6e6e6 2.5rem);
+      background: var(--color-primary);
       content: '';
       flex: 1;
       height: 2px;
