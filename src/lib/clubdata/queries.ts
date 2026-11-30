@@ -195,6 +195,25 @@ export const teamResultsQuery = (teamcode: number | null) => ({
   staleTime: STALE_TIME,
 })
 
+/**
+ * The team's own matches still to play (programma by teamcode): unlike the poule lists this
+ * also holds friendlies.
+ */
+export const teamScheduleQuery = (teamcode: number | null) => ({
+  queryKey: ['team-programma', teamcode] as const,
+  queryFn: async () => {
+    const raw = await fetchClubData<RawProgrammaResponse>('programma', {
+      ...CLUB_PROGRAMMA_PARAMS,
+      teamcode: String(teamcode),
+      thuis: 'ja',
+      uit: 'ja',
+    }).catch(() => [] as RawProgrammaResponse)
+    return transformSchedule(raw, CLUB_RELATIECODE, teamcode ?? undefined)
+  },
+  enabled: !!teamcode,
+  staleTime: STALE_TIME,
+})
+
 export const cupResultsQuery = (poulecode: number | undefined) => ({
   queryKey: ['cup-results', poulecode] as const,
   queryFn: async () => {
@@ -297,6 +316,29 @@ export const activiteitenQuery = (aantaldagen = 365, { fresh = false } = {}) => 
       { aantaldagen: String(aantaldagen) },
       { fresh },
     ).catch(() => [] as RawActiviteitenResponse),
+  staleTime: STALE_TIME,
+})
+
+/** How many weeks /programma/uitslagen can show: one at first, then one more per "Meer laden". */
+export const CLUB_RESULTS_WEEKS = 3
+
+/**
+ * Results of the whole club, one week per request so the first one is quick. Week 1 also takes
+ * the current week (up to today); the windows overlap a little, the page drops doubles.
+ */
+export const clubResultsQuery = (filter: 'thuis' | 'uit' | 'alles', week: number) => ({
+  queryKey: ['club-results', filter, week] as const,
+  queryFn: async () => {
+    const raw = await fetchClubData<RawPouleUitslagenResponse>('uitslagen', {
+      ...CLUB_PROGRAMMA_PARAMS,
+      aantalregels: '300',
+      weekoffset: String(-week),
+      aantaldagen: week === 1 ? '15' : '8',
+      thuis: filter !== 'uit' ? 'ja' : 'nee',
+      uit: filter !== 'thuis' ? 'ja' : 'nee',
+    })
+    return transformResults(raw, CLUB_RELATIECODE)
+  },
   staleTime: STALE_TIME,
 })
 
