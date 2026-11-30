@@ -296,13 +296,10 @@
   margin: 0;
 }
 
-// The button next to the Thuis / Uit / Alle wedstrijden switch.
+// The button next to the Thuis / Uit / Alle wedstrijden switch (in .programma-actions).
 .programma-calendar-button {
-  margin-left: auto;
-
   @media screen and (max-width: #{$breakpoint-mobile-lg}) {
-    margin-left: 0;
-    width: 100%;
+    flex: 1 1 0;
   }
 }
 

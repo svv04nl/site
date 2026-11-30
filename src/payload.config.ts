@@ -24,6 +24,8 @@ import { AdFormatsBlock } from './blocks/AdFormatsBlock/config'
 import { BoardMembersBlock } from './blocks/BoardMembersBlock/config'
 import { TeamDirectoryBlock } from './blocks/TeamDirectoryBlock/config'
 import { SectionHeaderBlock } from './blocks/SectionHeaderBlock/config'
+import { MembershipBlock } from './blocks/MembershipBlock/config'
+import { MembershipFees } from './globals/MembershipFees'
 import { Users } from './collections/Users'
 import { Media } from './collections/Media'
 import { Posts } from './collections/Posts'
@@ -107,6 +109,7 @@ export default buildConfig({
     Donations,
     TeamStaff,
   ],
+  globals: [MembershipFees],
   endpoints: [searchEndpoint, messageSubmitEndpoint],
   editor: lexicalEditor({
     features: ({ defaultFeatures }) => [
@@ -153,6 +156,7 @@ export default buildConfig({
           BoardMembersBlock,
           TeamDirectoryBlock,
           SectionHeaderBlock,
+          MembershipBlock,
         ],
       }),
     ],

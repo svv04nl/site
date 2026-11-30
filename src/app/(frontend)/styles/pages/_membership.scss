@@ -1,0 +1,395 @@
+// ─── Lidmaatschap block ───────────────────────────────────────────────────────
+// Intro with Bram, the "voor wie" tabs with steps, fees and contact, then
+// volunteering next to cancelling. The section title uses the same head as the
+// document cards block (uppercase title, red-then-grey rule).
+// Scoped under .static-page-body so it wins over its generic h2/h3/p/ol/a rules.
+
+.static-page-body {
+  .membership {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+    margin: 0 0 2.5rem;
+  }
+
+  // Intro: light grey band, Bram standing on the bottom edge.
+  .membership-intro {
+    align-items: flex-end;
+    background: var(--color-light);
+    border-radius: 12px;
+    display: flex;
+    gap: 1.5rem;
+    overflow: hidden;
+    padding: 2rem 2rem 0;
+  }
+
+  .membership-intro-text {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding-bottom: 2rem;
+
+    p {
+      color: #444;
+      font-size: 1rem;
+      margin: 0 0 1.25rem;
+    }
+  }
+
+  .membership-intro-head {
+    align-items: center;
+    display: flex;
+    gap: 0.75rem;
+    margin: 0 0 0.75rem;
+  }
+
+  // Phone only, see below.
+  .membership-intro-avatar {
+    display: none;
+  }
+
+  .membership-intro-title {
+    flex: 1 1 auto;
+    min-width: 0;
+    color: var(--color-dark);
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    font-weight: 900;
+    line-height: 1.05;
+    margin: 0;
+    text-transform: uppercase;
+
+    span {
+      color: var(--color-primary);
+    }
+  }
+
+  .membership-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .membership-intro-bram {
+    flex: 0 0 170px;
+
+    img {
+      display: block;
+      height: auto;
+      width: 100%;
+    }
+  }
+
+  // Section head: a small label, the title and the red-then-grey rule underneath.
+  .membership-head {
+    margin-bottom: 1rem;
+
+    &::after {
+      background: var(--color-primary);
+      content: '';
+      display: block;
+      height: 2px;
+      margin-top: 0.6rem;
+    }
+  }
+
+  .membership-head-title {
+    color: var(--color-dark);
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    line-height: 1.1;
+    margin: 0;
+    text-transform: uppercase;
+  }
+
+  .membership-head-season {
+    color: #666;
+    font-family: var(--font-heading);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    margin: 0 0 0.2rem;
+    text-transform: uppercase;
+  }
+
+  .membership-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .membership-tab {
+    background: var(--color-white);
+    border: 1px solid #ddd;
+    border-radius: 999px;
+    color: var(--color-dark);
+    cursor: pointer;
+    font: 600 0.9375rem var(--font-body);
+    padding: 0.55rem 1.1rem;
+    transition:
+      border-color 0.15s ease,
+      background-color 0.15s ease;
+
+    &:hover {
+      border-color: var(--color-primary);
+    }
+
+    &--active,
+    &--active:hover {
+      background: var(--color-primary);
+      border-color: var(--color-primary);
+      color: var(--color-white);
+    }
+  }
+
+  // Info on grey on the left, the fees and contact on the right.
+  .membership-panel {
+    border: 1px solid #e6e6e6;
+    border-radius: 12px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    overflow: hidden;
+  }
+
+  .membership-panel-info {
+    background: var(--color-light);
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.5rem;
+
+    h3 {
+      font-family: var(--font-heading);
+      font-size: 1.4rem;
+      font-weight: 800;
+      line-height: 1.1;
+      margin: 0;
+      text-transform: uppercase;
+
+      small {
+        color: #666;
+        display: block;
+        font-family: var(--font-body);
+        font-size: 0.85rem;
+        font-weight: 400;
+        margin-top: 0.2rem;
+        text-transform: none;
+      }
+    }
+
+    p {
+      color: #333;
+      margin: 0;
+    }
+
+    .btn {
+      align-self: flex-start;
+      margin-top: 0.25rem;
+    }
+  }
+
+  .membership-steps {
+    margin: 0 0 0 1.25rem;
+
+    li {
+      margin-bottom: 0.35rem;
+    }
+  }
+
+  .membership-panel-fees {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.5rem;
+  }
+
+  .membership-fees {
+    border: 1px solid #e6e6e6;
+    border-collapse: separate;
+    border-radius: 10px;
+    border-spacing: 0;
+    overflow: hidden;
+    width: 100%;
+
+    th,
+    td {
+      border-top: 1px solid #eee;
+      padding: 0.7rem 0.9rem;
+      text-align: right;
+    }
+
+    thead th {
+      background: var(--color-light);
+      border-top: 0;
+      color: var(--color-dark);
+      font-family: var(--font-heading);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    th:first-child {
+      text-align: left;
+    }
+
+    tbody th {
+      color: var(--color-dark);
+      font-weight: 500;
+    }
+
+    td {
+      color: #555;
+      font-size: 0.875rem;
+    }
+
+    .membership-fees-amount {
+      color: var(--color-dark);
+      font-family: var(--font-heading);
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+  }
+
+  .membership-fees-note {
+    color: #666;
+    font-size: 0.8125rem;
+    margin: 0;
+  }
+
+  .membership-panel-contact {
+    border-top: 1px solid #eee;
+    margin-top: auto;
+    padding-top: 1rem;
+
+    .contact-person-card {
+      max-width: none;
+    }
+  }
+
+  // Volunteering | cancelling.
+  .membership-pair {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .membership-card {
+    border: 1px solid #e6e6e6;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1.25rem 1.5rem;
+
+    h3 {
+      font-family: var(--font-heading);
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin: 0;
+      text-transform: uppercase;
+    }
+
+    p {
+      margin: 0;
+    }
+  }
+
+  .membership-card-link {
+    font-weight: 600;
+    margin-top: auto;
+    padding-top: 0.25rem;
+    text-decoration: none;
+  }
+
+  .membership-card-contact {
+    border-top: 1px solid #eee;
+    color: #555;
+    font-size: 0.875rem;
+    margin-top: auto !important;
+    padding-top: 0.75rem;
+  }
+
+  // Phone: one column, a small Bram next to the title, no tall images.
+  @media screen and (max-width: $breakpoint-medium) {
+    .membership-panel {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media screen and (max-width: $breakpoint-mobile-lg) {
+    .membership {
+      gap: 2rem;
+    }
+
+    .membership-intro {
+      padding: 1.25rem;
+    }
+
+    .membership-intro-text {
+      padding-bottom: 0;
+
+      p {
+        font-size: 0.9375rem;
+        margin-bottom: 1rem;
+      }
+    }
+
+    .membership-intro-title {
+      font-size: 1.6rem;
+    }
+
+    // Bram moves from the bottom corner to a circle next to the title.
+    .membership-intro-bram {
+      display: none;
+    }
+
+    .membership-intro-avatar {
+      background: var(--color-white);
+      border-radius: 50%;
+      display: block;
+      flex: 0 0 64px;
+      height: 64px;
+      order: 1;
+      overflow: hidden;
+      position: relative;
+
+      img {
+        bottom: -6px;
+        height: auto;
+        left: 50%;
+        position: absolute;
+        transform: translateX(-50%);
+        width: 54px;
+      }
+    }
+
+    .membership-actions .btn {
+      padding: 0.7rem 1.1rem;
+    }
+
+    .membership-panel-info,
+    .membership-panel-fees {
+      padding: 1.1rem;
+    }
+
+    .membership-tabs {
+      flex-wrap: nowrap;
+      margin-left: calc(-1 * var(--container-padding));
+      margin-right: calc(-1 * var(--container-padding));
+      overflow-x: auto;
+      padding: 0 var(--container-padding) 0.25rem;
+      scrollbar-width: none;
+    }
+
+    .membership-tab {
+      flex-shrink: 0;
+    }
+
+    .membership-pair {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}
