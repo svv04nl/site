@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useEffect, useId, useRef, useState, useSyncExternalStore } from 'react'
+import React, { useId, useRef, useState, useSyncExternalStore } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import {
@@ -11,6 +11,7 @@ import {
   type DismissedCancellations,
 } from '@/lib/clubdata/cancellation'
 import { useClientValue } from '@/lib/use-client-value'
+import { Popup } from '@/components/ui/Popup'
 
 export type CancelledMatch = {
   matchCode: number
@@ -257,31 +258,6 @@ export function CancellationBannerClient({
     }
   }
 
-  // Popup open: focus on its close button, Escape closes it.
-  useEffect(() => {
-    if (!showPopup) {
-      return
-    }
-    closeRef.current?.focus()
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        closePopup()
-      }
-    }
-    document.addEventListener('keydown', onKey)
-    // The page behind stays still. Scrolling it made the phone's address bar move, and the
-    // popup jumped with it.
-    const html = document.documentElement
-    const previous = [html.style.overflow, document.body.style.overflow]
-    html.style.overflow = 'hidden'
-    document.body.style.overflow = 'hidden'
-    return () => {
-      document.removeEventListener('keydown', onKey)
-      ;[html.style.overflow, document.body.style.overflow] = previous
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [showPopup])
-
   if (matches.length === 0) {
     return null
   }
@@ -389,96 +365,88 @@ function CancellationPopup({
   const groups = groupByTeam(matches)
 
   return (
-    <div className={`cancellation-popup${allCancelled ? ' cancellation-popup--all' : ''}`}>
-      <div className="cancellation-popup-shade" onClick={onClose} aria-hidden="true" />
-      <div
-        className="cancellation-popup-box"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby={titleId}
-      >
-        <div className="cancellation-popup-head">
-          <span className="cancellation-popup-icon" aria-hidden="true">
-            <Icon name="ban" size={20} />
-          </span>
-          <div className="cancellation-popup-heading">
-            {allCancelled && (
-              <span className="cancellation-popup-eyebrow">{allCancelled.dayLong}</span>
-            )}
-            <h2 id={titleId} className="cancellation-popup-title">
-              {title}
-            </h2>
-            {!allCancelled && (
-              <span className="cancellation-popup-intro">
-                {matches.length === 1
-                  ? 'Deze wedstrijd gaat niet door.'
-                  : 'Deze wedstrijden gaan niet door.'}
-              </span>
-            )}
-          </div>
-          <button
-            ref={closeRef}
-            type="button"
-            className="cancellation-popup-close"
-            aria-label="Sluiten"
-            onClick={onClose}
-          >
-            <Icon name="close" size={20} />
-          </button>
-        </div>
-
-        {allCancelled && (
-          <p className="cancellation-popup-intro">
-            {allCancelled.scope === 'alle'
-              ? 'Geen van onze wedstrijden gaat door.'
-              : 'Geen van onze thuiswedstrijden op Sportpark De Kampen gaat door.'}
-          </p>
-        )}
-
-        {/* Above MAX_LISTED matches the list scrolls, so the popup keeps its size. */}
-        <div
-          className={`cancellation-popup-scroll${groups.length > MAX_LISTED ? ' is-scrolling' : ''}`}
-        >
-          <ul className="cancellation-popup-list">
-            {groups.map((g) => {
-              const time = timeRange(g.matches)
-              return (
-                <li key={g.key}>
-                  <Link href={groupHref(g)} onClick={onClose}>
-                    <span className="cancellation-popup-match">
-                      <span className="cancellation-popup-meta">
-                        {(!sameDay || !allCancelled) && `${g.matches[0].day} · `}
-                        {time && <s>{time}</s>}
-                        {` · ${homeAway(g.matches)}`}
-                      </span>
-                      <span>
-                        <GroupTeams g={g} />
-                      </span>
-                    </span>
-                    <Icon name="right" size={16} />
-                  </Link>
-                </li>
-              )
-            })}
-          </ul>
-        </div>
-        {groups.length > MAX_LISTED && (
-          <p className="cancellation-popup-hint">Scroll voor alle {matches.length} wedstrijden</p>
-        )}
-
-        <div className="cancellation-popup-actions">
-          <Link href="/programma" className="btn btn--primary" onClick={onClose}>
-            Bekijk het programma
-          </Link>
+    <Popup titleId={titleId} focusRef={closeRef} onClose={onClose}>
+      <div className="cancellation-popup-head">
+        <span className="cancellation-popup-icon" aria-hidden="true">
+          <Icon name="ban" size={20} />
+        </span>
+        <div className="cancellation-popup-heading">
           {allCancelled && (
-            <button type="button" className="btn cancellation-popup-ok" onClick={onClose}>
-              Begrepen
-            </button>
+            <span className="cancellation-popup-eyebrow">{allCancelled.dayLong}</span>
+          )}
+          <h2 id={titleId} className="cancellation-popup-title">
+            {title}
+          </h2>
+          {!allCancelled && (
+            <span className="cancellation-popup-intro">
+              {matches.length === 1
+                ? 'Deze wedstrijd gaat niet door.'
+                : 'Deze wedstrijden gaan niet door.'}
+            </span>
           )}
         </div>
-
-        <p className="cancellation-popup-note">Tik op een wedstrijd voor meer informatie.</p>
+        <button
+          ref={closeRef}
+          type="button"
+          className="popup-close"
+          aria-label="Sluiten"
+          onClick={onClose}
+        >
+          <Icon name="close" size={20} />
+        </button>
       </div>
-    </div>
+
+      {allCancelled && (
+        <p className="cancellation-popup-intro">
+          {allCancelled.scope === 'alle'
+            ? 'Geen van onze wedstrijden gaat door.'
+            : 'Geen van onze thuiswedstrijden op Sportpark De Kampen gaat door.'}
+        </p>
+      )}
+
+      {/* Above MAX_LISTED matches the list scrolls, so the popup keeps its size. */}
+      <div
+        className={`cancellation-popup-scroll${groups.length > MAX_LISTED ? ' is-scrolling' : ''}`}
+      >
+        <ul className="cancellation-popup-list">
+          {groups.map((g) => {
+            const time = timeRange(g.matches)
+            return (
+              <li key={g.key}>
+                <Link href={groupHref(g)} onClick={onClose}>
+                  <span className="cancellation-popup-match">
+                    <span className="cancellation-popup-meta">
+                      {(!sameDay || !allCancelled) && `${g.matches[0].day} · `}
+                      {time && <s>{time}</s>}
+                      {` · ${homeAway(g.matches)}`}
+                    </span>
+                    <span>
+                      <GroupTeams g={g} />
+                    </span>
+                  </span>
+                  <Icon name="right" size={16} />
+                </Link>
+              </li>
+            )
+          })}
+        </ul>
+      </div>
+      {groups.length > MAX_LISTED && (
+        <p className="cancellation-popup-hint">Scroll voor alle {matches.length} wedstrijden</p>
+      )}
+
+      <div className="cancellation-popup-actions">
+        <Link href="/programma" className="btn btn--primary" onClick={onClose}>
+          Bekijk het programma
+        </Link>
+        {allCancelled && (
+          <button type="button" className="btn cancellation-popup-ok" onClick={onClose}>
+            Begrepen
+          </button>
+        )}
+      </div>
+
+      <p className="cancellation-popup-note">Tik op een wedstrijd voor meer informatie.</p>
+    </Popup>
   )
 }

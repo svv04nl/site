@@ -1,0 +1,270 @@
+// ─── Cookies ──────────────────────────────────────────────────────────────────
+// The cookie banner (components/CookieConsent.tsx): a card bottom left on a computer, a sheet
+// from the bottom on a phone. The settings use the shared popup frame (_popup.scss).
+
+.cookie-banner {
+  animation: popup-pop 0.2s ease;
+  background: var(--color-white);
+  border-radius: 8px;
+  bottom: 2rem;
+  box-shadow: 0 20px 50px rgb(0 0 0 / 35%);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  left: 2rem;
+  padding: 1.75rem;
+  position: fixed;
+  width: min(460px, calc(100vw - 4rem));
+  // Above Bram (950), below the popups (1000).
+  z-index: 960;
+
+  @media screen and (max-width: #{$breakpoint-mobile-lg}) {
+    animation-name: popup-slide;
+    border-radius: 16px 16px 0 0;
+    bottom: 0;
+    box-shadow: 0 -12px 40px rgb(0 0 0 / 35%);
+    gap: 0.875rem;
+    left: 0;
+    padding: 1.5rem 1.25rem 1.75rem;
+    width: 100%;
+
+    .cookie-actions {
+      flex-direction: column-reverse;
+    }
+
+    .cookie-settings-link {
+      align-self: center;
+    }
+  }
+}
+
+.cookie-eyebrow {
+  align-items: center;
+  color: var(--color-primary);
+  display: flex;
+  font-family: var(--font-heading);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  gap: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+
+  &::before {
+    background: var(--color-primary);
+    content: '';
+    height: 3px;
+    width: 2rem;
+  }
+}
+
+.cookie-title {
+  font-family: var(--font-heading);
+  font-size: 2.125rem;
+  font-weight: 800;
+  line-height: 1;
+  margin: 0;
+  text-transform: uppercase;
+
+  @media screen and (max-width: #{$breakpoint-mobile-lg}) {
+    font-size: 1.75rem;
+  }
+}
+
+.cookie-text {
+  color: #3d3d3d;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  margin: 0;
+
+  a {
+    color: var(--color-dark);
+    font-weight: 500;
+
+    &:hover {
+      color: var(--color-primary);
+    }
+  }
+}
+
+.cookie-actions {
+  display: flex;
+  gap: 0.75rem;
+
+  .btn {
+    flex: 1;
+    min-height: 3rem;
+  }
+
+  &--three {
+    border-top: 1px solid #e5e5e5;
+    flex-wrap: wrap;
+    margin: 0 -1.5rem;
+    padding: 1.25rem 1.5rem 0;
+
+    .btn {
+      flex: 1 1 9rem;
+    }
+  }
+}
+
+.cookie-settings-link {
+  align-items: center;
+  align-self: flex-start;
+  background: none;
+  border: 0;
+  color: var(--color-dark);
+  cursor: pointer;
+  display: flex;
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+// The settings popup is wider than the cancellation popup: three buttons side by side.
+.cookie-popup .popup-box {
+  max-width: 37.5rem;
+}
+
+.cookie-settings-head {
+  align-items: flex-start;
+  display: flex;
+  justify-content: space-between;
+}
+
+.cookie-settings-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.cookie-categories {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  li {
+    align-items: center;
+    border-top: 1px solid #e5e5e5;
+    display: flex;
+    gap: 1.25rem;
+    padding: 1rem 0;
+  }
+}
+
+.cookie-category {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.cookie-category-label {
+  font-family: var(--font-heading);
+  font-size: 1.1875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.cookie-category-desc {
+  color: #4d4d4d;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.cookie-always {
+  color: #4d4d4d;
+  font-family: var(--font-heading);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+// A 48 x 28 track in a 60 x 44 tap target.
+.cookie-switch {
+  align-items: center;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  display: flex;
+  flex: none;
+  height: 2.75rem;
+  justify-content: center;
+  padding: 0;
+  width: 3.75rem;
+
+  span {
+    background: #808080;
+    border-radius: 14px;
+    display: block;
+    height: 28px;
+    position: relative;
+    transition: background 0.15s;
+    width: 48px;
+
+    &::after {
+      background: var(--color-white);
+      border-radius: 50%;
+      content: '';
+      height: 22px;
+      left: 3px;
+      position: absolute;
+      top: 3px;
+      transition: left 0.15s;
+      width: 22px;
+    }
+  }
+
+  &[aria-checked='true'] span {
+    background: var(--color-primary);
+
+    &::after {
+      left: 23px;
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-dark);
+    outline-offset: 2px;
+  }
+}
+
+.cookie-reopen {
+  align-items: center;
+  background: var(--color-dark);
+  border: 0;
+  border-radius: 50%;
+  bottom: 1.5rem;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 35%);
+  color: var(--color-white);
+  cursor: pointer;
+  display: flex;
+  height: 3.25rem;
+  justify-content: center;
+  left: 1.5rem;
+  position: fixed;
+  width: 3.25rem;
+  z-index: 900;
+
+  &:hover {
+    background: #333;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cookie-banner {
+    animation: none;
+  }
+}
