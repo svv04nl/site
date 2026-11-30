@@ -3,39 +3,36 @@
 // h2/h3/p/dl/a rules.
 
 .static-page-body {
-  // Photo left, grey "In het kort" panel right; stacked on a phone.
+  // The photo over the full width, the grey "In het kort" panel attached under it.
   .photo-summary {
-    display: grid;
-    gap: 1.25rem;
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
     margin: 0 0 2rem;
-
-    @media screen and (max-width: $breakpoint-medium) {
-      grid-template-columns: minmax(0, 1fr);
-    }
   }
 
   .photo-summary-image {
-    aspect-ratio: 4 / 3;
-    border-radius: 12px;
+    aspect-ratio: 21 / 9;
+    border-radius: 12px 12px 0 0;
     display: block;
-    height: 100%;
+    height: auto;
     object-fit: cover;
     width: 100%;
 
-    @media screen and (max-width: $breakpoint-medium) {
-      aspect-ratio: 16 / 9;
-      height: auto;
+    @media screen and (max-width: $breakpoint-mobile-lg) {
+      aspect-ratio: 16 / 10;
     }
   }
 
   .photo-summary-panel {
     background: var(--color-light);
-    border-radius: 12px;
+    border-radius: 0 0 12px 12px;
     display: flex;
     flex-direction: column;
-    gap: 0.6rem;
-    padding: 1.4rem;
+    gap: 0.75rem;
+    padding: 1.4rem 1.5rem 1.5rem;
+  }
+
+  // Without a photo the panel stands on its own.
+  .photo-summary-panel:first-child {
+    border-radius: 12px;
   }
 
   .photo-summary-head {
@@ -79,15 +76,17 @@
     margin: 0;
   }
 
+  // The facts as white tiles in a row; two per row on a phone.
   .photo-summary-facts {
+    display: grid;
+    gap: 0.6rem;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
     margin: 0;
 
     div {
-      border-top: 1px solid #e0e0e0;
-      display: grid;
-      gap: 0.6rem;
-      grid-template-columns: 6rem minmax(0, 1fr);
-      padding: 0.5rem 0;
+      background: var(--color-white);
+      border-radius: 10px;
+      padding: 0.7rem 0.9rem;
     }
 
     dt {
@@ -95,19 +94,29 @@
       font-size: 0.75rem;
       font-weight: 600;
       letter-spacing: 0.05em;
-      padding-top: 0.2rem;
       text-transform: uppercase;
     }
 
     dd {
       color: var(--color-dark);
-      font-weight: 600;
-      margin: 0;
+      font-family: var(--font-heading);
+      font-size: 1.1rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin: 0.1rem 0 0;
+    }
+
+    @media screen and (max-width: $breakpoint-mobile-lg) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
   .photo-summary-button {
-    margin-top: auto;
+    align-self: flex-start;
+
+    @media screen and (max-width: $breakpoint-mobile-lg) {
+      align-self: stretch;
+    }
   }
 
   // Short cards side by side.
@@ -121,6 +130,8 @@
   .info-card {
     border: 1px solid #e6e6e6;
     border-radius: 12px;
+    display: flex;
+    flex-direction: column;
     padding: 1.1rem 1.25rem;
 
     h3 {
@@ -133,6 +144,16 @@
 
     p {
       margin: 0;
+    }
+  }
+
+  // A contact card at the bottom of an info card, full width of the card.
+  .info-card-contact {
+    margin-top: auto;
+    padding-top: 0.9rem;
+
+    .contact-person-card {
+      max-width: none;
     }
   }
 
