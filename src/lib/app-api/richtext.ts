@@ -163,19 +163,39 @@ function blockOf(node: LexNode, ctx: RichTextContext): BlockDto[] {
     }
     case 'quoteBlock':
       return [{ type: 'quote', text: fields.text }]
-    case 'documentDownloadBlock': {
-      const file = fields.file
-      if (!file || typeof file !== 'object' || !file.url) {
+    case 'documentCardsBlock': {
+      const rows: any[] = Array.isArray(fields.rows) ? fields.rows : []
+      const downloads = rows.flatMap((row) => {
+        const file = row.file && typeof row.file === 'object' ? row.file : null
+        const url = file?.url ?? row.url
+        if (!row.title || !url) {
+          return []
+        }
+        return [
+          {
+            type: 'documentDownload' as const,
+            title: row.title as string,
+            url: url as string,
+            ...(file?.mimeType ? { mimeType: file.mimeType } : {}),
+            ...(file?.filesize ? { sizeBytes: file.filesize } : {}),
+          },
+        ]
+      })
+      if (downloads.length === 0) {
         return []
       }
       return [
-        {
-          type: 'documentDownload',
-          title: fields.title,
-          url: file.url,
-          ...(file.mimeType ? { mimeType: file.mimeType } : {}),
-          ...(file.filesize ? { sizeBytes: file.filesize } : {}),
-        },
+        ...(fields.title
+          ? [
+              {
+                type: 'heading' as const,
+                level: 2 as const,
+                id: slugify(fields.title),
+                text: fields.title as string,
+              },
+            ]
+          : []),
+        ...downloads,
       ]
     }
     case 'addressBlock':

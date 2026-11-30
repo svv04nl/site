@@ -15,7 +15,6 @@ import { AppStoreButtonsBlock } from './blocks/AppStoreButtonsBlock/config'
 import { AddressBlock } from './blocks/AddressBlock/config'
 import { TaskTableBlock } from './blocks/TaskTableBlock/config'
 import { QuoteBlock } from './blocks/QuoteBlock/config'
-import { DocumentDownloadBlock } from './blocks/DocumentDownloadBlock/config'
 import { DocumentCardsBlock } from './blocks/DocumentCardsBlock/config'
 import { GalleryBlock } from './blocks/GalleryBlock/config'
 import { FactsBlock } from './blocks/FactsBlock/config'
@@ -145,7 +144,6 @@ export default buildConfig({
           AddressBlock,
           TaskTableBlock,
           QuoteBlock,
-          DocumentDownloadBlock,
           DocumentCardsBlock,
           GalleryBlock,
           FactsBlock,

@@ -112,6 +112,7 @@
     width: 2.75rem;
   }
 
+  .document-card--club .document-card-icon,
   .document-card--game .document-card-icon {
     background: var(--color-primary);
     color: var(--color-white);
@@ -134,6 +135,7 @@
     text-transform: uppercase;
   }
 
+  .document-card--club .document-card-kind,
   .document-card--game .document-card-kind {
     color: var(--color-primary);
   }
