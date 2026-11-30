@@ -4,11 +4,12 @@ import React from 'react'
 import Link from 'next/link'
 import { SetBreadcrumb } from '@/components/BreadcrumbContext'
 import { SectionHeader } from '@/components/ui/SectionHeader'
-import { DAY_LABELS, DAY_ORDER, sortTrainings, timeRange } from '@/lib/trainings'
+import { DAY_LABELS, sortTrainings, timeRange } from '@/lib/trainings'
 
 export const metadata = { title: "SVV'04 - Trainingstijden" }
 
-// All training times per day, from the teams in the CMS (Teams.trainings).
+// All training times per team, from the teams in the CMS (Teams.trainings): seniors first, then
+// youth, each team as a card with its days, times and fields.
 export default async function TrainingTimesPage() {
   const payload = await getPayload({ config })
   const { docs: teams } = await payload.find({
@@ -17,31 +18,17 @@ export default async function TrainingTimesPage() {
     sort: 'order',
     limit: 200,
     depth: 0,
-    select: { name: true, slug: true, trainings: true },
+    select: { name: true, slug: true, type: true, trainings: true },
   })
 
-  const rows = sortTrainings(
-    teams.flatMap((team) =>
-      (team.trainings ?? []).map((t) => ({ ...t, teamName: team.name, teamSlug: team.slug })),
-    ),
-  )
-  // Teams that train together (same group, day, time and field) share one line.
-  const lines = new Map<
-    string,
-    { row: (typeof rows)[number]; teams: { name: string; slug: string }[] }
-  >()
-  for (const r of rows) {
-    const key = r.group
-      ? [r.group, r.day, r.startTime, r.endTime, r.field].join('|')
-      : `${r.teamSlug}|${r.id ?? r.day + r.startTime}`
-    const line = lines.get(key) ?? { row: r, teams: [] }
-    line.teams.push({ name: r.teamName, slug: r.teamSlug })
-    lines.set(key, line)
-  }
-  const days = DAY_ORDER.map((day) => ({
-    day,
-    lines: [...lines.values()].filter((l) => l.row.day === day),
-  })).filter((d) => d.lines.length > 0)
+  const withTimes = teams
+    .map((team) => ({ ...team, trainings: sortTrainings(team.trainings ?? []) }))
+    .filter((team) => team.trainings.length > 0)
+  const groups = [
+    { title: 'Senioren', teams: withTimes.filter((t) => t.type === 'senior') },
+    { title: 'Jeugd', teams: withTimes.filter((t) => t.type === 'youth') },
+    { title: 'Overig', teams: withTimes.filter((t) => t.type !== 'senior' && t.type !== 'youth') },
+  ].filter((g) => g.teams.length > 0)
 
   return (
     <main className="page">
@@ -59,44 +46,38 @@ export default async function TrainingTimesPage() {
           groepsapp van je team.
         </p>
 
-        {days.length === 0 ? (
+        {groups.length === 0 ? (
           <p className="training-times__empty">De trainingstijden staan er nog niet in.</p>
         ) : (
-          <div className="training-times">
-            {days.map(({ day, lines: dayLines }) => (
-              <section key={day} className="training-times__day card">
-                <h2 className="sidebar-section-title">{DAY_LABELS[day]}</h2>
-                <ul className="training-times__list">
-                  {dayLines.map(({ row: r, teams: lineTeams }) => (
-                    <li
-                      key={`${r.teamSlug}-${r.id ?? r.startTime}`}
-                      className="training-times__row"
-                    >
-                      <span className="training-times__time">{timeRange(r)}</span>
-                      {r.group ? (
-                        <span className="training-times__team">
-                          {r.group}
-                          <span className="training-times__members">
-                            {lineTeams.map((t, i) => (
-                              <React.Fragment key={t.slug}>
-                                {i > 0 && ', '}
-                                <Link href={`/teams/${t.slug}`}>{t.name}</Link>
-                              </React.Fragment>
-                            ))}
-                          </span>
-                        </span>
-                      ) : (
-                        <Link href={`/teams/${r.teamSlug}`} className="training-times__team">
-                          {r.teamName}
-                        </Link>
-                      )}
-                      {r.field && <span className="training-times__field">{r.field}</span>}
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            ))}
-          </div>
+          groups.map((group) => (
+            <section key={group.title} className="training-times__group">
+              <h2 className="training-times__group-title">{group.title}</h2>
+              <div className="training-times">
+                {group.teams.map((team) => (
+                  <section key={team.slug} className="training-times__team-card card">
+                    <h3 className="training-times__team-name">
+                      <Link href={`/teams/${team.slug}`}>{team.name}</Link>
+                    </h3>
+                    <ul className="training-times__list">
+                      {team.trainings.map((t, i) => (
+                        <li key={t.id ?? i} className="training-times__row">
+                          <span className="training-times__day-name">{DAY_LABELS[t.day]}</span>
+                          <span className="training-times__time">{timeRange(t)}</span>
+                          {(t.field || t.group) && (
+                            <span className="training-times__field">
+                              {[t.field, t.group && `samen met ${t.group.toLowerCase()}`]
+                                .filter(Boolean)
+                                .join(' · ')}
+                            </span>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                ))}
+              </div>
+            </section>
+          ))
         )}
       </div>
     </main>
