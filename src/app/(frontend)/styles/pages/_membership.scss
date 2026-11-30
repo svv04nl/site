@@ -35,13 +35,25 @@
     }
   }
 
+  .membership-intro-head {
+    align-items: center;
+    display: flex;
+    gap: 0.75rem;
+    margin: 0 0 0.75rem;
+  }
+
+  // Phone only, see below.
+  .membership-intro-avatar {
+    display: none;
+  }
+
   .membership-intro-title {
     color: var(--color-dark);
     font-family: var(--font-heading);
     font-size: 2rem;
     font-weight: 900;
     line-height: 1.05;
-    margin: 0 0 0.75rem;
+    margin: 0;
     text-transform: uppercase;
 
     span {
@@ -65,21 +77,16 @@
     }
   }
 
-  // Section head, as .document-cards-head.
+  // Section head: a small label, the title and the red-then-grey rule underneath.
   .membership-head {
-    align-items: center;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 0.75rem;
     margin-bottom: 1rem;
 
     &::after {
       background: linear-gradient(to right, var(--color-primary) 2.5rem, #e6e6e6 2.5rem);
       content: '';
-      flex: 1;
+      display: block;
       height: 2px;
-      min-width: 2.5rem;
-      order: 1;
+      margin-top: 0.6rem;
     }
   }
 
@@ -95,9 +102,13 @@
   }
 
   .membership-head-season {
-    color: #666;
+    color: var(--color-primary);
+    font-family: var(--font-heading);
     font-size: 0.85rem;
-    order: 2;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    margin: 0 0 0.2rem;
+    text-transform: uppercase;
   }
 
   .membership-tabs {
@@ -312,12 +323,11 @@
     }
 
     .membership-intro {
-      padding: 1.25rem 1.25rem 0;
-      gap: 0.75rem;
+      padding: 1.25rem;
     }
 
     .membership-intro-text {
-      padding-bottom: 1.25rem;
+      padding-bottom: 0;
 
       p {
         font-size: 0.9375rem;
@@ -329,9 +339,28 @@
       font-size: 1.6rem;
     }
 
+    // Bram moves from the bottom corner to a circle next to the title.
     .membership-intro-bram {
-      align-self: flex-end;
-      flex-basis: 84px;
+      display: none;
+    }
+
+    .membership-intro-avatar {
+      background: var(--color-white);
+      border-radius: 50%;
+      display: block;
+      flex: 0 0 64px;
+      height: 64px;
+      overflow: hidden;
+      position: relative;
+
+      img {
+        bottom: -6px;
+        height: auto;
+        left: 50%;
+        position: absolute;
+        transform: translateX(-50%);
+        width: 54px;
+      }
     }
 
     .membership-actions .btn {

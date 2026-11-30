@@ -102,7 +102,14 @@ export default async function MembershipBlockComponent({
       {intro?.title && (
         <section className="membership-intro">
           <div className="membership-intro-text">
-            <h2 className="membership-intro-title">{renderTitle(intro.title)}</h2>
+            <div className="membership-intro-head">
+              {/* Phone only: Bram in a circle next to the title. */}
+              <span className="membership-intro-avatar" aria-hidden="true">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/bram/bram-bal.webp" alt="" width={300} height={372} loading="lazy" />
+              </span>
+              <h2 className="membership-intro-title">{renderTitle(intro.title)}</h2>
+            </div>
             {intro.text && <p>{intro.text}</p>}
             {(intro.signupUrl || intro.trialUrl) && (
               <div className="membership-actions">
@@ -137,10 +144,12 @@ export default async function MembershipBlockComponent({
       {chooserGroups.length > 0 && (
         <section className="membership-choice">
           <div className="membership-head">
+            {fees?.season && (
+              <p className="membership-head-season">Contributie seizoen {fees.season}</p>
+            )}
             <h2 className="membership-head-title">
               {choiceTitle || 'Voor wie is het lidmaatschap?'}
             </h2>
-            {fees?.season && <span className="membership-head-season">Seizoen {fees.season}</span>}
           </div>
           <MembershipChooser groups={chooserGroups} note={fees?.note ?? ''} />
         </section>
