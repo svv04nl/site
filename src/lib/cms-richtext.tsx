@@ -16,6 +16,7 @@ import AdFormatsBlockComponent from '@/blocks/AdFormatsBlock/Component'
 import BoardMembersBlockComponent from '@/blocks/BoardMembersBlock/Component'
 import TeamDirectoryBlockComponent from '@/blocks/TeamDirectoryBlock/Component'
 import SectionHeaderBlockComponent from '@/blocks/SectionHeaderBlock/Component'
+import MembershipBlockComponent from '@/blocks/MembershipBlock/Component'
 import PhotoSummaryBlockComponent from '@/blocks/PhotoSummaryBlock/Component'
 import InfoCardsBlockComponent from '@/blocks/InfoCardsBlock/Component'
 import PathwayBlockComponent from '@/blocks/PathwayBlock/Component'
@@ -68,6 +69,15 @@ export const cmsJsxConverters: JSXConvertersFunction = (args) => ({
         eyebrow={node.fields.eyebrow}
         title={node.fields.title}
         intro={node.fields.intro}
+      />
+    ),
+    membershipBlock: ({ node }: { node: any }) => (
+      <MembershipBlockComponent
+        intro={node.fields.intro}
+        choiceTitle={node.fields.choiceTitle}
+        groups={node.fields.groups}
+        volunteer={node.fields.volunteer}
+        cancel={node.fields.cancel}
       />
     ),
     photoSummaryBlock: ({ node }: { node: any }) => (
