@@ -22,6 +22,9 @@ import * as migration_20261127_230000 from './20261127_230000';
 import * as migration_20261127_230100_training_times from './20261127_230100_training_times';
 import * as migration_20261127_230200_training_times_links from './20261127_230200_training_times_links';
 import * as migration_20261127_230300_first_team_training_times from './20261127_230300_first_team_training_times';
+import * as migration_20261130_170000_membership_fees from './20261130_170000_membership_fees';
+import * as migration_20261130_171000_lidmaatschap_page from './20261130_171000_lidmaatschap_page';
+import * as migration_20261130_190000_document_cards from './20261130_190000_document_cards';
 
 export const migrations = [
   {
@@ -143,5 +146,20 @@ export const migrations = [
     up: migration_20261127_230300_first_team_training_times.up,
     down: migration_20261127_230300_first_team_training_times.down,
     name: '20261127_230300_first_team_training_times',
+  },
+  {
+    up: migration_20261130_170000_membership_fees.up,
+    down: migration_20261130_170000_membership_fees.down,
+    name: '20261130_170000_membership_fees',
+  },
+  {
+    up: migration_20261130_171000_lidmaatschap_page.up,
+    down: migration_20261130_171000_lidmaatschap_page.down,
+    name: '20261130_171000_lidmaatschap_page',
+  },
+  {
+    up: migration_20261130_190000_document_cards.up,
+    down: migration_20261130_190000_document_cards.down,
+    name: '20261130_190000_document_cards',
   },
 ];

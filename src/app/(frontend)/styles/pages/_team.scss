@@ -371,10 +371,24 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  transition:
+    background-color 0.15s ease,
+    transform 0.15s ease;
 
   .match-card {
     border: 0;
     border-radius: 0;
+  }
+
+  // The whole card moves and greys on hover, label and goals included, not only the match.
+  .match-card--clickable:hover {
+    background-color: transparent;
+    transform: none;
+  }
+
+  &:has(.match-card--clickable:hover) {
+    background-color: #fafafa;
+    transform: translateY(-2px);
   }
 }
 
@@ -454,6 +468,32 @@
   .sidebar-section-title {
     margin-top: 0;
   }
+
+  // The section is the card, so what's inside gets no second frame (the sponsor logos are a
+  // .card of their own elsewhere) and the last row no line against the card's edge.
+  .card {
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+
+  .team-staff__row:last-child,
+  .news-sidebar-list li:last-child .news-sidebar-item {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+}
+
+// On the team page the tabs are one framed block, so what's inside gets no second frame (the selection is a
+// .card of its own elsewhere).
+.team-layout .league-section .card {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
 }
 
 // ─── Training times (TeamTrainingsSection, /teams/trainingstijden) ───
