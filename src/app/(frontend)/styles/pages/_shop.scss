@@ -142,8 +142,9 @@
     }
   }
 
+  // Square, like the product photos.
   .product-card__media {
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 1;
     background: var(--color-light);
     display: block;
     overflow: hidden;
