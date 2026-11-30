@@ -10,6 +10,7 @@ import { BreadcrumbProvider } from '@/components/BreadcrumbContext'
 import { AssistantProvider } from '@/components/assistant/AssistantProvider'
 import { isAssistantEnabled } from '@/lib/ai/agent'
 import { WebAnalytics } from '@/components/WebAnalytics'
+import { CookieConsentBanner } from '@/components/CookieConsent'
 import './globals.scss'
 
 export const metadata = {
@@ -44,6 +45,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Footer />
           </AssistantProvider>
         </div>
+        <CookieConsentBanner />
         <WebAnalytics />
       </body>
     </html>

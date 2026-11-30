@@ -1,7 +1,7 @@
 // ─── Afgelastingen ────────────────────────────────────────────────────────────
 // Computer: a yellow bar above the header when Sportlink marks one of our matches as
 // cancelled. Phone: a popup from the bottom instead. When everything is cancelled, a
-// popup in the same style as the calendar popup. Yellow is reserved for this, so it
+// popup (the shared frame in _popup.scss). Yellow is reserved for this, so it
 // stands out from the club colours.
 
 $cancel-yellow: #ffe9a8;
@@ -126,57 +126,7 @@ $cancel-muted: #a35a5a;
   }
 }
 
-// ─── Popup ───────────────────────────────────────────────────────────────────
-// Phone: a sheet from the bottom. Computer (only when everything is cancelled): a window
-// in the middle. Same look as the calendar popup.
-
-.cancellation-popup {
-  align-items: center;
-  display: flex;
-  inset: 0;
-  justify-content: center;
-  padding: 1rem;
-  position: fixed;
-  z-index: 1000;
-
-  @media screen and (max-width: #{$breakpoint-mobile-lg}) {
-    align-items: flex-end;
-    padding: 0;
-  }
-}
-
-.cancellation-popup-shade {
-  animation: cancellation-fade 0.2s ease;
-  touch-action: none;
-  background: rgb(0 0 0 / 45%);
-  inset: 0;
-  position: absolute;
-}
-
-.cancellation-popup-box {
-  animation: cancellation-pop 0.2s ease;
-  background: var(--color-white);
-  border-radius: 16px;
-  box-shadow: 0 20px 50px rgb(0 0 0 / 25%);
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  max-height: calc(100vh - 2rem);
-  max-width: 28rem;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  padding: 1.5rem;
-  position: relative;
-  width: 100%;
-
-  @media screen and (max-width: #{$breakpoint-mobile-lg}) {
-    animation-name: cancellation-slide;
-    border-radius: 18px 18px 0 0;
-    max-height: 85vh;
-    max-width: none;
-    padding: 1.25rem 1.25rem 1.5rem;
-  }
-}
+// ─── Popup content ───────────────────────────────────────────────────────────
 
 .cancellation-popup-head {
   align-items: flex-start;
@@ -225,24 +175,6 @@ $cancel-muted: #a35a5a;
   color: #555;
   font-size: 0.9rem;
   margin: 0;
-}
-
-.cancellation-popup-close {
-  align-items: center;
-  background: none;
-  border: 0;
-  border-radius: 50%;
-  color: var(--color-dark);
-  cursor: pointer;
-  display: flex;
-  flex: none;
-  height: 2.25rem;
-  justify-content: center;
-  width: 2.25rem;
-
-  &:hover {
-    background: #f0f0f0;
-  }
 }
 
 // Above two matches the list scrolls, with a fade at the bottom.
@@ -349,30 +281,4 @@ $cancel-muted: #a35a5a;
   font-size: 0.8rem;
   margin: 0;
   text-align: center;
-}
-
-@keyframes cancellation-fade {
-  from {
-    opacity: 0;
-  }
-}
-
-@keyframes cancellation-pop {
-  from {
-    opacity: 0;
-    transform: scale(0.97);
-  }
-}
-
-@keyframes cancellation-slide {
-  from {
-    transform: translateY(100%);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .cancellation-popup-shade,
-  .cancellation-popup-box {
-    animation: none;
-  }
 }
