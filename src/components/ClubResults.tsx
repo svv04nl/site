@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { useQueries } from '@tanstack/react-query'
 import { groupResultsByDay, type ResultMatch } from '@/lib/clubdata/transform'
 import { CLUB_RESULTS_WEEKS, clubResultsQuery } from '@/lib/clubdata/queries'
-import { ResultCard } from '@/components/team/TeamResultCards'
+import ResultsList from '@/components/ui/ResultsList'
 
 type Filter = 'thuis' | 'uit' | 'alles'
 
@@ -16,7 +16,7 @@ const FILTERS: { value: Filter; label: string }[] = [
 ]
 
 /**
- * /programma/uitslagen: the club's results as result cards, newest day first. The last week
+ * /programma/uitslagen: the club's results in the programme's layout, newest day first. The last week
  * first; "Meer laden" adds a week, up to CLUB_RESULTS_WEEKS.
  */
 export default function ClubResults() {
@@ -82,14 +82,10 @@ export default function ClubResults() {
               <p className="league-empty">Geen uitslagen in deze periode.</p>
             )}
             {dayGroups.map((group) => (
-              <section key={group.dayKey} className="club-results-day">
+              <div key={group.dayKey} className="league-results-day">
                 {group.label && <h2 className="league-day-title">{group.label}</h2>}
-                <div className="club-results-grid">
-                  {group.matches.map((m) => (
-                    <ResultCard key={m.matchCode} m={m} showEvents={false} />
-                  ))}
-                </div>
-              </section>
+                <ResultsList matches={group.matches} />
+              </div>
             ))}
             <div className="club-results-more">
               {weeks < CLUB_RESULTS_WEEKS || moreLoading ? (

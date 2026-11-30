@@ -14,21 +14,7 @@
   margin-bottom: 1.5rem;
 }
 
-// /programma/uitslagen: the result cards of one day side by side, "Meer laden" under them.
-.club-results-day {
-  margin-bottom: 1.75rem;
-}
-
-.club-results-grid {
-  display: grid;
-  gap: 1rem;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-
-  @media screen and (max-width: #{$breakpoint-mobile-lg}) {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
+// /programma/uitslagen: "Meer laden" under the results.
 .club-results-more {
   display: flex;
   justify-content: center;

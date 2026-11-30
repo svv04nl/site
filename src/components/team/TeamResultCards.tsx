@@ -18,8 +18,8 @@ type EventLine = { key: string; name: string; minute: string; red?: boolean }
  * other side counts for us, so it is listed with our goals (and theirs is left out), so the list
  * adds up to the score.
  */
-function useOwnEvents(m: ResultMatch, enabled = true) {
-  const { data } = useQuery({ ...matchEventsQuery(m.matchCode), enabled: enabled && m.isOwn })
+function useOwnEvents(m: ResultMatch) {
+  const { data } = useQuery({ ...matchEventsQuery(m.matchCode), enabled: m.isOwn })
   const ourSide = m.isOwnHome ? 'thuisteam' : 'uitteam'
   const events = data ?? []
   const isOurs = (e: (typeof events)[number]) => (e.teamtype ?? '').toLowerCase() === ourSide
@@ -60,21 +60,9 @@ const KIND_LABEL: Partial<Record<ResultMatch['kind'], string>> = {
   oefen: 'Oefenwedstrijd',
 }
 
-/**
- * One played match as a card, with our goals and cards under it. Also used in the Beker tab and
- * on /programma/uitslagen (there without goals and cards: one request per match is too much
- * for the whole club).
- */
-export function ResultCard({
-  m,
-  showKind = true,
-  showEvents = true,
-}: {
-  m: ResultMatch
-  showKind?: boolean
-  showEvents?: boolean
-}) {
-  const { goals, cards } = useOwnEvents(m, showEvents)
+/** One played match as a card, with our goals and cards under it. Also used in the Beker tab. */
+export function ResultCard({ m, showKind = true }: { m: ResultMatch; showKind?: boolean }) {
+  const { goals, cards } = useOwnEvents(m)
   const kind = showKind ? KIND_LABEL[m.kind] : undefined
 
   return (
