@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useMemo, useState } from 'react'
+import Link from 'next/link'
 import { useClientValue } from '@/lib/use-client-value'
 import { useQuery } from '@tanstack/react-query'
 import {
@@ -70,7 +71,12 @@ export default function ClubSchedule({ range, emptyMessage }: Props) {
             Alle wedstrijden
           </button>
         </div>
-        <ProgramCalendarButton />
+        <div className="programma-actions">
+          <Link href="/programma/uitslagen" className="btn btn--outline-dark">
+            Uitslagen
+          </Link>
+          <ProgramCalendarButton />
+        </div>
       </div>
 
       {isError && (
