@@ -1,6 +1,6 @@
 import type { Block } from 'payload'
 
-/** A photo next to a short text and one button. Used for the Stanno webshop on Clubartikelen. */
+/** A photo next to a short text and one button. Used for the Stanno webshop on the Fanshop page. */
 export const FeatureCardBlock: Block = {
   slug: 'featureCardBlock',
   labels: {

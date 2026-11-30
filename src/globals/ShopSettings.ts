@@ -3,13 +3,13 @@ import type { GlobalConfig } from 'payload'
 /** What every clubartikel shares: the kantine times, who gets the orders, paying and pick-up. */
 export const ShopSettings: GlobalConfig = {
   slug: 'shop-settings',
-  label: 'Clubartikelen: instellingen',
+  label: 'Fanshop: instellingen',
   access: {
     read: () => true,
     update: ({ req: { user } }) => Boolean(user),
   },
   admin: {
-    description: 'Staat op de pagina Clubartikelen (blok "Zo bestel je") en op elke productpagina.',
+    description: 'Staat op de pagina Fanshop (blok "Zo bestel je") en op elke productpagina.',
   },
   fields: [
     {

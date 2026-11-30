@@ -862,7 +862,7 @@ export interface Pupil {
   createdAt: string;
 }
 /**
- * Artikelen die de club zelf verkoopt. Ze staan op de pagina Clubartikelen (blok "Clubartikelen") en krijgen elk een eigen pagina met een bestelformulier.
+ * Artikelen die de club zelf verkoopt. Ze staan op de pagina Fanshop (blok "Clubartikelen") en krijgen elk een eigen pagina met een bestelformulier.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "products".
@@ -871,7 +871,7 @@ export interface Product {
   id: number;
   name: string;
   /**
-   * Leeg = gemaakt uit de naam. Wordt /vereniging/clubartikelen/<adres>.
+   * Leeg = gemaakt uit de naam. Wordt /vereniging/fanshop/<adres>.
    */
   slug?: string | null;
   /**
@@ -1488,7 +1488,7 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   createdAt?: T;
 }
 /**
- * Staat op de pagina Clubartikelen (blok "Zo bestel je") en op elke productpagina.
+ * Staat op de pagina Fanshop (blok "Zo bestel je") en op elke productpagina.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "shop-settings".

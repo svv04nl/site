@@ -41,7 +41,7 @@ export default async function ProductPage({ params }: Props) {
   const crumbs = [
     { label: 'Home', href: '/' },
     { label: 'Vereniging' },
-    { label: 'Clubartikelen', href: SHOP_PATH },
+    { label: 'Fanshop', href: SHOP_PATH },
     { label: product.name },
   ]
 
@@ -67,7 +67,7 @@ export default async function ProductPage({ params }: Props) {
 
         <div className="product-page__info">
           <Link href={SHOP_PATH} className="product-page__back">
-            <span aria-hidden="true">&larr;</span> Alle clubartikelen
+            <span aria-hidden="true">&larr;</span> Terug naar de fanshop
           </Link>
           <h1 className="product-page__title">{product.name}</h1>
           {price && <p className="product-page__price">{price}</p>}

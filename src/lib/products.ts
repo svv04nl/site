@@ -2,8 +2,8 @@ import { getPayload } from 'payload'
 import config from '@payload-config'
 import type { Media, Product, ShopSetting } from '@/payload-types'
 
-/** The Clubartikelen page lives at this path (a CMS page with slug "clubartikelen" under Vereniging). */
-export const SHOP_PATH = '/vereniging/clubartikelen'
+/** The Fanshop page lives at this path (a CMS page with slug "fanshop" under Vereniging). */
+export const SHOP_PATH = '/vereniging/fanshop'
 
 export const productHref = (slug: string | null | undefined) =>
   slug ? `${SHOP_PATH}/${slug}` : SHOP_PATH

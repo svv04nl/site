@@ -78,9 +78,9 @@ export function hrefToTarget(href: string): LinkTarget {
       if (first === 'vereniging' && last === 'sponsoring') {
         return screen('audience', { slug: 'sponsoring' })
       }
-      // A clubartikel has no screen in the app: its page (with the order form) opens in the
-      // in-app browser. The Clubartikelen page itself is an ordinary CMS page.
-      if (first === 'vereniging' && second === 'clubartikelen' && segments.length > 2) {
+      // A fanshop article has no screen in the app: its page (with the order form) opens in the
+      // in-app browser. The Fanshop page itself is an ordinary CMS page.
+      if (first === 'vereniging' && second === 'fanshop' && segments.length > 2) {
         return { kind: 'browser', url: url.toString(), inApp: true }
       }
       return last && segments.length > 1 ? screen('page', { slug: last }) : screen('club')

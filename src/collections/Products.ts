@@ -12,8 +12,8 @@ const slugify = (value: string) =>
 
 /**
  * Clubartikelen: what the club sells itself, in the kantine or through the order form on the
- * product page. Listed by the productGridBlock on the Clubartikelen page, each with its own page at
- * /vereniging/clubartikelen/<slug>. Clubkleding is not here: that is the Stanno webshop.
+ * product page. Listed by the productGridBlock on the Fanshop page, each with its own page at
+ * /vereniging/fanshop/<slug>. Clubkleding is not here: that is the Stanno webshop.
  */
 export const Products: CollectionConfig = {
   slug: 'products',
@@ -25,7 +25,7 @@ export const Products: CollectionConfig = {
     useAsTitle: 'name',
     defaultColumns: ['name', 'price', 'inKantine', 'viaForm'],
     description:
-      'Artikelen die de club zelf verkoopt. Ze staan op de pagina Clubartikelen (blok "Clubartikelen") en krijgen elk een eigen pagina met een bestelformulier.',
+      'Artikelen die de club zelf verkoopt. Ze staan op de pagina Fanshop (blok "Clubartikelen") en krijgen elk een eigen pagina met een bestelformulier.',
   },
   access: {
     read: () => true,
@@ -44,7 +44,7 @@ export const Products: CollectionConfig = {
       index: true,
       admin: {
         position: 'sidebar',
-        description: 'Leeg = gemaakt uit de naam. Wordt /vereniging/clubartikelen/<adres>.',
+        description: 'Leeg = gemaakt uit de naam. Wordt /vereniging/fanshop/<adres>.',
       },
       hooks: {
         beforeValidate: [

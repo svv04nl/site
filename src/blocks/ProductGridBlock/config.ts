@@ -20,7 +20,7 @@ export const ProductGridBlock: Block = {
       defaultValue: true,
       admin: {
         description:
-          'Met de openingstijden van de kantine en "betalen en ophalen" uit Clubartikelen: instellingen.',
+          'Met de openingstijden van de kantine en "betalen en ophalen" uit Fanshop: instellingen.',
       },
     },
   ],
