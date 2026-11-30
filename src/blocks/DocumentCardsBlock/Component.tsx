@@ -1,11 +1,13 @@
 import React from 'react'
 import { DOCUMENT_KINDS, type DocumentKind } from './config'
 import { slugify } from '@/lib/app-api/format'
+import type { Media } from '@/payload-types'
 
 type Row = {
   id?: string | null
   title?: string | null
   kind?: DocumentKind | null
+  file?: Media | number | null
   url?: string | null
   fileType?: 'pdf' | 'page' | null
   size?: string | null
@@ -23,6 +25,43 @@ const kindInfo = (kind?: string | null) =>
 
 // Line icons (24x24, stroke) per kind of document.
 const ICONS: Record<DocumentKind, React.ReactNode> = {
+  statutes: (
+    <>
+      <path d="M3 21h18M5 21v-9M19 21v-9M9.5 21v-9M14.5 21v-9" />
+      <path d="M2.5 9 12 3.5 21.5 9Z" />
+    </>
+  ),
+  regulations: (
+    <>
+      <path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z" />
+      <path d="M14 3v6h6M8 13h8M8 17h5" />
+    </>
+  ),
+  conduct: (
+    <>
+      <path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6Z" />
+      <path d="m9 12 2 2 4-4" />
+    </>
+  ),
+  policy: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <circle cx="12" cy="12" r="5" />
+      <circle cx="12" cy="12" r="1" />
+    </>
+  ),
+  privacy: (
+    <>
+      <rect x="5" y="11" width="14" height="10" rx="2" />
+      <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+    </>
+  ),
+  document: (
+    <>
+      <path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z" />
+      <path d="M14 3v6h6" />
+    </>
+  ),
   gameFormat: (
     <>
       <rect x="3" y="5" width="18" height="14" rx="1.5" />
@@ -101,16 +140,43 @@ function Icon({ kind }: { kind: DocumentKind }) {
   )
 }
 
+function formatFileSize(bytes?: number | null): string | null {
+  if (!bytes) {
+    return null
+  }
+  if (bytes < 1024 * 1024) {
+    return `${Math.round(bytes / 1024)} KB`
+  }
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`
+}
+
+const fileOf = (row: Row) => (row.file && typeof row.file === 'object' ? row.file : null)
+
+/** An uploaded file wins over the link. */
+const hrefOf = (row: Row) => fileOf(row)?.url ?? row.url
+
+function metaOf(row: Row) {
+  const file = fileOf(row)
+  if (file) {
+    return [file.filename?.split('.').pop()?.toUpperCase(), formatFileSize(file.filesize)]
+      .filter(Boolean)
+      .join(' · ')
+  }
+  return row.fileType === 'page' ? 'Webpagina' : ['PDF', row.size].filter(Boolean).join(' · ')
+}
+
 function DocumentCard({ row }: { row: Row }) {
   const kind = kindInfo(row.kind)
-  const external = /^https?:\/\//.test(row.url!)
-  const meta = row.fileType === 'page' ? 'Webpagina' : ['PDF', row.size].filter(Boolean).join(' · ')
+  const href = hrefOf(row)!
+  // Files open in a new tab, like external links.
+  const newTab = !!fileOf(row) || /^https?:\/\//.test(href)
+  const meta = metaOf(row)
   return (
     <li>
       <a
         className={`document-card document-card--${kind.group}`}
-        href={row.url!}
-        {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+        href={href}
+        {...(newTab ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
       >
         <span className="document-card-icon">
           <Icon kind={kind.value} />
@@ -138,22 +204,24 @@ function DocumentCard({ row }: { row: Row }) {
   )
 }
 
-/** A header for a category (e.g. an age group) with its documents as cards side by side: game documents first, then per role. */
+/** An optional header for a category (e.g. an age group) with its documents as cards side by side: club and game documents first, then per role. */
 export default function DocumentCardsBlockComponent({ title, format, intro, rows }: Props) {
-  const order = (row: Row) => (kindInfo(row.kind).group === 'game' ? 0 : 1)
+  const order = (row: Row) => (kindInfo(row.kind).group === 'role' ? 1 : 0)
   const items = (rows ?? [])
-    .filter((row) => row.title && row.url)
+    .filter((row) => row.title && hrefOf(row))
     .sort((a, b) => order(a) - order(b))
-  if (!title || items.length === 0) {
+  if (items.length === 0) {
     return null
   }
 
   return (
-    <section className="document-cards" id={slugify(title)}>
-      <header className="document-cards-head">
-        <h2 className="document-cards-title">{title}</h2>
-        {format && <span className="document-cards-format">{format}</span>}
-      </header>
+    <section className="document-cards" id={title ? slugify(title) : undefined}>
+      {title && (
+        <header className="document-cards-head">
+          <h2 className="document-cards-title">{title}</h2>
+          {format && <span className="document-cards-format">{format}</span>}
+        </header>
+      )}
       {intro && <p className="document-cards-intro">{intro}</p>}
       <ul className="document-cards-grid">
         {items.map((row, i) => (

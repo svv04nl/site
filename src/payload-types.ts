@@ -113,9 +113,11 @@ export interface Config {
   fallbackLocale: null;
   globals: {
     'shop-settings': ShopSetting;
+    'membership-fees': MembershipFee;
   };
   globalsSelect: {
     'shop-settings': ShopSettingsSelect<false> | ShopSettingsSelect<true>;
+    'membership-fees': MembershipFeesSelect<false> | MembershipFeesSelect<true>;
   };
   locale: null;
   widgets: {
@@ -828,7 +830,7 @@ export interface TeamStaff {
   createdAt: string;
 }
 /**
- * De pupil die meeloopt bij een thuiswedstrijd van het eerste. Staat vanaf 4 dagen voor die wedstrijd op de homepage, alleen met toestemming van de ouders.
+ * De pupil die meeloopt bij een thuiswedstrijd van het eerste. Staat vanaf de vrijdag voor die wedstrijd (00:00) op de homepage, alleen met toestemming van de ouders.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "pupils".
@@ -1511,6 +1513,40 @@ export interface ShopSetting {
   createdAt?: string | null;
 }
 /**
+ * De tarieven op de pagina Lidmaatschap. Pas ze hier aan als de contributie verandert, de pagina zelf hoeft dan niet aangepast te worden.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "membership-fees".
+ */
+export interface MembershipFee {
+  id: number;
+  /**
+   * Bijvoorbeeld "2025-2026". Staat boven de tarieven.
+   */
+  season?: string | null;
+  rows?:
+    | {
+        category: string;
+        /**
+         * Bij welke keuze op de pagina dit tarief staat.
+         */
+        target: 'jeugd' | 'senioren' | 'overig';
+        /**
+         * Bijvoorbeeld "€37,45".
+         */
+        perKwartaal?: string | null;
+        /**
+         * Bijvoorbeeld "€149,80" of "Echtpaar: €37,50".
+         */
+        perSeizoen?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  note?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "shop-settings_select".
  */
@@ -1518,6 +1554,26 @@ export interface ShopSettingsSelect<T extends boolean = true> {
   kantineTimes?: T;
   payAndPickup?: T;
   orderRole?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "membership-fees_select".
+ */
+export interface MembershipFeesSelect<T extends boolean = true> {
+  season?: T;
+  rows?:
+    | T
+    | {
+        category?: T;
+        target?: T;
+        perKwartaal?: T;
+        perSeizoen?: T;
+        id?: T;
+      };
+  note?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

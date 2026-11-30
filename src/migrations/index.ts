@@ -26,6 +26,9 @@ import * as migration_20261128_150000_clubartikelen from './20261128_150000_club
 import * as migration_20261128_160000_clubartikelen_page from './20261128_160000_clubartikelen_page';
 import * as migration_20261129_221500_clubartikelen_compact from './20261129_221500_clubartikelen_compact';
 import * as migration_20261130_204500_fanshop from './20261130_204500_fanshop';
+import * as migration_20261130_170000_membership_fees from './20261130_170000_membership_fees';
+import * as migration_20261130_171000_lidmaatschap_page from './20261130_171000_lidmaatschap_page';
+import * as migration_20261130_190000_document_cards from './20261130_190000_document_cards';
 
 export const migrations = [
   {
@@ -167,5 +170,20 @@ export const migrations = [
     up: migration_20261130_204500_fanshop.up,
     down: migration_20261130_204500_fanshop.down,
     name: '20261130_204500_fanshop',
+  },
+  {
+    up: migration_20261130_170000_membership_fees.up,
+    down: migration_20261130_170000_membership_fees.down,
+    name: '20261130_170000_membership_fees',
+  },
+  {
+    up: migration_20261130_171000_lidmaatschap_page.up,
+    down: migration_20261130_171000_lidmaatschap_page.down,
+    name: '20261130_171000_lidmaatschap_page',
+  },
+  {
+    up: migration_20261130_190000_document_cards.up,
+    down: migration_20261130_190000_document_cards.down,
+    name: '20261130_190000_document_cards',
   },
 ];

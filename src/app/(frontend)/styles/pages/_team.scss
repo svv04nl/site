@@ -371,10 +371,24 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  transition:
+    background-color 0.15s ease,
+    transform 0.15s ease;
 
   .match-card {
     border: 0;
     border-radius: 0;
+  }
+
+  // The whole card moves and greys on hover, label and goals included, not only the match.
+  .match-card--clickable:hover {
+    background-color: transparent;
+    transform: none;
+  }
+
+  &:has(.match-card--clickable:hover) {
+    background-color: #fafafa;
+    transform: translateY(-2px);
   }
 }
 
@@ -454,6 +468,32 @@
   .sidebar-section-title {
     margin-top: 0;
   }
+
+  // The section is the card, so what's inside gets no second frame (the sponsor logos are a
+  // .card of their own elsewhere) and the last row no line against the card's edge.
+  .card {
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+
+  .team-staff__row:last-child,
+  .news-sidebar-list li:last-child .news-sidebar-item {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+}
+
+// On the team page the tabs are one framed block, so what's inside gets no second frame (the selection is a
+// .card of its own elsewhere).
+.team-layout .league-section .card {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
 }
 
 // ─── Training times (TeamTrainingsSection, /teams/trainingstijden) ───
@@ -505,19 +545,48 @@
   max-width: 40rem;
 }
 
-.training-times {
-  display: grid;
-  gap: 1.5rem;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+.training-times__group {
+  margin-bottom: 2.5rem;
 }
 
-.training-times__day {
+// Same head as the document cards: uppercase title with a red rule under it.
+.training-times__group-title {
+  border-bottom: 2px solid var(--color-primary);
+  color: var(--color-dark);
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0 0 1rem;
+  padding-bottom: 0.5rem;
+  text-transform: uppercase;
+}
+
+.training-times {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+}
+
+.training-times__team-card {
   border: 1px solid #e8e8e8;
   border-radius: 8px;
-  padding: 1.5rem;
+  padding: 1.1rem 1.25rem;
+}
 
-  .sidebar-section-title {
-    margin-top: 0;
+.training-times__team-name {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin: 0 0 0.6rem;
+
+  a {
+    color: var(--color-dark);
+    text-decoration: none;
+    transition: color 0.15s ease;
+
+    &:hover {
+      color: var(--color-primary);
+    }
   }
 }
 
@@ -530,9 +599,9 @@
 .training-times__row {
   border-bottom: 1px solid #e6e6e6;
   display: grid;
-  gap: 0.1rem 1rem;
-  grid-template-columns: 7.5rem 1fr;
-  padding: 0.6rem 0;
+  gap: 0.1rem 0.75rem;
+  grid-template-columns: 6.5rem 1fr;
+  padding: 0.5rem 0;
 
   &:first-child {
     padding-top: 0;
@@ -544,29 +613,13 @@
   }
 }
 
+.training-times__day-name {
+  font-weight: 600;
+}
+
 .training-times__time {
   font-variant-numeric: tabular-nums;
   font-weight: 600;
-}
-
-.training-times__team {
-  font-weight: 600;
-}
-
-a.training-times__team,
-.training-times__members a {
-  color: var(--color-dark);
-  transition: color 0.15s ease;
-
-  &:hover {
-    color: var(--color-primary);
-  }
-}
-
-.training-times__members {
-  display: block;
-  font-size: 0.875rem;
-  font-weight: 400;
 }
 
 .training-times__field {

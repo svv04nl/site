@@ -8,11 +8,12 @@ import type { Media, Pupil, Team } from '@/payload-types'
 
 // The block on the right of the homepage hero, around a match of the first team:
 // - a home match: the pupil van de week (when there is one, with consent of the parents);
+// - a home match without a pupil: the match, like the away card but without the route;
 // - an away match: the match with a route button.
-// Shown from four days before the match until two hours after the kickoff, otherwise nothing.
+// Shown from the night of Thursday to Friday (00:00) before a weekend match, or from 00:00 on the
+// day itself for a match from Monday to Thursday, until two hours after the kickoff.
 
 const FIRST_TEAM_SLUG = 'svv04-1'
-const DAYS_BEFORE = 4
 const HOURS_AFTER = 2
 
 export type HeroPupil = {
@@ -25,6 +26,7 @@ export type HeroPupil = {
 export type HeroSide =
   | { kind: 'pupil'; match: MatchDto; pupil: HeroPupil }
   | { kind: 'away'; match: MatchDto }
+  | { kind: 'home'; match: MatchDto }
 
 const QUESTIONS: [keyof Pupil, string][] = [
   ['position', 'Positie'],
@@ -34,6 +36,13 @@ const QUESTIONS: [keyof Pupil, string][] = [
   ['happyWhen', 'Hier word ik blij van'],
   ['laterBecome', 'Later word ik'],
 ]
+
+/** Friday 00:00 for a match on Friday, Saturday or Sunday; otherwise the match day itself. */
+function showFrom(day: string): string {
+  const weekday = new Date(`${day}T12:00:00Z`).getUTCDay() // 0 = Sunday … 6 = Saturday
+  const back = weekday === 0 ? 2 : weekday === 6 ? 1 : 0
+  return shiftDay(day, -back)
+}
 
 function shiftDay(day: string, days: number): string {
   const d = new Date(`${day}T12:00:00Z`)
@@ -48,7 +57,7 @@ async function firstTeamMatch(now: Date): Promise<MatchDto | null> {
   if (!match) {
     return null
   }
-  const from = amsterdamTime(shiftDay(match.date, -DAYS_BEFORE), '00:00')
+  const from = amsterdamTime(showFrom(match.date), '00:00')
   const kickoff = match.startsAt
     ? new Date(match.startsAt)
     : amsterdamTime(match.date, match.kickoff)
@@ -94,13 +103,13 @@ async function pupilFor(day: string): Promise<HeroPupil | null> {
 }
 
 // Test mode on previews and locally (never on the live site): ?hero=pupil shows the next home
-// match of the first team with its pupil (or an example pupil), ?hero=uit the next away match,
-// whatever the date.
-export type HeroTest = 'pupil' | 'uit'
+// match of the first team with its pupil (or an example pupil), ?hero=thuis that home match
+// without a pupil, ?hero=uit the next away match, whatever the date.
+export type HeroTest = 'pupil' | 'thuis' | 'uit'
 
 export function heroTestMode(value: string | string[] | undefined): HeroTest | null {
   const mode = (Array.isArray(value) ? value[0] : value)?.toLowerCase()
-  return !isProduction() && (mode === 'pupil' || mode === 'uit') ? mode : null
+  return !isProduction() && (mode === 'pupil' || mode === 'thuis' || mode === 'uit') ? mode : null
 }
 
 const EXAMPLE_PUPIL: HeroPupil = {
@@ -115,13 +124,16 @@ async function testSide(test: HeroTest): Promise<HeroSide | null> {
     (m) =>
       m.ownTeamSlug === FIRST_TEAM_SLUG &&
       m.status !== 'played' &&
-      m.isHomeGame === (test === 'pupil'),
+      m.isHomeGame === (test !== 'uit'),
   )
   if (!match) {
     return null
   }
   if (test === 'uit') {
     return { kind: 'away', match }
+  }
+  if (test === 'thuis') {
+    return { kind: 'home', match }
   }
   return { kind: 'pupil', match, pupil: (await pupilFor(match.date)) ?? EXAMPLE_PUPIL }
 }
@@ -142,11 +154,13 @@ export async function loadHeroSide(
     if (!match.isHomeGame) {
       return { kind: 'away', match }
     }
-    if (match.status === 'cancelled' || match.status === 'postponed') {
-      return null
-    }
-    const pupil = await pupilFor(match.date)
-    return pupil ? { kind: 'pupil', match, pupil } : null
+    // A cancelled home match shows on the home card ("Afgelast"), never with a pupil.
+    const pupil =
+      match.status === 'cancelled' || match.status === 'postponed'
+        ? null
+        : await pupilFor(match.date)
+    // Not every home match has a pupil: then the match itself, like the away card.
+    return pupil ? { kind: 'pupil', match, pupil } : { kind: 'home', match }
   } catch (error) {
     console.error('hero side:', error)
     return null
