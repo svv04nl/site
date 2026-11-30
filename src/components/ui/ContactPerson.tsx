@@ -21,6 +21,7 @@ export function ContactPerson({ contact, linkEmailToContactForm, layout = 'stack
   const emailHref = linkEmailToContactForm
     ? `/contact?afdeling=${encodeURIComponent(primaryRoleSlug || contact.name)}`
     : `mailto:${contact.email}`
+  // WhatsApp button only in the contact page column (stack), not in the compact cards on CMS pages.
   const whatsapp = contact.whatsapp ? toE164(contact.phone) : undefined
 
   if (layout === 'card') {

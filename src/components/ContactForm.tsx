@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useMemo, useState } from 'react'
-import { PhoneIcon, EmailIcon, WhatsAppIcon } from './ui/ContactIcons'
+import { PhoneIcon, EmailIcon } from './ui/ContactIcons'
 
 export type ContactFormOption = {
   label: string
@@ -9,8 +9,6 @@ export type ContactFormOption = {
   name: string
   role: string
   phone?: string | null
-  /** E.164 number when this contact takes WhatsApp; replaces the phone row. */
-  whatsapp?: string
   email?: string | null
 }
 
@@ -105,7 +103,7 @@ export default function ContactForm({ afdelingen, defaultAfdeling }: Props) {
         <div className="contact-form-selected-person">
           <div className="contact-person-name">{selected.name}</div>
           <div className="contact-person-role">{selected.role}</div>
-          {selected.phone && !selected.whatsapp && (
+          {selected.phone && (
             <div className="contact-info-row">
               <PhoneIcon />
               <a href={`tel:${selected.phone.replace(/\s/g, '')}`}>{selected.phone}</a>
@@ -116,17 +114,6 @@ export default function ContactForm({ afdelingen, defaultAfdeling }: Props) {
               <EmailIcon />
               <a href={`mailto:${selected.email}`}>{selected.email}</a>
             </div>
-          )}
-          {selected.whatsapp && (
-            <a
-              href={`https://wa.me/${selected.whatsapp.slice(1)}`}
-              className="btn btn--whatsapp btn--block contact-whatsapp"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <WhatsAppIcon />
-              Stuur een WhatsApp
-            </a>
           )}
         </div>
       )}

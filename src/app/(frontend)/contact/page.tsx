@@ -8,7 +8,6 @@ import { ContactPerson } from '@/components/ui/ContactPerson'
 import { PhoneIcon, AddressIcon, BankIcon } from '@/components/ui/ContactIcons'
 import type { Contact } from '@/payload-types'
 import { ACCOMMODATIE, BANKRELATIE } from '@/lib/club-info'
-import { toE164 } from '@/lib/app-api/format'
 import { CLUB_ACCOMMODATION } from '@/lib/app-api/config'
 
 export const metadata = { title: "SVV'04 - Contact" }
@@ -42,7 +41,6 @@ export default async function ContactPage({ searchParams }: Props) {
           name: c.name,
           role: r.title,
           phone: c.phone,
-          whatsapp: c.whatsapp ? toE164(c.phone) : undefined,
           email: c.email,
         })),
     )
