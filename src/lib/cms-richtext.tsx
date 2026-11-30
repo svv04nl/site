@@ -70,6 +70,8 @@ export const cmsJsxConverters: JSXConvertersFunction = (args) => ({
       <MembershipBlockComponent
         intro={node.fields.intro}
         choiceTitle={node.fields.choiceTitle}
+        season={node.fields.season}
+        feesNote={node.fields.feesNote}
         groups={node.fields.groups}
         volunteer={node.fields.volunteer}
         cancel={node.fields.cancel}

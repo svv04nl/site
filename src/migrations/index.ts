@@ -20,6 +20,7 @@ import * as migration_20261127_190100_pages_to_audiences from './20261127_190100
 import * as migration_20261130_170000_membership_fees from './20261130_170000_membership_fees';
 import * as migration_20261130_171000_lidmaatschap_page from './20261130_171000_lidmaatschap_page';
 import * as migration_20261130_190000_document_cards from './20261130_190000_document_cards';
+import * as migration_20261130_190530_membership_fees_into_block from './20261130_190530_membership_fees_into_block';
 
 export const migrations = [
   {
@@ -131,5 +132,10 @@ export const migrations = [
     up: migration_20261130_190000_document_cards.up,
     down: migration_20261130_190000_document_cards.down,
     name: '20261130_190000_document_cards',
+  },
+  {
+    up: migration_20261130_190530_membership_fees_into_block.up,
+    down: migration_20261130_190530_membership_fees_into_block.down,
+    name: '20261130_190530_membership_fees_into_block'
   },
 ];
