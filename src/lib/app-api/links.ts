@@ -52,7 +52,7 @@ export function hrefToTarget(href: string): LinkTarget {
     case 'jeugd':
       return screen('teams')
     case 'programma':
-      return screen('program')
+      return second === 'uitslagen' ? screen('results') : screen('program')
     case 'agenda':
       return screen('activities')
     case 'assistent':

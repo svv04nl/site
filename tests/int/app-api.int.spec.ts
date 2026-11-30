@@ -19,6 +19,7 @@ describe('hrefToTarget', () => {
     ['/nieuws/een-bericht', { kind: 'screen', screen: 'post', slug: 'een-bericht' }],
     ['/teams/svv04-1?tab=stand', { kind: 'screen', screen: 'team', slug: 'svv04-1' }],
     ['/programma', { kind: 'screen', screen: 'program' }],
+    ['/programma/uitslagen', { kind: 'screen', screen: 'results' }],
     ['/agenda', { kind: 'screen', screen: 'activities' }],
     ['/vereniging/vrijwilligerswerk/taken', { kind: 'screen', screen: 'page', slug: 'taken' }],
     ['/privacy', { kind: 'screen', screen: 'page', slug: 'privacy' }],
