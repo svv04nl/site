@@ -1,0 +1,241 @@
+// ─── Photo summary, info cards, link bar and pathway blocks ──────────────────
+// First used on De jongste jeugd. Scoped under .static-page-body so they win over its generic
+// h2/h3/p/dl/a rules.
+
+.static-page-body {
+  // Photo left, grey "In het kort" panel right; stacked on a phone.
+  .photo-summary {
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    margin: 0 0 2rem;
+
+    @media screen and (max-width: $breakpoint-medium) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .photo-summary-image {
+    aspect-ratio: 4 / 3;
+    border-radius: 12px;
+    display: block;
+    height: 100%;
+    object-fit: cover;
+    width: 100%;
+
+    @media screen and (max-width: $breakpoint-medium) {
+      aspect-ratio: 16 / 9;
+      height: auto;
+    }
+  }
+
+  .photo-summary-panel {
+    background: var(--color-light);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 1.4rem;
+  }
+
+  .photo-summary-head {
+    align-items: center;
+    display: flex;
+    gap: 0.75rem;
+    justify-content: space-between;
+  }
+
+  .photo-summary-title {
+    color: var(--color-dark);
+    font-family: var(--font-heading);
+    font-size: 1.6rem;
+    font-weight: 800;
+    line-height: 1.1;
+    margin: 0;
+    text-transform: uppercase;
+  }
+
+  // Bram in a white circle, as on the lidmaatschap page.
+  .photo-summary-bram {
+    background: var(--color-white);
+    border-radius: 50%;
+    flex: 0 0 64px;
+    height: 64px;
+    overflow: hidden;
+    position: relative;
+
+    img {
+      bottom: -6px;
+      height: auto;
+      left: 50%;
+      position: absolute;
+      transform: translateX(-50%);
+      width: 54px;
+    }
+  }
+
+  .photo-summary-text {
+    font-size: 0.9375rem;
+    margin: 0;
+  }
+
+  .photo-summary-facts {
+    margin: 0;
+
+    div {
+      border-top: 1px solid #e0e0e0;
+      display: grid;
+      gap: 0.6rem;
+      grid-template-columns: 6rem minmax(0, 1fr);
+      padding: 0.5rem 0;
+    }
+
+    dt {
+      color: #666;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      padding-top: 0.2rem;
+      text-transform: uppercase;
+    }
+
+    dd {
+      color: var(--color-dark);
+      font-weight: 600;
+      margin: 0;
+    }
+  }
+
+  .photo-summary-button {
+    margin-top: auto;
+  }
+
+  // Short cards side by side.
+  .info-cards {
+    display: grid;
+    gap: 0.9rem;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    margin: 0 0 2rem;
+  }
+
+  .info-card {
+    border: 1px solid #e6e6e6;
+    border-radius: 12px;
+    padding: 1.1rem 1.25rem;
+
+    h3 {
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin: 0 0 0.4rem;
+      text-transform: uppercase;
+    }
+
+    p {
+      margin: 0;
+    }
+  }
+
+  // Text with a button on the right.
+  .link-bar {
+    align-items: center;
+    border: 1px solid #e6e6e6;
+    border-radius: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+    margin: 0 0 2rem;
+    padding: 1rem 1.25rem;
+  }
+
+  .link-bar-icon {
+    color: var(--color-primary);
+    flex-shrink: 0;
+  }
+
+  .link-bar-text {
+    flex: 1 1 280px;
+    margin: 0;
+  }
+
+  .link-bar-button {
+    @media screen and (max-width: $breakpoint-mobile-lg) {
+      width: 100%;
+    }
+  }
+
+  // Clickable steps with the chosen step's text under them.
+  .pathway {
+    margin: 0 0 2rem;
+  }
+
+  .pathway-title {
+    margin-top: 0;
+  }
+
+  .pathway-intro {
+    margin: 0 0 0.75rem;
+  }
+
+  .pathway-steps {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .pathway-arrow {
+    color: #999;
+  }
+
+  .pathway-step {
+    background: var(--color-light);
+    border: 1px solid transparent;
+    border-radius: 999px;
+    color: var(--color-dark);
+    cursor: pointer;
+    font-family: var(--font-heading);
+    font-size: 1.05rem;
+    font-weight: 700;
+    min-height: 44px;
+    padding: 0.4rem 1rem;
+    transition:
+      background-color 0.15s ease,
+      border-color 0.15s ease;
+
+    &:hover {
+      border-color: var(--color-primary);
+    }
+
+    &--active,
+    &--active:hover {
+      background: var(--color-primary);
+      border-color: var(--color-primary);
+      color: var(--color-white);
+    }
+  }
+
+  .pathway-panel {
+    background: var(--color-light);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+
+    b {
+      color: var(--color-dark);
+      display: block;
+      font-family: var(--font-heading);
+      font-size: 1.15rem;
+    }
+
+    p {
+      margin: 0.2rem 0 0;
+    }
+  }
+
+  @media screen and (max-width: $breakpoint-mobile-lg) {
+    .pathway-arrow {
+      display: none;
+    }
+  }
+}
