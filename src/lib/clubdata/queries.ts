@@ -319,18 +319,21 @@ export const activiteitenQuery = (aantaldagen = 365, { fresh = false } = {}) => 
   staleTime: STALE_TIME,
 })
 
-/** How far back /programma/uitslagen looks. The whole season would not fit in one request. */
-export const CLUB_RESULTS_WEEKS = 6
+/** How many weeks /programma/uitslagen can show: one at first, then one more per "Meer laden". */
+export const CLUB_RESULTS_WEEKS = 3
 
-/** Results of the whole club over the last weeks (uitslagen without a teamcode). */
-export const clubResultsQuery = (filter: 'thuis' | 'uit' | 'alles') => ({
-  queryKey: ['club-results', filter] as const,
+/**
+ * Results of the whole club, one week per request so the first one is quick. Week 1 also takes
+ * the current week (up to today); the windows overlap a little, the page drops doubles.
+ */
+export const clubResultsQuery = (filter: 'thuis' | 'uit' | 'alles', week: number) => ({
+  queryKey: ['club-results', filter, week] as const,
   queryFn: async () => {
     const raw = await fetchClubData<RawPouleUitslagenResponse>('uitslagen', {
       ...CLUB_PROGRAMMA_PARAMS,
-      aantalregels: '500',
-      weekoffset: String(-CLUB_RESULTS_WEEKS),
-      aantaldagen: String(CLUB_RESULTS_WEEKS * 7 + 1),
+      aantalregels: '300',
+      weekoffset: String(-week),
+      aantaldagen: week === 1 ? '15' : '8',
       thuis: filter !== 'uit' ? 'ja' : 'nee',
       uit: filter !== 'thuis' ? 'ja' : 'nee',
     })
