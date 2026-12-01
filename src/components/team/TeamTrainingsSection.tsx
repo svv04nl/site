@@ -1,5 +1,4 @@
 import React from 'react'
-import { MoreLink } from '@/components/ui/MoreLink'
 import type { Team } from '@/payload-types'
 import { DAY_LABELS, sortTrainings, timeRange } from '@/lib/trainings'
 
@@ -26,11 +25,6 @@ export default function TeamTrainingsSection({ trainings }: { trainings: Team['t
           </li>
         ))}
       </ul>
-      <MoreLink
-        href="/teams/trainingstijden"
-        text="Alle trainingstijden"
-        className="team-trainings__all"
-      />
     </div>
   )
 }
