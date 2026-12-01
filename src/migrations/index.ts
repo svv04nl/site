@@ -25,6 +25,13 @@ import * as migration_20261130_190530_membership_fees_into_block from './2026113
 import * as migration_20261130_193000_jongste_jeugd_contacts from './20261130_193000_jongste_jeugd_contacts';
 import * as migration_20261130_193014_wedstrijdsecretariaat from './20261130_193014_wedstrijdsecretariaat';
 import * as migration_20261130_200000_hide_ledenadministratie_on_contact from './20261130_200000_hide_ledenadministratie_on_contact';
+import * as migration_20261201_200050_training_times_products from './20261201_200050_training_times_products';
+import * as migration_20261201_230001_training_times from './20261201_230001_training_times';
+import * as migration_20261201_230002_training_times_links from './20261201_230002_training_times_links';
+import * as migration_20261201_230003_first_team_training_times from './20261201_230003_first_team_training_times';
+import * as migration_20261201_230004_clubartikelen_page from './20261201_230004_clubartikelen_page';
+import * as migration_20261201_230005_clubartikelen_compact from './20261201_230005_clubartikelen_compact';
+import * as migration_20261201_230006_fanshop from './20261201_230006_fanshop';
 
 export const migrations = [
   {
@@ -161,5 +168,40 @@ export const migrations = [
     up: migration_20261130_200000_hide_ledenadministratie_on_contact.up,
     down: migration_20261130_200000_hide_ledenadministratie_on_contact.down,
     name: '20261130_200000_hide_ledenadministratie_on_contact',
+  },
+  {
+    up: migration_20261201_200050_training_times_products.up,
+    down: migration_20261201_200050_training_times_products.down,
+    name: '20261201_200050_training_times_products',
+  },
+  {
+    up: migration_20261201_230001_training_times.up,
+    down: migration_20261201_230001_training_times.down,
+    name: '20261201_230001_training_times',
+  },
+  {
+    up: migration_20261201_230002_training_times_links.up,
+    down: migration_20261201_230002_training_times_links.down,
+    name: '20261201_230002_training_times_links',
+  },
+  {
+    up: migration_20261201_230003_first_team_training_times.up,
+    down: migration_20261201_230003_first_team_training_times.down,
+    name: '20261201_230003_first_team_training_times',
+  },
+  {
+    up: migration_20261201_230004_clubartikelen_page.up,
+    down: migration_20261201_230004_clubartikelen_page.down,
+    name: '20261201_230004_clubartikelen_page',
+  },
+  {
+    up: migration_20261201_230005_clubartikelen_compact.up,
+    down: migration_20261201_230005_clubartikelen_compact.down,
+    name: '20261201_230005_clubartikelen_compact',
+  },
+  {
+    up: migration_20261201_230006_fanshop.up,
+    down: migration_20261201_230006_fanshop.down,
+    name: '20261201_230006_fanshop'
   },
 ];

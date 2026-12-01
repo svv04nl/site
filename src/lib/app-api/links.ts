@@ -47,6 +47,10 @@ export function hrefToTarget(href: string): LinkTarget {
     case 'nieuws':
       return second ? screen('post', { slug: second }) : screen('posts')
     case 'teams':
+      // The app has no training times screen: open that page in the in-app browser.
+      if (second === 'trainingstijden') {
+        return { kind: 'browser', url: url.toString(), inApp: true }
+      }
       return second ? screen('team', { slug: second }) : screen('teams')
     case 'senioren':
     case 'jeugd':
@@ -73,6 +77,11 @@ export function hrefToTarget(href: string): LinkTarget {
       // The sponsor options moved to the "Voor jou" page (see next.config.ts).
       if (first === 'vereniging' && last === 'sponsoring') {
         return screen('audience', { slug: 'sponsoring' })
+      }
+      // A fanshop article has no screen in the app: its page (with the order form) opens in the
+      // in-app browser. The Fanshop page itself is an ordinary CMS page.
+      if (first === 'vereniging' && second === 'fanshop' && segments.length > 2) {
+        return { kind: 'browser', url: url.toString(), inApp: true }
       }
       return last && segments.length > 1 ? screen('page', { slug: last }) : screen('club')
     default:

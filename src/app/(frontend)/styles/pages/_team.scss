@@ -495,3 +495,132 @@
   box-shadow: none;
   padding: 0;
 }
+
+// ─── Training times (TeamTrainingsSection, /teams/trainingstijden) ───
+
+.team-trainings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.team-trainings__row {
+  border-bottom: 1px solid #e6e6e6;
+  display: grid;
+  gap: 0.1rem 1rem;
+  grid-template-columns: 1fr auto;
+  padding: 0.6rem 0;
+
+  &:first-child {
+    padding-top: 0;
+  }
+}
+
+.team-trainings__day {
+  font-weight: 600;
+}
+
+.team-trainings__time {
+  align-self: center;
+  font-variant-numeric: tabular-nums;
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  text-align: right;
+}
+
+.team-trainings__field {
+  color: #666;
+  font-size: 0.875rem;
+  grid-column: 1;
+}
+
+.training-times__intro,
+.training-times__empty {
+  color: #555;
+  margin: 0 0 2rem;
+  max-width: 40rem;
+}
+
+.training-times__group {
+  margin-bottom: 2.5rem;
+}
+
+// Same head as the document cards: uppercase title with a red rule under it.
+.training-times__group-title {
+  border-bottom: 2px solid var(--color-primary);
+  color: var(--color-dark);
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0 0 1rem;
+  padding-bottom: 0.5rem;
+  text-transform: uppercase;
+}
+
+.training-times {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+}
+
+.training-times__team-card {
+  border: 1px solid #e8e8e8;
+  border-top: 3px solid var(--color-primary);
+  border-radius: 8px;
+  padding: 1.1rem 1.25rem;
+}
+
+.training-times__team-name {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0 0 0.6rem;
+
+  a {
+    color: var(--color-dark);
+    text-decoration: none;
+    transition: color 0.15s ease;
+
+    &:hover {
+      color: var(--color-primary);
+    }
+  }
+}
+
+.training-times__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.training-times__row {
+  border-bottom: 1px solid #e6e6e6;
+  display: grid;
+  gap: 0.1rem 0.75rem;
+  grid-template-columns: 6.5rem 1fr;
+  padding: 0.5rem 0;
+
+  &:first-child {
+    padding-top: 0;
+  }
+
+  &:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+}
+
+.training-times__day-name {
+  color: #666;
+}
+
+.training-times__time {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.training-times__field {
+  color: #888;
+  font-size: 0.875rem;
+  grid-column: 2;
+}
