@@ -34,14 +34,5 @@ export default async function MeedoenPage({ params }: Props) {
   }
   const page = docs[0]
 
-  return (
-    <CmsPage
-      title={page.title}
-      scope={{ section: { equals: 'meedoen' } }}
-      basePath="/meedoen"
-      sectionLabel="Meedoen"
-      content={page.content}
-      slug={slug}
-    />
-  )
+  return <CmsPage title={page.title} sectionLabel="Meedoen" content={page.content} />
 }
