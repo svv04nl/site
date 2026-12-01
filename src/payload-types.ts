@@ -393,7 +393,7 @@ export interface Page {
   id: number;
   title: string;
   /**
-   * Bepaalt het adres en het menu. Doelgroep: /ouders/<slug>, met de andere pagina's van die doelgroep in de zijbalk. Info: /info/<slug>, in geen enkel menu; link ernaar vanaf de doelgroeppagina's.
+   * Bepaalt het adres en het menu. Doelgroep: /ouders/<slug>. Info: /info/<slug>, in geen enkel menu; link ernaar vanaf de doelgroeppagina's.
    */
   section: 'vereniging' | 'commissies' | 'meedoen' | 'doelgroep' | 'info';
   audience?: (number | null) | Audience;
@@ -406,11 +406,11 @@ export interface Page {
    */
   actionLabel?: string | null;
   /**
-   * Maakt dit een subpagina met een geneste URL, bijv. /vereniging/lidmaatschap/taken. Subpagina's verschijnen niet in het menu of de zijbalk — alleen bereikbaar via een link vanaf de bovenliggende pagina.
+   * Maakt dit een subpagina met een geneste URL, bijv. /vereniging/lidmaatschap/taken. Subpagina's verschijnen niet in het menu, alleen bereikbaar via een link vanaf de bovenliggende pagina.
    */
   parent?: (number | null) | Page;
   /**
-   * Verbergt deze pagina uit de Vereniging/Commissies-dropdown en de "pagina's"-zijbalk. De pagina blijft gewoon bereikbaar via een directe link.
+   * Verbergt deze pagina uit de Vereniging/Commissies-dropdown. De pagina blijft gewoon bereikbaar via een directe link.
    */
   hideFromNav?: boolean | null;
   content?: {
