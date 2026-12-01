@@ -1,12 +1,6 @@
 import React from 'react'
 import type { Contact } from '@/payload-types'
-import {
-  contactId,
-  feesFor,
-  findMembershipFees,
-  resolveContacts,
-  type FeeRow,
-} from '@/lib/membership'
+import { contactId, resolveContacts } from '@/lib/membership'
 import { ContactPerson } from '@/components/ui/ContactPerson'
 import { contactEmailHref } from '@/lib/contact-links'
 import MembershipChooser, { type ChooserGroup } from '@/components/membership/MembershipChooser'
@@ -15,11 +9,13 @@ type ContactRef = Contact | number | string | null | undefined
 
 type Group = {
   id?: string | null
-  target?: string | null
   label?: string | null
   sub?: string | null
   info?: string | null
   steps?: { id?: string | null; text?: string | null }[] | null
+  fees?:
+    | { category?: string | null; perKwartaal?: string | null; perSeizoen?: string | null }[]
+    | null
   ctaLabel?: string | null
   ctaUrl?: string | null
   contact?: ContactRef
@@ -35,6 +31,8 @@ export type MembershipBlockProps = {
     trialUrl?: string | null
   } | null
   choiceTitle?: string | null
+  season?: string | null
+  feesNote?: string | null
   groups?: Group[] | null
   volunteer?: {
     title?: string | null
@@ -60,14 +58,13 @@ const external = (url: string) =>
 export default async function MembershipBlockComponent({
   intro,
   choiceTitle,
+  season,
+  feesNote,
   groups,
   volunteer,
   cancel,
 }: MembershipBlockProps) {
-  const [fees, contacts] = await Promise.all([
-    findMembershipFees(),
-    resolveContacts([...(groups ?? []).map((g) => g.contact), cancel?.contact]),
-  ])
+  const contacts = await resolveContacts([...(groups ?? []).map((g) => g.contact), cancel?.contact])
   const contactOf = (ref: ContactRef) => {
     const id = contactId(ref)
     return id ? (contacts.get(id) ?? null) : null
@@ -86,8 +83,8 @@ export default async function MembershipBlockComponent({
         steps: (g.steps ?? []).map((s) => s.text ?? '').filter(Boolean),
         ctaLabel: g.ctaLabel ?? '',
         ctaUrl: g.ctaUrl ?? '',
-        fees: feesFor(fees, g.target).map((row: FeeRow) => ({
-          category: row.category,
+        fees: (g.fees ?? []).map((row) => ({
+          category: row.category ?? '',
           perKwartaal: row.perKwartaal ?? '',
           perSeizoen: row.perSeizoen ?? '',
         })),
@@ -144,14 +141,12 @@ export default async function MembershipBlockComponent({
       {chooserGroups.length > 0 && (
         <section className="membership-choice">
           <div className="membership-head">
-            {fees?.season && (
-              <p className="membership-head-season">Contributie seizoen {fees.season}</p>
-            )}
+            {season && <p className="membership-head-season">Contributie seizoen {season}</p>}
             <h2 className="membership-head-title">
               {choiceTitle || 'Voor wie is het lidmaatschap?'}
             </h2>
           </div>
-          <MembershipChooser groups={chooserGroups} note={fees?.note ?? ''} />
+          <MembershipChooser groups={chooserGroups} note={feesNote ?? ''} />
         </section>
       )}
 

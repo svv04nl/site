@@ -25,7 +25,6 @@ import { BoardMembersBlock } from './blocks/BoardMembersBlock/config'
 import { TeamDirectoryBlock } from './blocks/TeamDirectoryBlock/config'
 import { SectionHeaderBlock } from './blocks/SectionHeaderBlock/config'
 import { MembershipBlock } from './blocks/MembershipBlock/config'
-import { MembershipFees } from './globals/MembershipFees'
 import { PhotoSummaryBlock } from './blocks/PhotoSummaryBlock/config'
 import { InfoCardsBlock } from './blocks/InfoCardsBlock/config'
 import { PathwayBlock } from './blocks/PathwayBlock/config'
@@ -113,7 +112,6 @@ export default buildConfig({
     Donations,
     TeamStaff,
   ],
-  globals: [MembershipFees],
   endpoints: [searchEndpoint, messageSubmitEndpoint],
   editor: lexicalEditor({
     features: ({ defaultFeatures }) => [

@@ -1,4 +1,4 @@
-import type { Contact, MembershipFee } from '@/payload-types'
+import type { Contact } from '@/payload-types'
 import { toContact } from '@/lib/app-api/contacts'
 import { slugify } from '@/lib/app-api/format'
 import { hrefToTarget, linkToHref, screenTarget } from '@/lib/app-api/links'
@@ -13,8 +13,6 @@ type LexNode = { type?: string; children?: LexNode[]; [key: string]: any }
 export type RichTextContext = {
   /** Page on the website, for blocks the app cannot show ("Bekijk op de website"). */
   webUrl?: string
-  /** The global "Contributie", for the lidmaatschap block (it only points at the fees). */
-  membershipFees?: MembershipFee | null
 }
 
 // Lexical text format bit flags.
@@ -149,7 +147,7 @@ const contactOf = (value: unknown): BlockDto[] =>
     : []
 
 /** The lidmaatschap block as plain blocks: every group one after the other, with its fees. */
-function membershipBlocks(fields: any, ctx: RichTextContext): BlockDto[] {
+function membershipBlocks(fields: any): BlockDto[] {
   const out: BlockDto[] = []
   const intro = fields.intro ?? {}
   if (intro.title) {
@@ -174,12 +172,12 @@ function membershipBlocks(fields: any, ctx: RichTextContext): BlockDto[] {
     if (steps.length) {
       out.push({ type: 'list', ordered: true, items: steps.map((text: string) => [{ text }]) })
     }
-    const rows = (ctx.membershipFees?.rows ?? []).filter((row) => row.target === group.target)
+    const rows = (group.fees ?? []) as any[]
     if (rows.length) {
       out.push({
         ...pricingTable({ rows }),
         title: `Contributie ${String(group.label).toLowerCase()}`,
-        ...(ctx.membershipFees?.season ? { season: ctx.membershipFees.season } : {}),
+        ...(fields.season ? { season: fields.season } : {}),
       } as BlockDto)
     }
     if (group.ctaLabel && group.ctaUrl) {
@@ -191,8 +189,8 @@ function membershipBlocks(fields: any, ctx: RichTextContext): BlockDto[] {
     }
     out.push(...contactOf(group.contact))
   }
-  if (ctx.membershipFees?.note) {
-    out.push(paragraphOf(ctx.membershipFees.note))
+  if (fields.feesNote) {
+    out.push(paragraphOf(fields.feesNote))
   }
   const volunteer = fields.volunteer ?? {}
   if (volunteer.text) {
@@ -283,7 +281,7 @@ function blockOf(node: LexNode, ctx: RichTextContext): BlockDto[] {
     case 'pricingTableBlock':
       return [pricingTable(fields)]
     case 'membershipBlock':
-      return membershipBlocks(fields, ctx)
+      return membershipBlocks(fields)
     case 'photoSummaryBlock': {
       const image = toImage(fields.image, 'teamPhoto')
       const facts = ((fields.items ?? []) as any[]).filter((i) => i.label && i.value)

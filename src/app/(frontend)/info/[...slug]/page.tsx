@@ -18,14 +18,5 @@ export default async function InfoPage({ params }: Props) {
   const leafSlug = slug[slug.length - 1]
   const page = await loadPage(`/info/${slug.join('/')}`, scope, leafSlug)
 
-  return (
-    <CmsPage
-      title={page.title}
-      scope={scope}
-      basePath="/info"
-      content={page.content}
-      showSubpageMenu={false}
-      slug={leafSlug}
-    />
-  )
+  return <CmsPage title={page.title} content={page.content} />
 }

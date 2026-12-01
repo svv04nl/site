@@ -21,7 +21,10 @@ import * as migration_20261130_170000_membership_fees from './20261130_170000_me
 import * as migration_20261130_171000_lidmaatschap_page from './20261130_171000_lidmaatschap_page';
 import * as migration_20261130_190000_document_cards from './20261130_190000_document_cards';
 import * as migration_20261130_190000_jongste_jeugd_page from './20261130_190000_jongste_jeugd_page';
+import * as migration_20261130_190530_membership_fees_into_block from './20261130_190530_membership_fees_into_block';
 import * as migration_20261130_193000_jongste_jeugd_contacts from './20261130_193000_jongste_jeugd_contacts';
+import * as migration_20261130_193014_wedstrijdsecretariaat from './20261130_193014_wedstrijdsecretariaat';
+import * as migration_20261130_200000_hide_ledenadministratie_on_contact from './20261130_200000_hide_ledenadministratie_on_contact';
 
 export const migrations = [
   {
@@ -140,8 +143,23 @@ export const migrations = [
     name: '20261130_190000_jongste_jeugd_page',
   },
   {
+    up: migration_20261130_190530_membership_fees_into_block.up,
+    down: migration_20261130_190530_membership_fees_into_block.down,
+    name: '20261130_190530_membership_fees_into_block',
+  },
+  {
     up: migration_20261130_193000_jongste_jeugd_contacts.up,
     down: migration_20261130_193000_jongste_jeugd_contacts.down,
     name: '20261130_193000_jongste_jeugd_contacts',
+  },
+  {
+    up: migration_20261130_193014_wedstrijdsecretariaat.up,
+    down: migration_20261130_193014_wedstrijdsecretariaat.down,
+    name: '20261130_193014_wedstrijdsecretariaat',
+  },
+  {
+    up: migration_20261130_200000_hide_ledenadministratie_on_contact.up,
+    down: migration_20261130_200000_hide_ledenadministratie_on_contact.down,
+    name: '20261130_200000_hide_ledenadministratie_on_contact',
   },
 ];

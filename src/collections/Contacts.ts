@@ -94,6 +94,16 @@ export const Contacts: CollectionConfig = {
       label: 'Telefoon (06-nummer)',
     },
     {
+      name: 'whatsapp',
+      type: 'checkbox',
+      label: 'WhatsApp op dit nummer',
+      defaultValue: false,
+      admin: {
+        description:
+          'Toont een grote WhatsApp-knop op de contactpagina. Alleen aanzetten als dit contact WhatsApp-berichten wil ontvangen (bijv. een WhatsApp Business-account).',
+      },
+    },
+    {
       name: 'photo',
       type: 'upload',
       relationTo: 'media',

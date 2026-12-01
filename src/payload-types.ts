@@ -107,12 +107,8 @@ export interface Config {
     defaultIDType: number;
   };
   fallbackLocale: null;
-  globals: {
-    'membership-fees': MembershipFee;
-  };
-  globalsSelect: {
-    'membership-fees': MembershipFeesSelect<false> | MembershipFeesSelect<true>;
-  };
+  globals: {};
+  globalsSelect: {};
   locale: null;
   widgets: {
     collections: CollectionsWidget;
@@ -393,7 +389,7 @@ export interface Page {
   id: number;
   title: string;
   /**
-   * Bepaalt het adres en het menu. Doelgroep: /ouders/<slug>, met de andere pagina's van die doelgroep in de zijbalk. Info: /info/<slug>, in geen enkel menu; link ernaar vanaf de doelgroeppagina's.
+   * Bepaalt het adres en het menu. Doelgroep: /ouders/<slug>. Info: /info/<slug>, in geen enkel menu; link ernaar vanaf de doelgroeppagina's.
    */
   section: 'vereniging' | 'commissies' | 'meedoen' | 'doelgroep' | 'info';
   audience?: (number | null) | Audience;
@@ -406,11 +402,11 @@ export interface Page {
    */
   actionLabel?: string | null;
   /**
-   * Maakt dit een subpagina met een geneste URL, bijv. /vereniging/lidmaatschap/taken. Subpagina's verschijnen niet in het menu of de zijbalk — alleen bereikbaar via een link vanaf de bovenliggende pagina.
+   * Maakt dit een subpagina met een geneste URL, bijv. /vereniging/lidmaatschap/taken. Subpagina's verschijnen niet in het menu, alleen bereikbaar via een link vanaf de bovenliggende pagina.
    */
   parent?: (number | null) | Page;
   /**
-   * Verbergt deze pagina uit de Vereniging/Commissies-dropdown en de "pagina's"-zijbalk. De pagina blijft gewoon bereikbaar via een directe link.
+   * Verbergt deze pagina uit de Vereniging/Commissies-dropdown. De pagina blijft gewoon bereikbaar via een directe link.
    */
   hideFromNav?: boolean | null;
   content?: {
@@ -670,6 +666,10 @@ export interface Contact {
     | null;
   email?: string | null;
   phone?: string | null;
+  /**
+   * Toont een grote WhatsApp-knop op de contactpagina. Alleen aanzetten als dit contact WhatsApp-berichten wil ontvangen (bijv. een WhatsApp Business-account).
+   */
+  whatsapp?: boolean | null;
   /**
    * Optioneel. Wordt getoond als aanspreekpunt op de doelgroeppagina's.
    */
@@ -1107,6 +1107,7 @@ export interface ContactsSelect<T extends boolean = true> {
       };
   email?: T;
   phone?: T;
+  whatsapp?: T;
   photo?: T;
   group?: T;
   order?: T;
@@ -1336,60 +1337,6 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   batch?: T;
   updatedAt?: T;
   createdAt?: T;
-}
-/**
- * De tarieven op de pagina Lidmaatschap. Pas ze hier aan als de contributie verandert, de pagina zelf hoeft dan niet aangepast te worden.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "membership-fees".
- */
-export interface MembershipFee {
-  id: number;
-  /**
-   * Bijvoorbeeld "2025-2026". Staat boven de tarieven.
-   */
-  season?: string | null;
-  rows?:
-    | {
-        category: string;
-        /**
-         * Bij welke keuze op de pagina dit tarief staat.
-         */
-        target: 'jeugd' | 'senioren' | 'overig';
-        /**
-         * Bijvoorbeeld "€37,45".
-         */
-        perKwartaal?: string | null;
-        /**
-         * Bijvoorbeeld "€149,80" of "Echtpaar: €37,50".
-         */
-        perSeizoen?: string | null;
-        id?: string | null;
-      }[]
-    | null;
-  note?: string | null;
-  updatedAt?: string | null;
-  createdAt?: string | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "membership-fees_select".
- */
-export interface MembershipFeesSelect<T extends boolean = true> {
-  season?: T;
-  rows?:
-    | T
-    | {
-        category?: T;
-        target?: T;
-        perKwartaal?: T;
-        perSeizoen?: T;
-        id?: T;
-      };
-  note?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

@@ -1,29 +1,26 @@
-import { readFileSync } from 'fs'
-import { join } from 'path'
 import { getPayload } from 'payload'
 import config from '@payload-config'
 import { SITE_URL } from '@/lib/app-api/config'
 import { appRouteWithParams, notFound, slugParam, TTL } from '@/lib/app-api/http'
 import { anchorsOf, lexicalToBlocks, markdownToBlocks } from '@/lib/app-api/richtext'
 import { resolvePagePath } from '@/lib/pages'
-import { findMembershipFees, hasBlock } from '@/lib/membership'
+import { cookiesMarkdown } from '@/content/cookies'
+import { privacyMarkdown } from '@/content/privacy'
 
 export const dynamic = 'force-dynamic'
 
 // The privacy and cookie statements are not CMS pages; they live in src/content as markdown.
 const LEGAL = {
-  privacy: { title: 'Privacyverklaring', file: 'privacy.md' },
-  cookies: { title: 'Cookiebeleid', file: 'cookies.md' },
+  privacy: { title: 'Privacyverklaring', markdown: privacyMarkdown },
+  cookies: { title: 'Cookiebeleid', markdown: cookiesMarkdown },
 } as const
 
 export const GET = appRouteWithParams<{ slug: string }>(TTL.content, async (_request, { slug }) => {
   slugParam(slug, 'Deze pagina')
 
   if (slug === 'privacy' || slug === 'cookies') {
-    const { title, file } = LEGAL[slug]
-    const content = markdownToBlocks(
-      readFileSync(join(process.cwd(), 'src/content', file), 'utf-8'),
-    )
+    const { title, markdown } = LEGAL[slug]
+    const content = markdownToBlocks(markdown)
     return {
       slug,
       title,
@@ -49,10 +46,7 @@ export const GET = appRouteWithParams<{ slug: string }>(TTL.content, async (_req
   }
 
   const webUrl = `${SITE_URL}${await resolvePagePath(payload, page)}`
-  const membershipFees = hasBlock(page.content, 'membershipBlock')
-    ? await findMembershipFees()
-    : null
-  const content = lexicalToBlocks(page.content, { webUrl, membershipFees })
+  const content = lexicalToBlocks(page.content, { webUrl })
   return {
     slug: page.slug,
     title: page.title,
