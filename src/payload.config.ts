@@ -24,6 +24,8 @@ import { AdFormatsBlock } from './blocks/AdFormatsBlock/config'
 import { BoardMembersBlock } from './blocks/BoardMembersBlock/config'
 import { TeamDirectoryBlock } from './blocks/TeamDirectoryBlock/config'
 import { SectionHeaderBlock } from './blocks/SectionHeaderBlock/config'
+import { ProductGridBlock } from './blocks/ProductGridBlock/config'
+import { FeatureCardBlock } from './blocks/FeatureCardBlock/config'
 import { MembershipBlock } from './blocks/MembershipBlock/config'
 import { PhotoSummaryBlock } from './blocks/PhotoSummaryBlock/config'
 import { InfoCardsBlock } from './blocks/InfoCardsBlock/config'
@@ -41,6 +43,8 @@ import { Messages } from './collections/Messages'
 import { Donations } from './collections/Donations'
 import { Fundraisers } from './collections/Fundraisers'
 import { TeamStaff } from './collections/TeamStaff'
+import { Products } from './collections/Products'
+import { ShopSettings } from './globals/ShopSettings'
 import { searchEndpoint } from './endpoints/search'
 import { messageSubmitEndpoint } from './endpoints/message-submit'
 import { mediaFileUrl } from './lib/media-sizes'
@@ -111,7 +115,9 @@ export default buildConfig({
     Fundraisers,
     Donations,
     TeamStaff,
+    Products,
   ],
+  globals: [ShopSettings],
   endpoints: [searchEndpoint, messageSubmitEndpoint],
   editor: lexicalEditor({
     features: ({ defaultFeatures }) => [
@@ -158,6 +164,8 @@ export default buildConfig({
           BoardMembersBlock,
           TeamDirectoryBlock,
           SectionHeaderBlock,
+          ProductGridBlock,
+          FeatureCardBlock,
           MembershipBlock,
           PhotoSummaryBlock,
           InfoCardsBlock,
