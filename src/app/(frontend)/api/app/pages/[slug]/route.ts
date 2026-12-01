@@ -6,7 +6,6 @@ import { anchorsOf, lexicalToBlocks, markdownToBlocks } from '@/lib/app-api/rich
 import { resolvePagePath } from '@/lib/pages'
 import { cookiesMarkdown } from '@/content/cookies'
 import { privacyMarkdown } from '@/content/privacy'
-import { findMembershipFees, hasBlock } from '@/lib/membership'
 
 export const dynamic = 'force-dynamic'
 
@@ -47,10 +46,7 @@ export const GET = appRouteWithParams<{ slug: string }>(TTL.content, async (_req
   }
 
   const webUrl = `${SITE_URL}${await resolvePagePath(payload, page)}`
-  const membershipFees = hasBlock(page.content, 'membershipBlock')
-    ? await findMembershipFees()
-    : null
-  const content = lexicalToBlocks(page.content, { webUrl, membershipFees })
+  const content = lexicalToBlocks(page.content, { webUrl })
   return {
     slug: page.slug,
     title: page.title,

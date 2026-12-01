@@ -1,10 +1,8 @@
 import type { Block } from 'payload'
-import { MEMBERSHIP_TARGETS } from '@/globals/MembershipFees'
-
 /**
  * The lidmaatschap page: an intro with Bram, a choice "voor wie" with the steps, the fees and a
- * contact per group, and volunteering next to cancelling. The fees come from the global
- * "Contributie" (membership-fees), so they can change without touching the page.
+ * contact per group, and volunteering next to cancelling. The fees live in the block itself, so
+ * whatever reads the page (site, assistant, app) has them without a separate lookup.
  */
 export const MembershipBlock: Block = {
   slug: 'membershipBlock',
@@ -59,27 +57,33 @@ export const MembershipBlock: Block = {
       defaultValue: 'Voor wie is het lidmaatschap?',
     },
     {
+      type: 'row',
+      fields: [
+        {
+          name: 'season',
+          type: 'text',
+          label: 'Seizoen van de tarieven',
+          admin: { description: 'Bijvoorbeeld "2025-2026". Staat boven de keuze.' },
+        },
+        {
+          name: 'feesNote',
+          type: 'text',
+          label: 'Opmerking onder de tarieven',
+          defaultValue: 'De contributie wordt per kwartaal automatisch geïncasseerd.',
+        },
+      ],
+    },
+    {
       name: 'groups',
       type: 'array',
       label: 'Keuzes',
       labels: { singular: 'Keuze', plural: 'Keuzes' },
       minRows: 1,
       maxRows: 3,
-      admin: {
-        description:
-          'Elke keuze toont de tarieven met dezelfde "Voor wie" uit Contributie (in het menu Globals).',
-      },
       fields: [
         {
           type: 'row',
           fields: [
-            {
-              name: 'target',
-              type: 'select',
-              label: 'Tarieven van',
-              required: true,
-              options: [...MEMBERSHIP_TARGETS],
-            },
             { name: 'label', type: 'text', label: 'Knop', required: true },
             {
               name: 'sub',
@@ -96,6 +100,32 @@ export const MembershipBlock: Block = {
           label: 'Stappen',
           labels: { singular: 'Stap', plural: 'Stappen' },
           fields: [{ name: 'text', type: 'text', label: 'Stap', required: true }],
+        },
+        {
+          name: 'fees',
+          type: 'array',
+          label: 'Tarieven',
+          labels: { singular: 'Tarief', plural: 'Tarieven' },
+          fields: [
+            {
+              type: 'row',
+              fields: [
+                { name: 'category', type: 'text', label: 'Categorie', required: true },
+                {
+                  name: 'perKwartaal',
+                  type: 'text',
+                  label: 'Per kwartaal',
+                  admin: { description: 'Bijvoorbeeld "€37,45".' },
+                },
+                {
+                  name: 'perSeizoen',
+                  type: 'text',
+                  label: 'Per seizoen',
+                  admin: { description: 'Bijvoorbeeld "€149,80" of "Echtpaar: €37,50".' },
+                },
+              ],
+            },
+          ],
         },
         {
           type: 'row',
