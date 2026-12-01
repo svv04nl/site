@@ -1,11 +1,12 @@
 'use client'
 
-import React, { useId, useRef, useState } from 'react'
+import React, { useEffect, useId, useRef, useState } from 'react'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { Popup } from '@/components/ui/Popup'
 import { saveCookieConsent, useCookieConsent, type CookieConsent } from '@/lib/cookie-consent'
 
-const Icon = ({ name, size = 18 }: { name: 'close' | 'sliders' | 'cookie'; size?: number }) => (
+const Icon = ({ name, size = 18 }: { name: 'close' | 'sliders'; size?: number }) => (
   <svg
     width={size}
     height={size}
@@ -25,28 +26,34 @@ const Icon = ({ name, size = 18 }: { name: 'close' | 'sliders' | 'cookie'; size?
         <circle cx="15" cy="17" r="2.5" fill="#fff" />
       </>
     )}
-    {name === 'cookie' && (
-      <>
-        <path d="M21 12.5A9 9 0 1 1 11.5 3a3 3 0 0 0 3.5 3.5 3 3 0 0 0 3 3 3 3 0 0 0 3 3z" />
-        <circle cx="8.5" cy="10" r="0.6" fill="currentColor" />
-        <circle cx="15" cy="15" r="0.6" fill="currentColor" />
-        <circle cx="10" cy="16" r="0.6" fill="currentColor" />
-      </>
-    )}
   </svg>
 )
 
 const Eyebrow = () => <span className="cookie-eyebrow">Cookies</span>
 
+// The "Cookies" link in the footer opens the settings through this event.
+const OPEN_EVENT = 'svv:cookie-instellingen'
+export const openCookieSettings = () => window.dispatchEvent(new Event(OPEN_EVENT))
+
+// The pages the popup links to: there it stays away, so they can be read before choosing.
+const NO_POPUP_PATHS = ['/cookies', '/privacy']
+
 /**
  * Cookie choice. No choice yet: a popup in the middle over a blurred page (a sheet from the
  * bottom on a phone) that stays until a choice is made. "Zelf instellen" swaps it for the
- * settings, in the same shared Popup. After a choice a round button bottom
- * left opens the settings again. The choice only switches Microsoft Clarity (see Clarity.tsx).
+ * settings, in the same shared Popup. Afterwards the "Cookies" link in the footer opens the
+ * settings again. The choice only switches Microsoft Clarity (see Clarity.tsx).
  */
 export function CookieConsentBanner() {
   const consent = useCookieConsent()
   const [settingsOpen, setSettingsOpen] = useState(false)
+  const pathname = usePathname()
+
+  useEffect(() => {
+    const open = () => setSettingsOpen(true)
+    window.addEventListener(OPEN_EVENT, open)
+    return () => window.removeEventListener(OPEN_EVENT, open)
+  }, [])
 
   // SSR and hydration: the choice is not known yet.
   if (consent === undefined) {
@@ -64,20 +71,20 @@ export function CookieConsentBanner() {
     )
   }
 
-  if (consent) {
-    return (
-      <button
-        type="button"
-        className="cookie-reopen"
-        aria-label="Cookie-instellingen"
-        onClick={() => setSettingsOpen(true)}
-      >
-        <Icon name="cookie" size={24} />
-      </button>
-    )
+  if (consent || NO_POPUP_PATHS.includes(pathname)) {
+    return null
   }
 
   return <CookieBanner onChoose={choose} onSettings={() => setSettingsOpen(true)} />
+}
+
+/** The "Cookies" link in the footer: opens the cookie settings. */
+export function CookieSettingsButton() {
+  return (
+    <button type="button" onClick={openCookieSettings}>
+      Cookies
+    </button>
+  )
 }
 
 function CookieBanner({
@@ -162,7 +169,7 @@ function CookieSettings({
       </div>
       <p className="cookie-text">
         Kies welke cookies je toestaat. Noodzakelijke cookies staan altijd aan, anders werkt de site
-        niet.
+        niet. <Link href="/cookies">Lees het cookiebeleid</Link>
       </p>
       <ul className="cookie-categories">
         <li>

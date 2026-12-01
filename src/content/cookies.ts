@@ -1,4 +1,5 @@
-SVV'04 Schoonebeek maakt gebruik van cookies op deze website. In dit cookiebeleid leggen wij uit wat cookies zijn, welke cookies wij gebruiken en waarom.
+// Bundled as a module: the Worker has no filesystem to read a .md file from at runtime.
+export const cookiesMarkdown = `SVV'04 Schoonebeek maakt gebruik van cookies op deze website. In dit cookiebeleid leggen wij uit wat cookies zijn, welke cookies wij gebruiken en waarom.
 
 ## Wat zijn cookies?
 
@@ -31,3 +32,4 @@ Meer informatie over het beheren van cookies vindt u op de website van uw browse
 ## Contact
 
 Heeft u vragen over ons cookiebeleid? Neem dan contact op via [onze contactpagina](/contact) of stuur een e-mail naar [secretaris@svv04.nl](mailto:secretaris@svv04.nl).
+`

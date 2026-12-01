@@ -227,30 +227,3 @@
     outline-offset: 2px;
   }
 }
-
-.cookie-reopen {
-  align-items: center;
-  background: var(--color-dark);
-  border: 0;
-  border-radius: 50%;
-  bottom: 1.5rem;
-  box-shadow: 0 8px 24px rgb(0 0 0 / 35%);
-  color: var(--color-white);
-  cursor: pointer;
-  display: flex;
-  height: 3.25rem;
-  justify-content: center;
-  left: 1.5rem;
-  position: fixed;
-  width: 3.25rem;
-  z-index: 900;
-
-  &:hover {
-    background: #333;
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--color-primary);
-    outline-offset: 3px;
-  }
-}
