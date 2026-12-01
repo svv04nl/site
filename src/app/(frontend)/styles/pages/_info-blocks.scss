@@ -1,0 +1,286 @@
+// ─── Photo summary, info cards, link bar and pathway blocks ──────────────────
+// First used on De jongste jeugd. Scoped under .static-page-body so they win over its generic
+// h2/h3/p/dl/a rules.
+
+.static-page-body {
+  // Wide screen: photo left, the grey "In het kort" panel attached on the right.
+  // Narrower: the photo over the full width, the panel attached under it.
+  .photo-summary {
+    margin: 0 0 2rem;
+  }
+
+  @media screen and (min-width: #{$breakpoint-tablet-landscape + 1}) {
+    .photo-summary:has(.photo-summary-image) {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+
+      .photo-summary-image {
+        aspect-ratio: auto;
+        border-radius: 12px 0 0 12px;
+        height: 100%;
+        min-height: 320px;
+      }
+
+      .photo-summary-panel {
+        border-radius: 0 12px 12px 0;
+        justify-content: center;
+      }
+
+      .photo-summary-facts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+  }
+
+  .photo-summary-image {
+    aspect-ratio: 21 / 9;
+    border-radius: 12px 12px 0 0;
+    display: block;
+    height: auto;
+    object-fit: cover;
+    width: 100%;
+
+    @media screen and (max-width: $breakpoint-mobile-lg) {
+      aspect-ratio: 16 / 10;
+    }
+  }
+
+  .photo-summary-panel {
+    background: var(--color-light);
+    border-radius: 0 0 12px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.4rem 1.5rem 1.5rem;
+  }
+
+  // Without a photo the panel stands on its own.
+  .photo-summary-panel:first-child {
+    border-radius: 12px;
+  }
+
+  .photo-summary-head {
+    align-items: center;
+    display: flex;
+    gap: 0.75rem;
+    justify-content: space-between;
+  }
+
+  .photo-summary-title {
+    color: var(--color-dark);
+    font-family: var(--font-heading);
+    font-size: 1.6rem;
+    font-weight: 800;
+    line-height: 1.1;
+    margin: 0;
+    text-transform: uppercase;
+  }
+
+  // Bram in a white circle, as on the lidmaatschap page.
+  .photo-summary-bram {
+    background: var(--color-white);
+    border-radius: 50%;
+    flex: 0 0 64px;
+    height: 64px;
+    overflow: hidden;
+    position: relative;
+
+    img {
+      bottom: -6px;
+      height: auto;
+      left: 50%;
+      position: absolute;
+      transform: translateX(-50%);
+      width: 54px;
+    }
+  }
+
+  .photo-summary-text {
+    font-size: 0.9375rem;
+    margin: 0;
+  }
+
+  // The facts as white tiles in a row; two per row on a phone.
+  .photo-summary-facts {
+    display: grid;
+    gap: 0.6rem;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    margin: 0;
+
+    div {
+      background: var(--color-white);
+      border-radius: 10px;
+      padding: 0.7rem 0.9rem;
+    }
+
+    dt {
+      color: #666;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    dd {
+      color: var(--color-dark);
+      font-family: var(--font-heading);
+      font-size: 1.1rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin: 0.1rem 0 0;
+    }
+
+    @media screen and (max-width: $breakpoint-mobile-lg) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .photo-summary-button {
+    align-self: flex-start;
+
+    @media screen and (max-width: $breakpoint-mobile-lg) {
+      align-self: stretch;
+    }
+  }
+
+  // Short cards side by side.
+  .info-cards {
+    display: grid;
+    gap: 0.9rem;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    margin: 0 0 2rem;
+  }
+
+  .info-card {
+    border: 1px solid #e6e6e6;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    padding: 1.1rem 1.25rem;
+
+    h3 {
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin: 0 0 0.4rem;
+      text-transform: uppercase;
+    }
+
+    p {
+      margin: 0;
+    }
+  }
+
+  // A contact card at the bottom of an info card, full width of the card.
+  .info-card-contact {
+    margin-top: auto;
+    padding-top: 0.9rem;
+
+    .contact-person-card {
+      max-width: none;
+    }
+  }
+
+  // Text with a button on the right.
+  .link-bar {
+    align-items: center;
+    border: 1px solid #e6e6e6;
+    border-radius: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+    margin: 0 0 2rem;
+    padding: 1rem 1.25rem;
+  }
+
+  .link-bar-icon {
+    color: var(--color-primary);
+    flex-shrink: 0;
+  }
+
+  .link-bar-text {
+    flex: 1 1 280px;
+    margin: 0;
+  }
+
+  .link-bar-button {
+    @media screen and (max-width: $breakpoint-mobile-lg) {
+      width: 100%;
+    }
+  }
+
+  // Clickable steps with the chosen step's text under them.
+  .pathway {
+    margin: 0 0 2rem;
+  }
+
+  .pathway-title {
+    margin-top: 0;
+  }
+
+  .pathway-intro {
+    margin: 0 0 0.75rem;
+  }
+
+  .pathway-steps {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .pathway-arrow {
+    color: #999;
+  }
+
+  .pathway-step {
+    background: var(--color-light);
+    border: 1px solid transparent;
+    border-radius: 999px;
+    color: var(--color-dark);
+    cursor: pointer;
+    font-family: var(--font-heading);
+    font-size: 1.05rem;
+    font-weight: 700;
+    min-height: 44px;
+    padding: 0.4rem 1rem;
+    transition:
+      background-color 0.15s ease,
+      border-color 0.15s ease;
+
+    &:hover {
+      border-color: var(--color-primary);
+    }
+
+    &--active,
+    &--active:hover {
+      background: var(--color-primary);
+      border-color: var(--color-primary);
+      color: var(--color-white);
+    }
+  }
+
+  .pathway-panel {
+    background: var(--color-light);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+
+    b {
+      color: var(--color-dark);
+      display: block;
+      font-family: var(--font-heading);
+      font-size: 1.15rem;
+    }
+
+    p {
+      margin: 0.2rem 0 0;
+    }
+  }
+
+  @media screen and (max-width: $breakpoint-mobile-lg) {
+    .pathway-arrow {
+      display: none;
+    }
+  }
+}

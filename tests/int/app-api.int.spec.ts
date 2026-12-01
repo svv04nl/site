@@ -302,6 +302,43 @@ describe('lexicalToBlocks', () => {
       { type: 'paragraph', children: [{ text: 'Voor 1 juni.' }] },
     ])
   })
+
+  it('shows a pathway block as a numbered list and a link bar as a cta', () => {
+    const blocks = lexicalToBlocks(
+      state(
+        {
+          type: 'block',
+          fields: {
+            blockType: 'pathwayBlock',
+            steps: [
+              { label: "Puppy's", text: 'Kennismaken.' },
+              { label: 'JO-7 en JO-8', text: 'Samen spelen.' },
+            ],
+          },
+        },
+        {
+          type: 'block',
+          fields: {
+            blockType: 'linkBarBlock',
+            text: 'In de WhatsApp-groep.',
+            buttonLabel: 'Naar de groep',
+            buttonUrl: '/info/whatsapp-community',
+          },
+        },
+      ),
+    )
+    expect(blocks).toMatchObject([
+      {
+        type: 'list',
+        ordered: true,
+        items: [
+          [{ text: "Puppy's: ", bold: true }, { text: 'Kennismaken.' }],
+          [{ text: 'JO-7 en JO-8: ', bold: true }, { text: 'Samen spelen.' }],
+        ],
+      },
+      { type: 'cta', title: 'Naar de groep', text: 'In de WhatsApp-groep.' },
+    ])
+  })
 })
 
 describe('markdownToBlocks', () => {

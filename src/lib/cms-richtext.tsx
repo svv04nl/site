@@ -16,6 +16,10 @@ import BoardMembersBlockComponent from '@/blocks/BoardMembersBlock/Component'
 import TeamDirectoryBlockComponent from '@/blocks/TeamDirectoryBlock/Component'
 import SectionHeaderBlockComponent from '@/blocks/SectionHeaderBlock/Component'
 import MembershipBlockComponent from '@/blocks/MembershipBlock/Component'
+import PhotoSummaryBlockComponent from '@/blocks/PhotoSummaryBlock/Component'
+import InfoCardsBlockComponent from '@/blocks/InfoCardsBlock/Component'
+import PathwayBlockComponent from '@/blocks/PathwayBlock/Component'
+import LinkBarBlockComponent from '@/blocks/LinkBarBlock/Component'
 import { defaultJSXConverters } from '@/lib/richtext'
 import type { JSXConvertersFunction } from '@payloadcms/richtext-lexical/react'
 
@@ -75,6 +79,35 @@ export const cmsJsxConverters: JSXConvertersFunction = (args) => ({
         groups={node.fields.groups}
         volunteer={node.fields.volunteer}
         cancel={node.fields.cancel}
+      />
+    ),
+    photoSummaryBlock: ({ node }: { node: any }) => (
+      <PhotoSummaryBlockComponent
+        image={node.fields.image}
+        title={node.fields.title}
+        text={node.fields.text}
+        items={node.fields.items}
+        buttonLabel={node.fields.buttonLabel}
+        buttonUrl={node.fields.buttonUrl}
+        showBram={node.fields.showBram}
+      />
+    ),
+    infoCardsBlock: ({ node }: { node: any }) => (
+      <InfoCardsBlockComponent cards={node.fields.cards} />
+    ),
+    pathwayBlock: ({ node }: { node: any }) => (
+      <PathwayBlockComponent
+        title={node.fields.title}
+        intro={node.fields.intro}
+        steps={node.fields.steps}
+      />
+    ),
+    linkBarBlock: ({ node }: { node: any }) => (
+      <LinkBarBlockComponent
+        icon={node.fields.icon}
+        text={node.fields.text}
+        buttonLabel={node.fields.buttonLabel}
+        buttonUrl={node.fields.buttonUrl}
       />
     ),
     packageTiersBlock: ({ node }: { node: any }) => (

@@ -282,6 +282,72 @@ function blockOf(node: LexNode, ctx: RichTextContext): BlockDto[] {
       return [pricingTable(fields)]
     case 'membershipBlock':
       return membershipBlocks(fields)
+    case 'photoSummaryBlock': {
+      const image = toImage(fields.image, 'teamPhoto')
+      const facts = ((fields.items ?? []) as any[]).filter((i) => i.label && i.value)
+      return [
+        ...(image ? [{ type: 'image' as const, image }] : []),
+        { type: 'heading' as const, level: 3 as const, text: fields.title || 'In het kort' },
+        ...(fields.text ? [{ type: 'paragraph' as const, children: [{ text: fields.text }] }] : []),
+        ...(facts.length
+          ? [
+              {
+                type: 'list' as const,
+                ordered: false,
+                items: facts.map((f) => [{ text: `${f.label}: `, bold: true }, { text: f.value }]),
+              },
+            ]
+          : []),
+        ...(fields.buttonLabel && fields.buttonUrl
+          ? [
+              {
+                type: 'cta' as const,
+                title: fields.buttonLabel,
+                action: linkToHref(fields.buttonLabel, fields.buttonUrl),
+              },
+            ]
+          : []),
+      ]
+    }
+    case 'infoCardsBlock':
+      return ((fields.cards ?? []) as any[])
+        .filter((c) => c.title && c.text)
+        .flatMap((c) => [
+          { type: 'heading' as const, level: 3 as const, text: c.title },
+          { type: 'paragraph' as const, children: [{ text: c.text }] },
+          ...contactOf(c.contact),
+        ])
+    case 'pathwayBlock': {
+      const steps = ((fields.steps ?? []) as any[]).filter((s) => s.label && s.text)
+      return [
+        ...(fields.title
+          ? [{ type: 'heading' as const, level: 3 as const, text: fields.title }]
+          : []),
+        ...(fields.intro
+          ? [{ type: 'paragraph' as const, children: [{ text: fields.intro }] }]
+          : []),
+        ...(steps.length
+          ? [
+              {
+                type: 'list' as const,
+                ordered: true,
+                items: steps.map((s) => [{ text: `${s.label}: `, bold: true }, { text: s.text }]),
+              },
+            ]
+          : []),
+      ]
+    }
+    case 'linkBarBlock':
+      return fields.text && fields.buttonLabel && fields.buttonUrl
+        ? [
+            {
+              type: 'cta',
+              title: fields.buttonLabel,
+              text: fields.text,
+              action: linkToHref(fields.buttonLabel, fields.buttonUrl),
+            },
+          ]
+        : []
     case 'appStoreButtonsBlock':
       return [{ type: 'appStoreButtons', app: 'voetbalnl' }]
     case 'galleryBlock':

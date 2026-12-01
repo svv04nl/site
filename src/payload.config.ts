@@ -25,6 +25,10 @@ import { BoardMembersBlock } from './blocks/BoardMembersBlock/config'
 import { TeamDirectoryBlock } from './blocks/TeamDirectoryBlock/config'
 import { SectionHeaderBlock } from './blocks/SectionHeaderBlock/config'
 import { MembershipBlock } from './blocks/MembershipBlock/config'
+import { PhotoSummaryBlock } from './blocks/PhotoSummaryBlock/config'
+import { InfoCardsBlock } from './blocks/InfoCardsBlock/config'
+import { PathwayBlock } from './blocks/PathwayBlock/config'
+import { LinkBarBlock } from './blocks/LinkBarBlock/config'
 import { Users } from './collections/Users'
 import { Media } from './collections/Media'
 import { Posts } from './collections/Posts'
@@ -155,6 +159,10 @@ export default buildConfig({
           TeamDirectoryBlock,
           SectionHeaderBlock,
           MembershipBlock,
+          PhotoSummaryBlock,
+          InfoCardsBlock,
+          PathwayBlock,
+          LinkBarBlock,
         ],
       }),
     ],
