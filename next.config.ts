@@ -65,6 +65,13 @@ const nextConfig: NextConfig = {
       { source: '/jeugd', destination: '/teams', permanent: true },
       // The sponsor options moved to the "Voor jou" page for sponsors.
       { source: '/vereniging/sponsoring', destination: '/sponsoring', permanent: true },
+      // Clubartikelen is called Fanshop now (the page and the article pages under it).
+      { source: '/vereniging/clubartikelen', destination: '/vereniging/fanshop', permanent: true },
+      {
+        source: '/vereniging/clubartikelen/:product',
+        destination: '/vereniging/fanshop/:product',
+        permanent: true,
+      },
       // The committee pages are gone; the trust person now lives under Vereniging.
       {
         source: '/commissies/vertrouwenspersoon',
