@@ -78,3 +78,14 @@
     transform: translateY(-2px);
   }
 }
+
+.btn--whatsapp {
+  background: #25d366;
+  box-shadow: 0 6px 18px rgba(37 211 102 / 0.28);
+  color: var(--color-white) !important;
+
+  &:hover {
+    background: #1da851;
+    transform: translateY(-2px);
+  }
+}

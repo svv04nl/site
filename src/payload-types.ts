@@ -671,6 +671,10 @@ export interface Contact {
   email?: string | null;
   phone?: string | null;
   /**
+   * Toont een grote WhatsApp-knop op de contactpagina. Alleen aanzetten als dit contact WhatsApp-berichten wil ontvangen (bijv. een WhatsApp Business-account).
+   */
+  whatsapp?: boolean | null;
+  /**
    * Optioneel. Wordt getoond als aanspreekpunt op de doelgroeppagina's.
    */
   photo?: (number | null) | Media;
@@ -1107,6 +1111,7 @@ export interface ContactsSelect<T extends boolean = true> {
       };
   email?: T;
   phone?: T;
+  whatsapp?: T;
   photo?: T;
   group?: T;
   order?: T;
