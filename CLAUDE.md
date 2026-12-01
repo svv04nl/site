@@ -811,6 +811,15 @@ Project-specific patterns for this club website, on top of the generic Payload r
 - The contact card links to `/contact?afdeling=<role slug>` (first role with a topic); the function shown on it is that contact's first role title, `contact.label` only overrides it.
 - The sponsor options live on `/sponsoring` (a content layout), not on `/vereniging/sponsoring` (hidden from navigation and redirected in `next.config.ts`; its child page `advertenties-aanleveren` stays under the old path).
 
+### MCP server (`/api/mcp`)
+
+`@payloadcms/plugin-mcp` in `payload.config.ts` lets an AI client (Claude) read and write `posts` and `pages` (find, create, update; no delete). Keys live in the admin under MCP > API keys, only admins manage them; a key acts as its linked user, with that user's access rules, and only gets the operations ticked on it. Connect a client to `https://<site>/api/mcp` with header `Authorization: Bearer <key>`.
+
+- News written over MCP stays a concept: the Posts `beforeChange` hook turns `status: 'published'` back into `draft` when `req.payloadAPI === 'MCP'`. Pages have no concept state, so page edits are live at once.
+- `src/proxy.ts` refuses the key format `payload-mcp-api-keys API-Key ...` everywhere: Payload would otherwise accept an MCP key as a login on the whole REST/GraphQL API, past the per-key ticks.
+- `req.user` can now be a key record too, so narrow with `user.collection === 'users'` before reading `user.role`.
+- To open another collection, add it to the plugin's `collections` and create a migration (new tick columns on the key table).
+
 ### App API (`/api/app/*`)
 
 The public, read-only API of the SVV'04 app. `openapi.yaml` is the contract: change it first, then the code. One route handler per endpoint in `src/app/(frontend)/api/app/`, all shared logic in `src/lib/app-api/`.

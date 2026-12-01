@@ -10,6 +10,12 @@ import {
 
 // Zet de hele website achter de toegangscode uit SITE_ACCESS_CODE (zie lib/access-gate.ts).
 export async function proxy(request: NextRequest) {
+  // MCP keys are only for /api/mcp. Payload would also accept them as a login on the rest of the
+  // API ("payload-mcp-api-keys API-Key ..."), past the per-key MCP permissions.
+  if (request.headers.get('authorization')?.startsWith('payload-mcp-api-keys ')) {
+    return NextResponse.json({ error: 'MCP keys only work on /api/mcp' }, { status: 401 })
+  }
+
   const code = getAccessCode()
   if (!code) {
     return NextResponse.next()

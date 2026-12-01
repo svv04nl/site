@@ -100,7 +100,17 @@ export const Posts: CollectionConfig = {
   },
   hooks: {
     beforeChange: [
-      async ({ data, operation, req }) => {
+      async ({ data, operation, originalDoc, req }) => {
+        // An AI client over MCP only writes concepts; a person publishes in the admin.
+        // (The plugin sets payloadAPI to 'MCP', which Payload's type does not list.)
+        if (
+          (req.payloadAPI as string) === 'MCP' &&
+          data.status === 'published' &&
+          originalDoc?.status !== 'published'
+        ) {
+          data.status = 'draft'
+        }
+
         // Auto-generate slug on create
         if (operation === 'create' && data.title && !data.slug) {
           data.slug = (data.title as string)
