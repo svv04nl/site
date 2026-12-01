@@ -569,6 +569,7 @@
 
 .training-times__team-card {
   border: 1px solid #e8e8e8;
+  border-top: 3px solid var(--color-primary);
   border-radius: 8px;
   padding: 1.1rem 1.25rem;
 }
@@ -576,7 +577,7 @@
 .training-times__team-name {
   font-family: var(--font-heading);
   font-size: 1.25rem;
-  font-weight: 800;
+  font-weight: 700;
   margin: 0 0 0.6rem;
 
   a {
@@ -614,7 +615,7 @@
 }
 
 .training-times__day-name {
-  font-weight: 600;
+  color: #666;
 }
 
 .training-times__time {
@@ -623,7 +624,7 @@
 }
 
 .training-times__field {
-  color: #666;
+  color: #888;
   font-size: 0.875rem;
   grid-column: 2;
 }
