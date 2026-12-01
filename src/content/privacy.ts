@@ -1,4 +1,5 @@
-SVV'04, gevestigd aan De Kampen 18, 7761 CK Schoonebeek, is verantwoordelijk voor de verwerking van persoonsgegevens zoals weergegeven in deze privacyverklaring. Vragen kunnen worden gericht aan [secretaris@svv04.nl](mailto:secretaris@svv04.nl).
+// Bundled as a module: the Worker has no filesystem to read a .md file from at runtime.
+export const privacyMarkdown = `SVV'04, gevestigd aan De Kampen 18, 7761 CK Schoonebeek, is verantwoordelijk voor de verwerking van persoonsgegevens zoals weergegeven in deze privacyverklaring. Vragen kunnen worden gericht aan [secretaris@svv04.nl](mailto:secretaris@svv04.nl).
 
 ## Verwerking van persoonsgegevens
 
@@ -76,3 +77,4 @@ Deze privacyverklaring kan periodiek worden bijgewerkt. De meest actuele versie 
 Voor vragen over deze privacyverklaring kunt u terecht bij onze [contactpagina](/contact) of via [secretaris@svv04.nl](mailto:secretaris@svv04.nl), telefoon 06-12976201.
 
 Bent u van mening dat SVV'04 uw persoonsgegevens niet op de juiste manier verwerkt? Dan heeft u het recht om een klacht in te dienen bij de [Autoriteit Persoonsgegevens](https://www.autoriteitpersoonsgegevens.nl).
+`

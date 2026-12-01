@@ -139,7 +139,17 @@
   display: flex;
   gap: 2rem;
 
-  a {
+  // "Cookies" opens the cookie settings: a button that looks like the links next to it.
+  button {
+    background: none;
+    border: 0;
+    cursor: pointer;
+    font-family: inherit;
+    padding: 0;
+  }
+
+  a,
+  button {
     color: rgba(255 255 255 / 0.6);
     font-size: 0.9rem;
     transition: color 0.15s ease;

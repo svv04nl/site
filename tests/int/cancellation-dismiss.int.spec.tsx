@@ -63,6 +63,8 @@ beforeEach(() => {
   vi.setSystemTime(new Date('2026-11-26T10:00:00Z'))
   vi.stubGlobal('localStorage', memoryStorage())
   vi.stubGlobal('sessionStorage', memoryStorage())
+  // A cookie choice was made: without one the cookie popup goes first (see the test below).
+  localStorage.setItem('svv-cookies', JSON.stringify({ stats: false }))
   setPhone(false)
 })
 afterEach(() => {
@@ -129,6 +131,18 @@ describe('afgelastingsbalk wegklikken', () => {
 
     cleanup()
     show([match(1, '2026-11-28'), match(2, '2026-11-28')])
+    expect(screen.getByRole('dialog')).toBeTruthy()
+  })
+
+  it('telefoon: de popup wacht op de cookiekeuze', () => {
+    localStorage.removeItem('svv-cookies')
+    setPhone(true)
+    show([match(1, '2026-11-28')])
+    expect(screen.queryByRole('dialog')).toBeNull()
+
+    cleanup()
+    localStorage.setItem('svv-cookies', JSON.stringify({ stats: true }))
+    show([match(1, '2026-11-28')])
     expect(screen.getByRole('dialog')).toBeTruthy()
   })
 })
