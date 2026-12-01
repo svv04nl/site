@@ -1,5 +1,6 @@
 import React from 'react'
 import Link from 'next/link'
+import { CookieSettingsButton } from '@/components/CookieConsent'
 import { getPayload } from 'payload'
 import config from '@payload-config'
 
@@ -150,7 +151,7 @@ export default async function FooterServer() {
         <div className="site-footer-inner site-footer-bottom-inner">
           <nav className="site-footer-bottom-links">
             <Link href="/privacy">Privacyverklaring</Link>
-            <Link href="/cookies">Cookies</Link>
+            <CookieSettingsButton />
             <Link href="/contact">Contact</Link>
           </nav>
           <p className="site-footer-copyright">&copy; 2026 SVV&rsquo;04 Schoonebeek</p>

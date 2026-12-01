@@ -16,14 +16,5 @@ export default async function CommissiePage({ params }: Props) {
   const leafSlug = slug[slug.length - 1]
   const page = await loadPage(`/commissies/${slug.join('/')}`, scope, leafSlug)
 
-  return (
-    <CmsPage
-      title={page.title}
-      scope={scope}
-      basePath="/commissies"
-      sectionLabel="Commissies"
-      content={page.content}
-      slug={leafSlug}
-    />
-  )
+  return <CmsPage title={page.title} sectionLabel="Commissies" content={page.content} />
 }

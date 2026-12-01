@@ -39,7 +39,7 @@ export const Pages: CollectionConfig = {
       admin: {
         position: 'sidebar',
         description:
-          "Bepaalt het adres en het menu. Doelgroep: /ouders/<slug>, met de andere pagina's van die doelgroep in de zijbalk. Info: /info/<slug>, in geen enkel menu; link ernaar vanaf de doelgroeppagina's.",
+          "Bepaalt het adres en het menu. Doelgroep: /ouders/<slug>. Info: /info/<slug>, in geen enkel menu; link ernaar vanaf de doelgroeppagina's.",
       },
     },
     {
@@ -82,18 +82,18 @@ export const Pages: CollectionConfig = {
       admin: {
         position: 'sidebar',
         description:
-          "Maakt dit een subpagina met een geneste URL, bijv. /vereniging/lidmaatschap/taken. Subpagina's verschijnen niet in het menu of de zijbalk — alleen bereikbaar via een link vanaf de bovenliggende pagina.",
+          "Maakt dit een subpagina met een geneste URL, bijv. /vereniging/lidmaatschap/taken. Subpagina's verschijnen niet in het menu, alleen bereikbaar via een link vanaf de bovenliggende pagina.",
       },
     },
     {
       name: 'hideFromNav',
       type: 'checkbox',
-      label: 'Verbergen uit menu en zijbalk',
+      label: 'Verbergen uit menu',
       defaultValue: false,
       admin: {
         position: 'sidebar',
         description:
-          'Verbergt deze pagina uit de Vereniging/Commissies-dropdown en de "pagina\'s"-zijbalk. De pagina blijft gewoon bereikbaar via een directe link.',
+          'Verbergt deze pagina uit de Vereniging/Commissies-dropdown. De pagina blijft gewoon bereikbaar via een directe link.',
       },
     },
     {

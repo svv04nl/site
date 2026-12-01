@@ -24,8 +24,8 @@ const csp = [
   // 'unsafe-eval' is only needed for webpack hot-reload in development.
   // maps.googleapis.com loads the Google Maps JavaScript API (AddressBlock).
   // challenges.cloudflare.com is Turnstile (bot check), static.cloudflareinsights.com is
-  // Cloudflare Web Analytics.
-  `script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://static.cloudflareinsights.com https://maps.googleapis.com${isDev ? " 'unsafe-eval'" : ''}`,
+  // Cloudflare Web Analytics, *.clarity.ms is Microsoft Clarity.
+  `script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://static.cloudflareinsights.com https://*.clarity.ms https://maps.googleapis.com${isDev ? " 'unsafe-eval'" : ''}`,
 
   // Inline styles are used by Next.js and various components.
   `style-src 'self' 'unsafe-inline'`,
@@ -35,12 +35,14 @@ const csp = [
 
   // Media comes from our own /media route (R2). Team logos are loaded from logoapi.voetbal.nl.
   // Google Maps tiles/icons are served from maps.gstatic.com and maps.googleapis.com.
-  `img-src 'self' data: blob: https://logoapi.voetbal.nl https://maps.gstatic.com https://maps.googleapis.com`,
+  // Microsoft Clarity uses *.clarity.ms and c.bing.com.
+  `img-src 'self' data: blob: https://logoapi.voetbal.nl https://maps.gstatic.com https://maps.googleapis.com https://*.clarity.ms https://c.bing.com`,
 
   // Client-side TanStack Query hooks fetch live sports data directly from Sportlink.
   // Cloudflare Web Analytics sends beacons to cloudflareinsights.com.
   // Google Maps JS API (geocoding, tile requests) calls maps.googleapis.com.
-  `connect-src 'self' https://data.sportlink.com https://cloudflareinsights.com https://maps.googleapis.com${isDev ? ' ws://localhost:*' : ''}`,
+  // Microsoft Clarity uploads sessions to *.clarity.ms and c.bing.com.
+  `connect-src 'self' https://data.sportlink.com https://cloudflareinsights.com https://*.clarity.ms https://c.bing.com https://maps.googleapis.com${isDev ? ' ws://localhost:*' : ''}`,
 
   // Turnstile renders its check in an iframe.
   `frame-src https://challenges.cloudflare.com`,
