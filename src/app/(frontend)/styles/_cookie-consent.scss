@@ -1,39 +1,37 @@
 // ─── Cookies ──────────────────────────────────────────────────────────────────
-// The cookie banner (components/CookieConsent.tsx): a card bottom left on a computer, a sheet
-// from the bottom on a phone. The settings use the shared popup frame (_popup.scss).
+// The cookie popup (components/CookieConsent.tsx) in the shared popup frame (_popup.scss), over
+// a blurred page. The settings are wider: three buttons side by side.
 
-.cookie-banner {
-  animation: popup-pop 0.2s ease;
-  background: var(--color-white);
-  border-radius: 8px;
-  bottom: 2rem;
-  box-shadow: 0 20px 50px rgb(0 0 0 / 35%);
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  left: 2rem;
-  padding: 1.75rem;
-  position: fixed;
-  width: min(460px, calc(100vw - 4rem));
-  // Above Bram (950), below the popups (1000).
-  z-index: 960;
+.cookie-popup {
+  .popup-shade {
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
 
-  @media screen and (max-width: #{$breakpoint-mobile-lg}) {
-    animation-name: popup-slide;
-    border-radius: 16px 16px 0 0;
-    bottom: 0;
-    box-shadow: 0 -12px 40px rgb(0 0 0 / 35%);
-    gap: 0.875rem;
-    left: 0;
-    padding: 1.5rem 1.25rem 1.75rem;
-    width: 100%;
+  .popup-box {
+    border-radius: 8px;
+    max-width: 37.5rem;
+    padding: 1.75rem;
 
-    .cookie-actions {
-      flex-direction: column-reverse;
+    @media screen and (max-width: #{$breakpoint-mobile-lg}) {
+      border-radius: 16px 16px 0 0;
+      padding: 1.5rem 1.25rem 1.75rem;
     }
+  }
 
-    .cookie-settings-link {
-      align-self: center;
+  &--banner .popup-box {
+    max-width: 460px;
+
+    @media screen and (max-width: #{$breakpoint-mobile-lg}) {
+      max-width: none;
+
+      .cookie-actions {
+        flex-direction: column-reverse;
+      }
+
+      .cookie-settings-link {
+        align-self: center;
+      }
     }
   }
 }
@@ -98,8 +96,7 @@
   &--three {
     border-top: 1px solid #e5e5e5;
     flex-wrap: wrap;
-    margin: 0 -1.5rem;
-    padding: 1.25rem 1.5rem 0;
+    padding-top: 1.25rem;
 
     .btn {
       flex: 1 1 9rem;
@@ -123,11 +120,6 @@
   padding: 0;
   text-decoration: underline;
   text-underline-offset: 3px;
-}
-
-// The settings popup is wider than the cancellation popup: three buttons side by side.
-.cookie-popup .popup-box {
-  max-width: 37.5rem;
 }
 
 .cookie-settings-head {
@@ -260,11 +252,5 @@
   &:focus-visible {
     outline: 2px solid var(--color-primary);
     outline-offset: 3px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .cookie-banner {
-    animation: none;
   }
 }

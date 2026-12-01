@@ -12,6 +12,7 @@ import {
 } from '@/lib/clubdata/cancellation'
 import { useClientValue } from '@/lib/use-client-value'
 import { Popup } from '@/components/ui/Popup'
+import { useCookieConsent } from '@/lib/cookie-consent'
 
 export type CancelledMatch = {
   matchCode: number
@@ -244,7 +245,10 @@ export function CancellationBannerClient({
   const barClosed = closedBarKey === barKey || barClosedBefore
   const popupSeen = seenPopupKey === popupKey || popupSeenBefore
 
-  const showPopup = popupWanted && !popupSeen
+  // The cookie popup goes first: this one waits until a cookie choice is made, so two popups
+  // never stack.
+  const cookieChosen = Boolean(useCookieConsent())
+  const showPopup = popupWanted && !popupSeen && cookieChosen
 
   function closePopup() {
     setSeenPopupKey(popupKey)

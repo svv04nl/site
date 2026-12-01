@@ -93,3 +93,8 @@
     animation: none;
   }
 }
+
+// Bram's button stays out of the way while a popup is open (Popup.tsx sets the attribute).
+html[data-popup-open] .assistant-fab-dock {
+  display: none;
+}

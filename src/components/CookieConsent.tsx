@@ -39,14 +39,14 @@ const Icon = ({ name, size = 18 }: { name: 'close' | 'sliders' | 'cookie'; size?
 const Eyebrow = () => <span className="cookie-eyebrow">Cookies</span>
 
 /**
- * Cookie choice. No choice yet: a banner bottom left (a sheet from the bottom on a phone).
- * "Zelf instellen" opens the settings in the shared Popup. After a choice a round button bottom
+ * Cookie choice. No choice yet: a popup in the middle over a blurred page (a sheet from the
+ * bottom on a phone) that stays until a choice is made. "Zelf instellen" swaps it for the
+ * settings, in the same shared Popup. After a choice a round button bottom
  * left opens the settings again. The choice only switches Microsoft Clarity (see Clarity.tsx).
  */
 export function CookieConsentBanner() {
   const consent = useCookieConsent()
   const [settingsOpen, setSettingsOpen] = useState(false)
-  const bannerTitleId = useId()
 
   // SSR and hydration: the choice is not known yet.
   if (consent === undefined) {
@@ -77,10 +77,24 @@ export function CookieConsentBanner() {
     )
   }
 
+  return <CookieBanner onChoose={choose} onSettings={() => setSettingsOpen(true)} />
+}
+
+function CookieBanner({
+  onChoose,
+  onSettings,
+}: {
+  onChoose: (choice: CookieConsent) => void
+  onSettings: () => void
+}) {
+  const titleId = useId()
+  const firstRef = useRef<HTMLButtonElement>(null)
+
+  // No onClose: the popup stays until a choice is made.
   return (
-    <section className="cookie-banner" aria-labelledby={bannerTitleId}>
+    <Popup titleId={titleId} focusRef={firstRef} className="cookie-popup cookie-popup--banner">
       <Eyebrow />
-      <h2 id={bannerTitleId} className="cookie-title">
+      <h2 id={titleId} className="cookie-title">
         Even over cookies
       </h2>
       <p className="cookie-text">
@@ -89,18 +103,27 @@ export function CookieConsentBanner() {
         <Link href="/cookies">Lees het cookiebeleid</Link>
       </p>
       <div className="cookie-actions">
-        <button type="button" className="btn btn--dark" onClick={() => choose({ stats: false })}>
+        <button
+          ref={firstRef}
+          type="button"
+          className="btn btn--dark"
+          onClick={() => onChoose({ stats: false })}
+        >
           Alles weigeren
         </button>
-        <button type="button" className="btn btn--primary" onClick={() => choose({ stats: true })}>
+        <button
+          type="button"
+          className="btn btn--primary"
+          onClick={() => onChoose({ stats: true })}
+        >
           Alles accepteren
         </button>
       </div>
-      <button type="button" className="cookie-settings-link" onClick={() => setSettingsOpen(true)}>
+      <button type="button" className="cookie-settings-link" onClick={onSettings}>
         <Icon name="sliders" />
         Zelf instellen
       </button>
-    </section>
+    </Popup>
   )
 }
 
