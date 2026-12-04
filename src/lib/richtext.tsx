@@ -1,6 +1,7 @@
 import React from 'react'
 import type { JSXConvertersFunction } from '@payloadcms/richtext-lexical/react'
 import GalleryBlockComponent from '@/blocks/GalleryBlock/Component'
+import ZoomableImage from '@/components/ui/ZoomableImage'
 import { pageHref } from '@/lib/pages'
 
 function resolveInternalUrl(relationTo: string, doc: any): string {
@@ -39,7 +40,7 @@ function uploadImage(doc: any, alt: string) {
   candidates.sort((a, b) => a.width - b.width)
 
   return (
-    <img
+    <ZoomableImage
       alt={alt}
       height={doc.height ?? undefined}
       loading="lazy"

@@ -46,3 +46,13 @@
   font-size: 0.8125rem;
   margin-top: 0.4rem;
 }
+
+// A single image in richText content (ZoomableImage).
+.zoomable-image {
+  background: none;
+  border: 0;
+  cursor: zoom-in;
+  display: block;
+  padding: 0;
+  width: 100%;
+}

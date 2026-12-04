@@ -2,13 +2,14 @@
 
 import React, { useEffect, useState } from 'react'
 import { APIProvider, Map, Marker, useMapsLibrary } from '@vis.gl/react-google-maps'
-import { AddressIcon } from '@/components/ui/ContactIcons'
+import { AddressIcon, PhoneIcon } from '@/components/ui/ContactIcons'
 
 const GOOGLE_MAPS_API_KEY = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY
 
 type Props = {
   name?: string | null
   address?: string | null
+  phone?: string | null
   plusCode?: string | null
   mapsUrl?: string | null
   websiteUrl?: string | null
@@ -61,6 +62,7 @@ function AddressMap({ query, mapsUrl }: { query: string; mapsUrl?: string | null
 export default function AddressBlockComponent({
   name,
   address,
+  phone,
   plusCode,
   mapsUrl,
   websiteUrl,
@@ -89,11 +91,25 @@ export default function AddressBlockComponent({
           <span>{address}</span>
         )}
       </div>
+      {phone && (
+        <div className="contact-info-row">
+          <PhoneIcon />
+          <a href={`tel:${phone.replace(/[\s-]/g, '')}`}>{phone}</a>
+        </div>
+      )}
       {GOOGLE_MAPS_API_KEY && (
         <APIProvider apiKey={GOOGLE_MAPS_API_KEY}>
           <AddressMap query={plusCode || address} mapsUrl={mapsUrl} />
         </APIProvider>
       )}
+      <a
+        href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(plusCode || `${name}, ${address}`)}`}
+        className="btn btn--primary btn--block contact-route"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Route
+      </a>
     </div>
   )
 }
