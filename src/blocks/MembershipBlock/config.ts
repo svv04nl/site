@@ -162,7 +162,7 @@ export const MembershipBlock: Block = {
               name: 'url',
               type: 'text',
               label: 'Adres van de link',
-              defaultValue: '/vrijwilligers/vrijwilligerswerk',
+              defaultValue: '/vereniging/vrijwilligerswerk',
             },
           ],
         },

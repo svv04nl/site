@@ -79,14 +79,12 @@ export type ActionPage = {
   href?: string
 }
 
-export type NavPage = { id: string | number; title: string } & (
-  | { slug: string; section: string }
-  /** A page that lives elsewhere, e.g. with an audience. */
-  | { href: string }
-)
-
-const navPageHref = (page: NavPage) =>
-  'slug' in page ? `/${page.section}/${page.slug}` : page.href
+export type NavPage = {
+  id: string | number
+  title: string
+  slug: string
+  section: string
+}
 
 export type AudienceNavItem = {
   id: string | number
@@ -361,7 +359,7 @@ export default function Header({
                           <ul key={i} className="sub-menu-list">
                             {col.map((page) => (
                               <li key={page.id}>
-                                <Link href={navPageHref(page)}>{page.title}</Link>
+                                <Link href={`/${page.section}/${page.slug}`}>{page.title}</Link>
                               </li>
                             ))}
                           </ul>
@@ -453,7 +451,7 @@ export default function Header({
                   items: verenigingPages.map((p) => ({
                     id: p.id,
                     title: p.title,
-                    href: navPageHref(p),
+                    href: `/${p.section}/${p.slug}`,
                   })),
                 },
               ] as const

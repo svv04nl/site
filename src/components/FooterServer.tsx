@@ -3,7 +3,6 @@ import Link from 'next/link'
 import { CookieSettingsButton } from '@/components/CookieConsent'
 import { getPayload } from 'payload'
 import config from '@payload-config'
-import { withExtraVerenigingLinks } from '@/lib/pages'
 
 // Capitalise only the first letter, leaving the rest as-is (Dutch casing).
 const capitalise = (value: string) => value.charAt(0).toUpperCase() + value.slice(1)
@@ -28,11 +27,7 @@ export default async function FooterServer() {
     }),
   ])
 
-  const verenigingPages = withExtraVerenigingLinks(
-    pages
-      .filter((p) => p.section === 'vereniging')
-      .map((p) => ({ id: p.id, title: p.title, href: `/vereniging/${p.slug}` })),
-  )
+  const verenigingPages = pages.filter((p) => p.section === 'vereniging')
 
   return (
     <footer className="site-footer">
@@ -129,7 +124,7 @@ export default async function FooterServer() {
             <ul className="site-footer-nav">
               {verenigingPages.map((p) => (
                 <li key={p.id}>
-                  <Link href={p.href}>{p.title}</Link>
+                  <Link href={`/vereniging/${p.slug}`}>{p.title}</Link>
                 </li>
               ))}
             </ul>
