@@ -201,7 +201,7 @@ export default buildConfig({
       collections: {
         posts: {
           description:
-            'Nieuwsberichten van SVV\'04. Nieuwe berichten blijven een concept (status draft) tot iemand ze in de admin publiceert. Lees eerst een bestaand bericht om de opbouw van content (Lexical JSON) te zien.',
+            "Nieuwsberichten van SVV'04. Nieuwe berichten blijven een concept (status draft) tot iemand ze in de admin publiceert. Lees eerst een bestaand bericht om de opbouw van content (Lexical JSON) te zien.",
           enabled: { find: true, create: true, update: true },
         },
         pages: {
