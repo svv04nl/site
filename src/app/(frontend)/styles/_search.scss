@@ -9,13 +9,12 @@
   cursor: text;
   display: inline-flex;
   font-family: var(--font-heading);
-  font-size: 0.75rem;
-  font-weight: 600;
+  font-size: 0.8125rem;
+  font-weight: 500;
   gap: 0.5rem;
   height: 30px;
-  letter-spacing: 0.08em;
+  min-width: 15rem;
   padding: 0 0.875rem 0 0.6875rem;
-  text-transform: uppercase;
   transition:
     background-color 0.15s ease,
     border-color 0.15s ease,

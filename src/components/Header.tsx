@@ -45,6 +45,22 @@ const MobileNavArrow = () => (
   </svg>
 )
 
+const SearchIcon = ({ size }: { size: number }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.4"
+    strokeLinecap="round"
+    aria-hidden="true"
+  >
+    <circle cx="11" cy="11" r="7" />
+    <path d="M21 21l-4.3-4.3" />
+  </svg>
+)
+
 type Team = {
   id: string | number
   name: string
@@ -172,30 +188,16 @@ export default function Header({
                 </ul>
               </nav>
             )}
-            {/* The assistant opens from the Bram button at the bottom right; the topbar only searches when it is off */}
-            {!assistant.enabled && (
-              <button
-                type="button"
-                className="search-trigger"
-                aria-label="Zoeken"
-                onClick={openFinder}
-              >
-                <svg
-                  width="14"
-                  height="14"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.4"
-                  strokeLinecap="round"
-                  aria-hidden="true"
-                >
-                  <circle cx="11" cy="11" r="7" />
-                  <path d="M21 21l-4.3-4.3" />
-                </svg>
-                Zoeken
-              </button>
-            )}
+            {/* Looks like a search field: more recognisable than the Bram button, which can be closed */}
+            <button
+              type="button"
+              className="search-trigger"
+              aria-label={assistant.enabled ? 'Zoeken of een vraag stellen' : 'Zoeken'}
+              onClick={openFinder}
+            >
+              <SearchIcon size={14} />
+              {assistant.enabled ? 'Zoek of stel je vraag' : 'Zoeken'}
+            </button>
             <div className="site-header-topbar-social">
               <a
                 href="https://www.facebook.com/svv04"
@@ -268,7 +270,15 @@ export default function Header({
             />
           </Link>
 
-          {/* Mobile: the webshop; the assistant opens from the Bram button at the bottom right */}
+          {/* Mobile: search (opens the assistant when it is on) and the webshop */}
+          <button
+            type="button"
+            className="site-header-mobile-search"
+            aria-label={assistant.enabled ? 'Zoeken of een vraag stellen' : 'Zoeken'}
+            onClick={openFinder}
+          >
+            <SearchIcon size={20} />
+          </button>
           <a
             className="site-header-mobile-cta"
             href="https://clubs.deventrade.com/nl/svv-04/clubcollectie"
