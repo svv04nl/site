@@ -48,9 +48,9 @@ export default async function TrainingTimesPage() {
         <figure className="training-times__map">
           <img
             src="/images/trainingsvelden.webp"
-            alt="Luchtfoto van het sportpark met trainingsveld 1 tot en met 4. Velden 1, 2 en 3 hebben een A- en een B-helft."
+            alt="Luchtfoto van het sportpark met trainingsveld 1 tot en met 4. Velden 1, 2 en 3 hebben een A- en een B-helft. Onderaan staan de kantine en de kleedkamers."
             width={2000}
-            height={1409}
+            height={1988}
           />
         </figure>
 
