@@ -7,14 +7,14 @@ import 'yet-another-react-lightbox/styles.css'
 type Props = React.ImgHTMLAttributes<HTMLImageElement> & { src: string; alt: string }
 
 // An image in richText content: a click opens the original in a lightbox.
-export default function ZoomableImage({ src, alt, ...img }: Props) {
+export default function ZoomableImage({ src, alt, className, ...img }: Props) {
   const [open, setOpen] = useState(false)
 
   return (
     <>
       <button
         type="button"
-        className="zoomable-image"
+        className={className ? `zoomable-image ${className}` : 'zoomable-image'}
         onClick={() => setOpen(true)}
         aria-label={alt ? `Vergroot: ${alt}` : 'Vergroot afbeelding'}
       >

@@ -56,3 +56,16 @@
   padding: 0;
   width: 100%;
 }
+
+// Editor size option on a richText image. The element selector outranks the
+// page rules that set a content image's max-width (e.g. .static-page-body).
+.payload-richtext > button.zoomable-image--medium,
+.payload-richtext > button.zoomable-image--small {
+  margin-inline: auto;
+}
+.payload-richtext > button.zoomable-image--medium {
+  max-width: 480px;
+}
+.payload-richtext > button.zoomable-image--small {
+  max-width: 320px;
+}
