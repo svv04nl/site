@@ -85,7 +85,8 @@ export type NavPage = { id: string | number; title: string } & (
   | { href: string }
 )
 
-const navPageHref = (page: NavPage) => ('slug' in page ? `/${page.section}/${page.slug}` : page.href)
+const navPageHref = (page: NavPage) =>
+  'slug' in page ? `/${page.section}/${page.slug}` : page.href
 
 export type AudienceNavItem = {
   id: string | number
