@@ -541,6 +541,17 @@
   max-width: 40rem;
 }
 
+.training-times__map {
+  margin: 0 0 2.5rem;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+  }
+}
+
 .training-times__group {
   margin-bottom: 2.5rem;
 }

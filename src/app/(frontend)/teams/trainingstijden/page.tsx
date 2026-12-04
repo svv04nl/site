@@ -45,6 +45,14 @@ export default async function TrainingTimesPage() {
           De vaste trainingen van dit seizoen. Bij afgelastingen hoor je het van je trainer of in de
           groepsapp van je team.
         </p>
+        <figure className="training-times__map">
+          <img
+            src="/images/trainingsvelden.webp"
+            alt="Luchtfoto van het sportpark met trainingsveld 1 tot en met 4. Velden 1, 2 en 3 hebben een A- en een B-helft. Onderaan staan de kantine en de kleedkamers."
+            width={2000}
+            height={1988}
+          />
+        </figure>
 
         {groups.length === 0 ? (
           <p className="training-times__empty">De trainingstijden staan er nog niet in.</p>
