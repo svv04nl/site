@@ -818,6 +818,7 @@ Project-specific patterns for this club website, on top of the generic Payload r
 - News written over MCP stays a concept: the Posts `beforeChange` hook turns `status: 'published'` back into `draft` when `req.payloadAPI === 'MCP'`. Pages have no concept state, so page edits are live at once.
 - `src/proxy.ts` refuses the key format `payload-mcp-api-keys API-Key ...` everywhere: Payload would otherwise accept an MCP key as a login on the whole REST/GraphQL API, past the per-key ticks.
 - `req.user` can now be a key record too, so narrow with `user.collection === 'users'` before reading `user.role`.
+- Claude Desktop connects through the extension `public/downloads/svv04-claude.mcpb` (instructions above the key list, `components/admin/ClaudeSetup.tsx`): a small stdio proxy in `mcpb/` that forwards to `/api/mcp` with the key, since Desktop's own connectors cannot send a header. After changing `mcpb/`, run `pnpm mcpb:build` and commit the new `.mcpb` (bump `version` in `mcpb/manifest.json`).
 - To open another collection, add it to the plugin's `collections` and create a migration (new tick columns on the key table).
 
 ### App API (`/api/app/*`)
