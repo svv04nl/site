@@ -20,6 +20,12 @@ export const AddressBlock: Block = {
       required: true,
     },
     {
+      name: 'phone',
+      type: 'text',
+      label: 'Telefoon (optioneel)',
+      admin: { description: 'Bijv. "0524-531656".' },
+    },
+    {
       name: 'plusCode',
       type: 'text',
       label: 'Plus code (optioneel)',

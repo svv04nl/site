@@ -845,7 +845,7 @@ Each block is a `config.ts` (Payload `Block` definition) + `Component.tsx` (rend
 - `contactBlock` — one or more contact cards by contact ID.
 - `quoteBlock` — centered pull-quote for a policy statement or value the club wants to highlight. Wrap words in `*asterisks*` in the `text` field to render them in the club's accent color (this is a deliberate editorial choice per word, not automatic all-caps detection).
 - `documentCardsBlock` — documents as cards, two side by side, with an optional title as section header. Each card is an uploaded `file` or a `url` (e.g. a KNVB page), with a `kind` that sets its label and icon (`DOCUMENT_KINDS`). Used for Reglementen and the spelregels per age group.
-- `addressBlock` — address card with an embedded Google Maps card.
+- `addressBlock` — address card with an embedded Google Maps card, an optional phone number and a Route button (Google Maps directions).
 - `pricingTableBlock`, `taskTableBlock` — tabular data (pricing tiers, volunteer tasks).
 - `qrCodeBlock`, `appStoreButtonsBlock` — small utility blocks for the app pages.
 - `factsBlock` — a row of 2–4 key figures (value + label). Only use real numbers from club sources.

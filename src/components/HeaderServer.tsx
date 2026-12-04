@@ -1,6 +1,7 @@
 import { getPayload } from 'payload'
 import config from '@payload-config'
 import Header, { type ActionPage } from './Header'
+import { withExtraVerenigingLinks } from '@/lib/pages'
 
 // Hardcoded on purpose: these link to normal vereniging pages, not to a
 // dynamic 'meedoen' section — see feedback that the dynamic section made the
@@ -65,7 +66,7 @@ export default async function HeaderServer() {
       seniorTeams={seniorTeams}
       youthTeams={youthTeams}
       actiePages={ACTION_LINKS}
-      verenigingPages={verenigingPages}
+      verenigingPages={withExtraVerenigingLinks(verenigingPages)}
       audiencePages={audiences.map((a) => ({
         id: a.id,
         title: a.name.charAt(0).toUpperCase() + a.name.slice(1),

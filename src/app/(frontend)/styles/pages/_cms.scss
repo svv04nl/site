@@ -40,7 +40,8 @@
   }
 
   .payload-richtext > picture,
-  .payload-richtext > img {
+  .payload-richtext > img,
+  .payload-richtext > .zoomable-image {
     display: block;
     margin: 0 auto 1.75rem;
     max-width: 640px;

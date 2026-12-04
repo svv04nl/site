@@ -6,6 +6,18 @@ const MAX_DEPTH = 5
 /** Sections whose pages live under their own path: /vereniging/..., /commissies/..., /meedoen/... */
 export const SECTION_PATHS = ['vereniging', 'commissies', 'meedoen'] as const
 
+/** Pages that live elsewhere (with an audience) but also belong in the Vereniging menu and footer. */
+export const EXTRA_VERENIGING_LINKS = [
+  { id: 'vrijwilligerswerk', title: 'Vrijwilligerswerk', href: '/vrijwilligers/vrijwilligerswerk' },
+]
+
+/** Merges the extra links into a list of Vereniging pages, sorted by title like the query. */
+export function withExtraVerenigingLinks<T extends { title: string }>(
+  pages: T[],
+): (T | (typeof EXTRA_VERENIGING_LINKS)[number])[] {
+  return [...pages, ...EXTRA_VERENIGING_LINKS].sort((a, b) => a.title.localeCompare(b.title, 'nl'))
+}
+
 /**
  * A page as far as its address goes. `parent` and `audience` can be ids or populated docs;
  * only populated ones are followed.

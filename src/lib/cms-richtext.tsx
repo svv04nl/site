@@ -53,6 +53,7 @@ export const cmsJsxConverters: JSXConvertersFunction = (args) => ({
       <AddressBlockComponent
         name={node.fields.name}
         address={node.fields.address}
+        phone={node.fields.phone}
         plusCode={node.fields.plusCode}
         mapsUrl={node.fields.mapsUrl}
         websiteUrl={node.fields.websiteUrl}
