@@ -1,0 +1,52 @@
+// Shown above the list of MCP API keys: how to connect Claude Desktop with the extension in
+// public/downloads (built by `pnpm mcpb:build` from mcpb/).
+export function ClaudeSetup() {
+  return (
+    <div
+      style={{
+        border: '1px solid var(--theme-elevation-150)',
+        borderRadius: 4,
+        padding: '1rem 1.25rem',
+        marginBottom: '1.5rem',
+        lineHeight: 1.6,
+      }}
+    >
+      <h3 style={{ marginTop: 0 }}>Claude koppelen aan de website</h3>
+      <p style={{ marginTop: 0 }}>
+        Met een key kan Claude Desktop (Mac of Windows) nieuws en pagina&apos;s lezen en bewerken.
+        Nieuwe nieuwsberichten worden altijd een concept: publiceren doe je zelf, hier in de admin.
+      </p>
+      <ol style={{ paddingLeft: '1.25rem', margin: '0 0 1rem' }}>
+        <li>
+          Maak hieronder een key: kies bij <strong>User</strong> je eigen account (voor
+          pagina&apos;s een admin), vink rechts aan wat Claude mag, zet{' '}
+          <strong>Enable API Key</strong> aan, kopieer de key en sla op.
+        </li>
+        <li>
+          Download de extensie hieronder en open het bestand. Claude Desktop vraagt of je hem wilt
+          installeren.
+        </li>
+        <li>
+          Plak de key bij <strong>API key</strong>. Laat het site-adres staan, behalve voor een
+          testomgeving.
+        </li>
+        <li>
+          Zet de extensie aan. In een nieuw gesprek staat &quot;SVV&apos;04 website&quot; onder het
+          tools-icoon. Probeer: &quot;Zet dit verslag als nieuwsbericht klaar: ...&quot;
+        </li>
+      </ol>
+      <a
+        className="btn btn--style-primary btn--size-small"
+        href="/downloads/svv04-claude.mcpb"
+        download
+      >
+        Download extensie voor Claude Desktop
+      </a>
+      <p style={{ marginBottom: 0, color: 'var(--theme-elevation-500)' }}>
+        Key kwijt of iemand stopt? Verwijder de key of zet Enable API Key uit; hij werkt dan meteen
+        niet meer. Werkt alleen in Claude Desktop, niet in claude.ai in de browser of op je
+        telefoon.
+      </p>
+    </div>
+  )
+}

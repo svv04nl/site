@@ -1,0 +1,40 @@
+{
+  "manifest_version": "0.3",
+  "name": "svv04",
+  "display_name": "SVV'04 website",
+  "version": "1.0.0",
+  "description": "Nieuws en pagina's van svv04.nl lezen en bewerken vanuit Claude.",
+  "long_description": "Koppelt Claude aan de website van SVV'04. Wat Claude mag (nieuws lezen, schrijven, pagina's bewerken) staat bij de API key in de admin. Nieuwe nieuwsberichten worden altijd een concept: publiceren doe je zelf in de admin.",
+  "author": { "name": "SVV'04", "url": "https://svv04.nl" },
+  "homepage": "https://svv04.nl",
+  "icon": "icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.mjs",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/server/index.mjs"],
+      "env": {
+        "SVV04_KEY": "${user_config.api_key}",
+        "SVV04_URL": "${user_config.site_url}"
+      }
+    }
+  },
+  "user_config": {
+    "api_key": {
+      "type": "string",
+      "title": "API key",
+      "description": "De key uit de admin: MCP > API keys.",
+      "sensitive": true,
+      "required": true
+    },
+    "site_url": {
+      "type": "string",
+      "title": "Site-adres",
+      "description": "Laat staan, behalve voor een testomgeving.",
+      "default": "https://svv04.nl",
+      "required": false
+    }
+  },
+  "compatibility": { "platforms": ["darwin", "win32"] }
+}

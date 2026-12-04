@@ -214,6 +214,10 @@ export default buildConfig({
       overrideApiKeyCollection: (collection) => ({
         ...collection,
         access: { read: isAdmin, create: isAdmin, update: isAdmin, delete: isAdmin },
+        admin: {
+          ...collection.admin,
+          components: { beforeList: ['/components/admin/ClaudeSetup#ClaudeSetup'] },
+        },
       }),
     }),
     // Uploads in the R2 bucket svv04-media, under the same keys as the old Blob store
