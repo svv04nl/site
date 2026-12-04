@@ -4,6 +4,7 @@
 @media screen and (min-width: #{$breakpoint-nav + 1}) {
   .nav-toggle,
   .site-header-mobile-logo,
+  .site-header-mobile-search,
   .site-header-mobile-cta,
   .mobile-nav {
     display: none;
@@ -77,6 +78,20 @@
   .site-header-mobile-logo-img {
     height: 2.75rem;
     width: auto;
+  }
+
+  // Search icon next to the hamburger; the auto margin keeps the webshop on the right
+  .site-header-mobile-search {
+    align-items: center;
+    background: none;
+    border: none;
+    color: var(--color-dark);
+    cursor: pointer;
+    display: flex;
+    height: 2.5rem;
+    justify-content: center;
+    margin-right: auto;
+    width: 2.5rem;
   }
 
   // CTA on the right: the assistant button, or the webshop link while the assistant is off
