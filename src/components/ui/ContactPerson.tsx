@@ -73,7 +73,7 @@ export function ContactPerson({ contact, linkEmailToContactForm, layout = 'stack
       )}
       {whatsapp && (
         <div className="contact-actions">
-          <a href={`tel:${whatsapp}`} className="btn btn--dark">
+          <a href={`tel:${whatsapp}`} className="btn btn--primary">
             <PhoneIcon />
             Bellen
           </a>
