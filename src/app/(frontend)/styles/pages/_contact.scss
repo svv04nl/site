@@ -256,9 +256,20 @@
   }
 }
 
-.contact-whatsapp,
 .contact-route {
   margin-top: 0.5rem;
+}
+
+// Bellen + WhatsApp side by side.
+.contact-actions {
+  display: grid;
+  gap: 0.5rem;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 0.5rem;
+
+  .btn {
+    padding-inline: 0.75rem;
+  }
 }
 
 .contact-person-name {
