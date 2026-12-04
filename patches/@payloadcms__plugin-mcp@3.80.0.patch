@@ -1,0 +1,118 @@
+diff --git a/dist/utils/schemaConversion/convertCollectionSchemaToZod.js b/dist/utils/schemaConversion/convertCollectionSchemaToZod.js
+index d38dab1a6b99e3e31f2215e186c9436fe69f9a18..cf624798775a9904b6320c4449ff4f352a7fc492 100644
+--- a/dist/utils/schemaConversion/convertCollectionSchemaToZod.js
++++ b/dist/utils/schemaConversion/convertCollectionSchemaToZod.js
+@@ -1,33 +1,91 @@
+-import { jsonSchemaToZod } from 'json-schema-to-zod';
+-import * as ts from 'typescript';
+ import { z } from 'zod';
+ import { sanitizeJsonSchema } from './sanitizeJsonSchema.js';
+ import { simplifyRelationshipFields } from './simplifyRelationshipFields.js';
+ import { transformPointFieldsForMCP } from './transformPointFields.js';
++/**
++ * Patched (svv04): builds the Zod schema directly instead of generating code with
++ * json-schema-to-zod, transpiling it with TypeScript and running it with `new Function`.
++ * Cloudflare Workers forbid eval, so the create and update tools failed to register there
++ * (and the whole TypeScript compiler ended up in the Worker bundle).
++ * Covers the JSON Schema that Payload's configToJSONSchema produces: type (also as a list
++ * with null), enum, anyOf/oneOf, items, properties/required, additionalProperties.
++ */ export const jsonSchemaToZod = (schema)=>{
++    if (!schema || typeof schema !== 'object') {
++        return z.any();
++    }
++    const describe = (zod)=>typeof schema.description === 'string' ? zod.describe(schema.description) : zod;
++    const union = (options)=>options.length === 0 ? z.never() : options.length === 1 ? options[0] : z.union(options);
++    const variants = schema.anyOf ?? schema.oneOf;
++    if (Array.isArray(variants)) {
++        return describe(union(variants.map(jsonSchemaToZod)));
++    }
++    const types = Array.isArray(schema.type) ? schema.type : schema.type ? [
++        schema.type
++    ] : [];
++    const nullable = types.includes('null');
++    let base;
++    if (Array.isArray(schema.enum)) {
++        const values = schema.enum.filter((value)=>value !== null);
++        base = values.length > 0 && values.every((value)=>typeof value === 'string') ? z.enum(values) : union(values.map((value)=>z.literal(value)));
++        if (schema.enum.includes(null)) {
++            base = base.nullable();
++        }
++    } else {
++        const nonNull = types.filter((type)=>type !== 'null');
++        if (nonNull.length === 0) {
++            base = nullable ? z.null() : z.any();
++        } else {
++            base = union(nonNull.map((type)=>single(type, schema)));
++        }
++    }
++    return describe(nullable && types.length > 1 ? base.nullable() : base);
++};
++const single = (type, schema)=>{
++    switch(type){
++        case 'string':
++            return z.string();
++        case 'number':
++            return z.number();
++        case 'integer':
++            return z.number().int();
++        case 'boolean':
++            return z.boolean();
++        case 'array':
++            return z.array(jsonSchemaToZod(schema.items));
++        case 'object':
++            {
++                const required = new Set(Array.isArray(schema.required) ? schema.required : []);
++                const shape = Object.fromEntries(Object.entries(schema.properties ?? {}).map(([key, value])=>{
++                    const field = jsonSchemaToZod(value);
++                    return [
++                        key,
++                        required.has(key) ? field : field.optional()
++                    ];
++                }));
++                const object = z.object(shape);
++                const extra = schema.additionalProperties;
++                // Same as json-schema-to-zod: unknown keys are stripped unless the schema allows
++                // them (Lexical nodes do, with `true`, so their content is kept).
++                if (extra === false) {
++                    return object.strict();
++                }
++                if (extra === true) {
++                    return object.catchall(z.any());
++                }
++                if (extra && typeof extra === 'object') {
++                    return object.catchall(jsonSchemaToZod(extra));
++                }
++                return object;
++            }
++        default:
++            return z.any();
++    }
++};
+ export const convertCollectionSchemaToZod = (schema)=>{
+-    // Clone to avoid mutating the original schema (used elsewhere for tool listing)
+     const schemaClone = JSON.parse(JSON.stringify(schema));
+     const sanitized = sanitizeJsonSchema(schemaClone);
+     const pointTransformed = transformPointFieldsForMCP(sanitized);
+-    const zodSchemaAsString = jsonSchemaToZod(simplifyRelationshipFields(pointTransformed));
+-    // Transpile TypeScript to JavaScript
+-    const transpileResult = ts.transpileModule(zodSchemaAsString, {
+-        compilerOptions: {
+-            module: ts.ModuleKind.CommonJS,
+-            removeComments: true,
+-            strict: false,
+-            target: ts.ScriptTarget.ES2018
+-        }
+-    });
+-    /**
+-   * This Function evaluation is safe because:
+-   * 1. The input schema comes from Payload's collection configuration, which is controlled by the application developer
+-   * 2. The jsonSchemaToZod library converts JSON Schema to Zod schema definitions, producing only type validation code
+-   * 3. The transpiled output contains only Zod schema definitions (z.string(), z.number(), etc.) - no executable logic
+-   * 4. The resulting Zod schema is used only for parameter validation in MCP tools, not for data processing
+-   * 5. No user input or external data is involved in the schema generation process
+-   */ // eslint-disable-next-line @typescript-eslint/no-implied-eval
+-    return new Function('z', `return ${transpileResult.outputText}`)(z);
++    return jsonSchemaToZod(simplifyRelationshipFields(pointTransformed));
+ };
+ 
+ //# sourceMappingURL=convertCollectionSchemaToZod.js.map
