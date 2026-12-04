@@ -10,7 +10,7 @@ import { ContactPerson } from '@/components/ui/ContactPerson'
 import StandingsCard from '@/components/assistant/StandingsCard'
 import type { AssistantAudience } from '@/components/assistant/AssistantProvider'
 import type { ToolUi } from '@/lib/ai/card-types'
-import { EXAMPLES, QUICK_LINKS } from '@/lib/ai/examples'
+import { EXAMPLES } from '@/lib/ai/examples'
 import { MAX_MESSAGES, MAX_USER_MESSAGE_CHARS } from '@/lib/ai/limits'
 import type { AssistantMetadata } from '@/lib/ai/types'
 
@@ -165,7 +165,7 @@ function logAnswer(message: ChatMessage) {
 }
 
 type ChatProps = {
-  /** `panel` is the popup: fills its container, scrolls inside it and shows quick links. */
+  /** `panel` is the popup: fills its container and scrolls inside it. */
   variant?: 'page' | 'panel'
   /** Panel only: true while it is visible, so the input can take focus. */
   active?: boolean
@@ -320,18 +320,6 @@ export default function AssistantChat({
               </li>
             ))}
           </ul>
-          {isPanel && (
-            <>
-              <p className="assistant-examples__label">Of ga direct naar:</p>
-              <ul className="assistant-quicklinks">
-                {QUICK_LINKS.map((link) => (
-                  <li key={link.href}>
-                    <Link href={link.href}>{link.label}</Link>
-                  </li>
-                ))}
-              </ul>
-            </>
-          )}
         </div>
       ) : (
         <div className="assistant-messages" aria-live="polite">

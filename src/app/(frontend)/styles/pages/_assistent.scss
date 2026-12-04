@@ -336,33 +336,11 @@ html.assistant-panel-open {
       overflow-y: auto;
     }
 
-    .assistant-examples ul + .assistant-examples__label {
-      margin-top: 1.25rem;
-    }
-
     .assistant-form,
     .assistant-footer,
     .assistant-status {
       flex-shrink: 0;
     }
-  }
-}
-
-.assistant-quicklinks a {
-  border-radius: 999px;
-  border: 1px solid rgb(0 0 0 / 15%);
-  color: var(--color-dark);
-  display: block;
-  font-size: 0.9rem;
-  padding: 0.5rem 0.95rem;
-  text-decoration: none;
-  transition:
-    border-color 0.15s ease,
-    color 0.15s ease;
-
-  &:hover {
-    border-color: var(--color-primary);
-    color: var(--color-primary);
   }
 }
 
