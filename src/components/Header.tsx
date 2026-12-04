@@ -377,6 +377,7 @@ export default function Header({
               </li>
               <li>
                 <a
+                  className="menu-cta"
                   href="https://clubs.deventrade.com/nl/svv-04/clubcollectie"
                   target="_blank"
                   rel="noopener noreferrer"
