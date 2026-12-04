@@ -2,7 +2,12 @@ import { postgresAdapter } from '@payloadcms/db-postgres'
 import { resendAdapter } from '@payloadcms/email-resend'
 import { r2Storage } from '@payloadcms/storage-r2'
 import { mcpPlugin } from '@payloadcms/plugin-mcp'
-import { lexicalEditor, BlocksFeature, LinkFeature } from '@payloadcms/richtext-lexical'
+import {
+  lexicalEditor,
+  BlocksFeature,
+  LinkFeature,
+  UploadFeature,
+} from '@payloadcms/richtext-lexical'
 import path from 'path'
 import { buildConfig } from 'payload'
 import { nl } from 'payload/i18n/nl'
@@ -125,7 +130,30 @@ export default buildConfig({
   endpoints: [searchEndpoint, messageSubmitEndpoint],
   editor: lexicalEditor({
     features: ({ defaultFeatures }) => [
-      ...defaultFeatures.filter((f) => f.key !== 'link'),
+      ...defaultFeatures.filter((f) => f.key !== 'link' && f.key !== 'upload'),
+      UploadFeature({
+        collections: {
+          media: {
+            fields: [
+              {
+                name: 'size',
+                type: 'select',
+                label: 'Grootte',
+                defaultValue: 'full',
+                options: [
+                  { label: 'Volle breedte', value: 'full' },
+                  { label: 'Middel', value: 'medium' },
+                  { label: 'Klein', value: 'small' },
+                ],
+                admin: {
+                  description:
+                    'Middel en klein zijn smaller en gecentreerd, bijvoorbeeld voor een staande afbeelding.',
+                },
+              },
+            ],
+          },
+        },
+      }),
       LinkFeature({
         enabledCollections: ['pages', 'posts', 'teams'],
         fields: ({ defaultFields }) => [
