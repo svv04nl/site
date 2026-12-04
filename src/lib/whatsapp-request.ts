@@ -30,7 +30,10 @@ export async function signRequest(request: WhatsappRequest): Promise<string> {
 }
 
 /** De aanvraag uit een token, of null als het token vervalst of ouder dan 30 dagen is. */
-export async function verifyRequest(token: unknown, now = Date.now()): Promise<WhatsappRequest | null> {
+export async function verifyRequest(
+  token: unknown,
+  now = Date.now(),
+): Promise<WhatsappRequest | null> {
   if (typeof token !== 'string' || token.length > 4096) {
     return null
   }

@@ -31,7 +31,9 @@ describe('whatsapp request token', () => {
 
   it('rejects a tampered token', async () => {
     const [, sig] = (await signRequest(request)).split('.')
-    const forged = Buffer.from(JSON.stringify({ ...request, email: 'x@evil.com' })).toString('base64url')
+    const forged = Buffer.from(JSON.stringify({ ...request, email: 'x@evil.com' })).toString(
+      'base64url',
+    )
     expect(await verifyRequest(`${forged}.${sig}`)).toBeNull()
     expect(await verifyRequest('garbage')).toBeNull()
     expect(await verifyRequest(undefined)).toBeNull()

@@ -12,7 +12,10 @@ function page(body: string, status = 200) {
 <style>body{font-family:Helvetica,Arial,sans-serif;max-width:32rem;margin:3rem auto;padding:0 1rem;color:#1a1a1a;line-height:1.5}
 button{background:#c8102e;color:#fff;border:0;padding:.8rem 1.2rem;border-radius:6px;font-size:1rem;font-weight:bold;cursor:pointer}</style>
 </head><body><h1>WhatsApp-community</h1>${body}</body></html>`,
-    { status, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } },
+    {
+      status,
+      headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' },
+    },
   )
 }
 
@@ -42,7 +45,10 @@ export async function POST(request: Request) {
   const inviteUrl = process.env.WHATSAPP_INVITE_URL
   if (!inviteUrl) {
     console.error('WhatsApp-aanvraag: WHATSAPP_INVITE_URL ontbreekt')
-    return page('<p>De uitnodigingslink is niet ingesteld. Neem contact op met de websitebeheerder.</p>', 500)
+    return page(
+      '<p>De uitnodigingslink is niet ingesteld. Neem contact op met de websitebeheerder.</p>',
+      500,
+    )
   }
 
   try {
