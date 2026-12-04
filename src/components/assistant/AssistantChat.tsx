@@ -389,7 +389,7 @@ export default function AssistantChat({
           ref={inputRef}
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder={full ? 'Dit gesprek is vol' : "Wat wil je weten over SVV'04?"}
+          placeholder={full ? 'Dit gesprek is vol' : 'Wat zoek je of wil je vragen?'}
           disabled={full}
           maxLength={MAX_USER_MESSAGE_CHARS}
           aria-label="Je vraag"
