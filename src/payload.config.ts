@@ -1,7 +1,6 @@
 import { postgresAdapter } from '@payloadcms/db-postgres'
 import { resendAdapter } from '@payloadcms/email-resend'
 import { r2Storage } from '@payloadcms/storage-r2'
-import { mcpPlugin } from '@payloadcms/plugin-mcp'
 import {
   lexicalEditor,
   BlocksFeature,
@@ -51,12 +50,11 @@ import { Donations } from './collections/Donations'
 import { Fundraisers } from './collections/Fundraisers'
 import { TeamStaff } from './collections/TeamStaff'
 import { Products } from './collections/Products'
+import { McpKeys } from './collections/McpKeys'
 import { ShopSettings } from './globals/ShopSettings'
 import { searchEndpoint } from './endpoints/search'
 import { messageSubmitEndpoint } from './endpoints/message-submit'
 import { mediaFileUrl } from './lib/media-sizes'
-
-const isAdmin = ({ req: { user } }: { req: { user: any } }) => user?.role === 'admin'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -113,6 +111,7 @@ export default buildConfig({
   },
   collections: [
     Users,
+    McpKeys,
     Media,
     Posts,
     Teams,
@@ -222,32 +221,6 @@ export default buildConfig({
   // Geen sharp: dat draait niet op Workers. Beeldformaten maakt Cloudflare Images op het
   // moment van tonen (zie collections/Media.ts en app/(frontend)/api/img).
   plugins: [
-    // MCP server on /api/mcp, so an AI client (Claude) can read and write content. Clients log in
-    // with a key from the admin (MCP > API keys); it acts as the linked user, with that user's
-    // access rules. News written this way stays a concept (see the Posts hook).
-    mcpPlugin({
-      collections: {
-        posts: {
-          description:
-            "Nieuwsberichten van SVV'04. Nieuwe berichten blijven een concept (status draft) tot iemand ze in de admin publiceert. Lees eerst een bestaand bericht om de opbouw van content (Lexical JSON) te zien.",
-          enabled: { find: true, create: true, update: true },
-        },
-        pages: {
-          description:
-            "Pagina's van de site (vereniging, commissies, meedoen, doelgroep, info). Wijzigingen zijn direct live. Lees eerst de pagina om de opbouw van content (Lexical JSON) te zien.",
-          enabled: { find: true, create: true, update: true },
-        },
-      },
-      // Without this every logged-in editor could make a key for an admin account.
-      overrideApiKeyCollection: (collection) => ({
-        ...collection,
-        access: { read: isAdmin, create: isAdmin, update: isAdmin, delete: isAdmin },
-        admin: {
-          ...collection.admin,
-          components: { beforeList: ['/components/admin/ClaudeSetup#ClaudeSetup'] },
-        },
-      }),
-    }),
     // Uploads in the R2 bucket svv04-media, under the same keys as the old Blob store
     // (media/<file>). Visitors get them from /media/<file> (app/(frontend)/media), straight
     // from R2 without Payload.
