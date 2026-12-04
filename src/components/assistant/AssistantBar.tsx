@@ -130,7 +130,7 @@ export function AssistantBar({
             <input
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder={isPhone ? 'Wat wil je weten?' : "Wat wil je weten over SVV'04?"}
+              placeholder={isPhone ? 'Wat wil je weten?' : 'Wat zoek je of wil je vragen?'}
               maxLength={MAX_USER_MESSAGE_CHARS}
               aria-label="Je vraag"
               autoComplete="off"

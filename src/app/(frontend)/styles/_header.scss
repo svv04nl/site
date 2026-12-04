@@ -259,4 +259,19 @@
       padding: 0.5rem 0.5rem;
     }
   }
+
+  // The webshop as a red button, like on mobile
+  a.menu-cta {
+    background-color: var(--color-primary);
+    border-radius: 3px;
+    color: var(--color-white);
+    margin-left: 0.5rem;
+    padding-inline: 1rem;
+    transition: background-color 0.15s ease;
+
+    &:hover {
+      background-color: #a80000;
+      color: var(--color-white);
+    }
+  }
 }
