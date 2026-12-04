@@ -31,6 +31,7 @@ import { PhotoSummaryBlock } from './blocks/PhotoSummaryBlock/config'
 import { InfoCardsBlock } from './blocks/InfoCardsBlock/config'
 import { PathwayBlock } from './blocks/PathwayBlock/config'
 import { LinkBarBlock } from './blocks/LinkBarBlock/config'
+import { WhatsappRequestBlock } from './blocks/WhatsappRequestBlock/config'
 import { Users } from './collections/Users'
 import { Media } from './collections/Media'
 import { Posts } from './collections/Posts'
@@ -171,6 +172,7 @@ export default buildConfig({
           InfoCardsBlock,
           PathwayBlock,
           LinkBarBlock,
+          WhatsappRequestBlock,
         ],
       }),
     ],

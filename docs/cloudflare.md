@@ -57,6 +57,7 @@ Zetten of wijzigen met `pnpm wrangler secret put <NAAM>`.
 | `TURNSTILE_SECRET_KEY` | Botcontrole                                                     |
 | `AI_ASSISTANT_ENABLED` | `true` of `false`                                               |
 | `SITE_ACCESS_CODE`     | Toegangscode zolang de site nog niet open is                    |
+| `WHATSAPP_INVITE_URL`  | Uitnodigingslink van de WhatsApp-community (nooit op de site)   |
 
 ### GitHub
 

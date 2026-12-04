@@ -22,6 +22,7 @@ import PhotoSummaryBlockComponent from '@/blocks/PhotoSummaryBlock/Component'
 import InfoCardsBlockComponent from '@/blocks/InfoCardsBlock/Component'
 import PathwayBlockComponent from '@/blocks/PathwayBlock/Component'
 import LinkBarBlockComponent from '@/blocks/LinkBarBlock/Component'
+import WhatsappRequestBlockComponent from '@/blocks/WhatsappRequestBlock/Component'
 import { defaultJSXConverters } from '@/lib/richtext'
 import type { JSXConvertersFunction } from '@payloadcms/richtext-lexical/react'
 
@@ -104,6 +105,7 @@ export const cmsJsxConverters: JSXConvertersFunction = (args) => ({
         steps={node.fields.steps}
       />
     ),
+    whatsappRequestBlock: () => <WhatsappRequestBlockComponent />,
     linkBarBlock: ({ node }: { node: any }) => (
       <LinkBarBlockComponent
         icon={node.fields.icon}

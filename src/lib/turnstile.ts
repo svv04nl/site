@@ -5,7 +5,12 @@
 export const TURNSTILE_HEADER = 'x-turnstile-token'
 
 /** De routes waar de browser automatisch een token aan meegeeft. */
-export const TURNSTILE_PROTECTED_PATHS = ['/api/message-submit', '/api/chat', '/api/donatie']
+export const TURNSTILE_PROTECTED_PATHS = [
+  '/api/message-submit',
+  '/api/chat',
+  '/api/donatie',
+  '/api/whatsapp-aanvraag',
+]
 
 const SITEVERIFY = 'https://challenges.cloudflare.com/turnstile/v0/siteverify'
 
