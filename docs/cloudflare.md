@@ -82,7 +82,7 @@ Environments `Production` en `Preview`.
 
 Op `main` zijn geen checks verplicht; een PR is wel verplicht, en alleen squash-merges.
 
-## DNS bij Cloudflare, de nieuwe site op preview.svv04.nl
+## DNS bij Cloudflare
 
 Sinds 16 november 2026 staat de zone `svv04.nl` bij Cloudflare (account SVV04, nameservers
 `mimi` en `renan.ns.cloudflare.com`); daarvoor bij Oxilion. De registratie blijft bij
@@ -115,7 +115,7 @@ een redirect-lus.
 
 ## Live gaan
 
-`svv04.nl`, `www` en `preview.svv04.nl` staan als _Custom Domain_ in `wrangler.jsonc`. Een custom
+`svv04.nl` en `www` staan als _Custom Domain_ in `wrangler.jsonc`. Een custom
 domain lukt alleen als de hostnaam geen ander DNS-record heeft, dus in deze volgorde:
 
 1. Zet een expliciet record naar de oude server (`46.19.218.203`, DNS only) voor elke subhost
@@ -127,7 +127,9 @@ domain lukt alleen als de hostnaam geen ander DNS-record heeft, dus in deze volg
    contactformulier en de assistent werken.
 5. Zet de app (`../app`, `AppConfig.swift`) op `https://svv04.nl`.
 
-Oude adressen onder `/web2022` sturen door naar de nieuwe pagina's (`next.config.ts`).
+`preview.svv04.nl` is vervallen: haal het custom domain weg bij de Worker (_Workers → site →
+Settings → Domains & Routes_); wrangler laat een domein dat uit de config verdwijnt staan.
+Oude adressen onder `/web2022` werken niet meer.
 
 De toegangscode (`SITE_ACCESS_CODE`) geldt alleen voor de tribune-actie: `/tribune` en het
 starten van een betaling op `/api/donatie`. De Mollie-webhook en de cron blijven open. Zolang de

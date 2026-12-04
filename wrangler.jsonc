@@ -7,13 +7,12 @@
   "main": "worker.ts",
   "compatibility_date": "2026-11-09",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
-  // svv04.nl and www, plus preview.svv04.nl so old links keep working. A custom domain only
-  // deploys when the hostname has no other DNS record (remove the old A/AAAA records first). A
-  // route turns workers.dev and the PR previews off unless they are asked for, so both stay on.
+  // svv04.nl and www. A custom domain only deploys when the hostname has no other DNS record
+  // (remove the old A/AAAA records first). A route turns workers.dev and the PR previews off
+  // unless they are asked for, so both stay on.
   "routes": [
     { "pattern": "svv04.nl", "custom_domain": true },
     { "pattern": "www.svv04.nl", "custom_domain": true },
-    { "pattern": "preview.svv04.nl", "custom_domain": true },
   ],
   "workers_dev": true,
   "preview_urls": true,
