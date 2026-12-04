@@ -1,6 +1,7 @@
 import { getPayload } from 'payload'
 import config from '@payload-config'
 import { loadAudiences, rolesOf } from '@/lib/app-api/audiences'
+import { getAccessCode } from '@/lib/access-gate'
 import { TRIBUNE_URL, WEBSHOP_URL } from '@/lib/app-api/config'
 import { appRoute, TTL } from '@/lib/app-api/http'
 import { link, screenTarget } from '@/lib/app-api/links'
@@ -35,7 +36,10 @@ export const GET = appRoute(TTL.content, async () => {
         links: [
           link('Contact', screenTarget('contacts'), { subtitle: 'Sportpark & bestuur' }),
           link('Agenda', screenTarget('activities'), { subtitle: 'Evenementen & data' }),
-          link('Tribune', { kind: 'browser', url: TRIBUNE_URL, inApp: true }),
+          // Zolang de tribune-actie achter de toegangscode zit, staat hij niet in de app.
+          ...(getAccessCode()
+            ? []
+            : [link('Tribune', { kind: 'browser', url: TRIBUNE_URL, inApp: true })]),
           link('Sponsors', screenTarget('sponsors')),
           link(
             'Webshop',

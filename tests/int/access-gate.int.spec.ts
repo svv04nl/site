@@ -37,36 +37,26 @@ afterEach(() => {
   }
 })
 
-describe('isExemptPath', () => {
-  it.each([
-    '/api/mollie-webhook',
-    '/api/cron/reconcile-donations',
-    '/api/cron/sync-staff',
-    '/api/donatie',
-    '/admin',
-    '/admin/collections/donations',
-    '/toegang',
-    '/_next/static/chunks/app.js',
-    '/_next/image',
-    '/api/img/newsCard/12',
-    '/media/foto.jpg',
-    '/robots.txt',
-    '/logo.webp',
-  ])('laat %s altijd door', (path) => {
-    expect(gate.isExemptPath(path)).toBe(true)
+describe('isGatedPath', () => {
+  it.each(['/tribune', '/tribune/bedankt', '/api/donatie'])('zet %s achter de code', (path) => {
+    expect(gate.isGatedPath(path)).toBe(true)
   })
 
-  it.each(['/', '/tribune', '/tribune/bedankt', '/nieuws/een-bericht', '/contact', '/sitemap.xml'])(
-    'zet %s achter de code',
-    (path) => {
-      expect(gate.isExemptPath(path)).toBe(false)
-    },
-  )
+  it.each([
+    '/',
+    '/contact',
+    '/nieuws/een-bericht',
+    '/api/mollie-webhook',
+    '/api/cron/reconcile-donations',
+    '/admin',
+    '/toegang',
+  ])('laat %s altijd door', (path) => {
+    expect(gate.isGatedPath(path)).toBe(false)
+  })
 
-  it('laat geen pagina door die alleen met dezelfde letters begint', () => {
-    expect(gate.isExemptPath('/administratie')).toBe(false)
-    expect(gate.isExemptPath('/apiary')).toBe(false)
-    expect(gate.isExemptPath('/toegang-nodig')).toBe(false)
+  it('sluit geen pagina af die alleen met dezelfde letters begint', () => {
+    expect(gate.isGatedPath('/tribunes')).toBe(false)
+    expect(gate.isGatedPath('/api/donaties')).toBe(false)
   })
 })
 
@@ -145,14 +135,6 @@ describe('proxy', () => {
     expect(location.searchParams.get('next')).toBe('/tribune?bron=mail')
   })
 
-  it('laat het pad weg bij de homepage', async () => {
-    const response = await proxy(request('/'))
-
-    const location = new URL(response.headers.get('location')!)
-    expect(location.pathname).toBe('/toegang')
-    expect(location.searchParams.has('next')).toBe(false)
-  })
-
   it('houdt de poort uit zoekmachines en caches', async () => {
     const response = await proxy(request('/tribune'))
 
@@ -183,31 +165,27 @@ describe('proxy', () => {
   })
 
   it.each([
+    '/',
+    '/contact',
+    '/nieuws/een-bericht',
     '/api/mollie-webhook',
     '/api/cron/reconcile-donations',
-    '/api/donatie',
     '/admin',
     '/toegang',
-    '/_next/static/chunks/app.js',
-    '/robots.txt',
     '/api/img/hero/7',
-  ])(
-    'laat %s zonder cookie door, zodat Mollie, cron, admin en beeldformaten blijven werken',
-    async (path) => {
-      expect(passes(await proxy(request(path)))).toBe(true)
-    },
-  )
+  ])('laat %s zonder cookie door: de rest van de site, Mollie en de cron', async (path) => {
+    expect(passes(await proxy(request(path)))).toBe(true)
+  })
 
-  it('zet elke gewone pagina achter de code', async () => {
-    for (const path of [
-      '/',
-      '/contact',
-      '/nieuws/een-bericht',
-      '/tribune/bedankt',
-      '/sitemap.xml',
-    ]) {
-      expect((await proxy(request(path))).status).toBe(307)
-    }
+  it('zet de tribunepagina en het bedankje achter de code', async () => {
+    expect((await proxy(request('/tribune/bedankt'))).status).toBe(307)
+  })
+
+  it('weigert een donatie zonder cookie met 403 in plaats van een doorverwijzing', async () => {
+    const response = await proxy(request('/api/donatie'))
+
+    expect(response.status).toBe(403)
+    expect(passes(await proxy(request('/api/donatie', await gate.accessToken(CODE))))).toBe(true)
   })
 })
 

@@ -80,6 +80,24 @@ const nextConfig: NextConfig = {
         destination: '/vereniging/vertrouwenspersoon',
         permanent: true,
       },
+      // The old Joomla site lived under /web2022. Its most visited pages go to their new
+      // counterpart; everything else (including old PDFs and images) to the homepage.
+      ...[
+        ['informatie/lidmaatschap/:path*', '/vereniging/lidmaatschap'],
+        ['informatie/reglementen/:path*', '/vereniging/reglementen'],
+        ['nieuwe-contactpersonen-lijst/bestuur', '/vereniging/bestuur'],
+        ['nieuwe-contactpersonen-lijst/vertouwenspersoon', '/vereniging/vertrouwenspersoon'],
+        ['nieuwe-contactpersonen-lijst/:path*', '/contact'],
+        ['hoofd-en-sub-sponsors/de-sponsormogelijkheden-bij-svv04', '/sponsoring'],
+        ['hoofd-en-sub-sponsors/:path*', '/alle-sponsors'],
+        ['teams/:path*', '/teams'],
+        ['blog-2/:path*', '/nieuws'],
+      ].map(([from, destination]) => ({
+        source: `/web2022/index.php/${from}`,
+        destination,
+        permanent: true,
+      })),
+      { source: '/web2022/:path*', destination: '/', permanent: true },
     ]
   },
   async headers() {

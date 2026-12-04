@@ -56,7 +56,7 @@ Zetten of wijzigen met `pnpm wrangler secret put <NAAM>`.
 | `CRON_SECRET`          | De crons                                                        |
 | `TURNSTILE_SECRET_KEY` | Botcontrole                                                     |
 | `AI_ASSISTANT_ENABLED` | `true` of `false`                                               |
-| `SITE_ACCESS_CODE`     | Toegangscode zolang de site nog niet open is                    |
+| `SITE_ACCESS_CODE`     | Toegangscode voor `/tribune` en `/api/donatie` (Mollie)         |
 | `WHATSAPP_INVITE_URL`  | Uitnodigingslink van de WhatsApp-community (nooit op de site)   |
 
 ### GitHub
@@ -115,10 +115,24 @@ een redirect-lus.
 
 ## Live gaan
 
-1. Koppel `svv04.nl` (en `www`) als _Custom Domain_ aan de Worker `site`; de A/AAAA-records van
-   Oxilion vervallen dan.
-2. Haal `SITE_ACCESS_CODE` weg (`pnpm wrangler secret delete SITE_ACCESS_CODE`) als de site open mag.
-3. Zet de app (`../app`, `AppConfig.swift`) op `https://svv04.nl`.
+`svv04.nl`, `www` en `preview.svv04.nl` staan als _Custom Domain_ in `wrangler.jsonc`. Een custom
+domain lukt alleen als de hostnaam geen ander DNS-record heeft, dus in deze volgorde:
+
+1. Zet een expliciet record naar de oude server (`46.19.218.203`, DNS only) voor elke subhost
+   die nog op de oude server moet blijven, zoals `webmail`. De wildcard `*` wijst naar
+   `svv04.nl` en komt na de overstap bij de Worker uit. `mail` heeft al een eigen record.
+2. Verwijder de A- en AAAA-records van `svv04.nl` en `www`.
+3. Merge de PR met de nieuwe routes; de deploy koppelt de domeinen aan de Worker.
+4. Controleer: Turnstile-sitekey en Google Maps-key staan open voor `svv04.nl`; het
+   contactformulier en de assistent werken.
+5. Zet de app (`../app`, `AppConfig.swift`) op `https://svv04.nl`.
+
+Oude adressen onder `/web2022` sturen door naar de nieuwe pagina's (`next.config.ts`).
+
+De toegangscode (`SITE_ACCESS_CODE`) geldt alleen voor de tribune-actie: `/tribune` en het
+starten van een betaling op `/api/donatie`. De Mollie-webhook en de cron blijven open. Zolang de
+code staat, verdwijnt de tribune-link uit de app. Open je de actie, dan haal je de code weg met
+`pnpm wrangler secret delete SITE_ACCESS_CODE` en zet je de live Mollie-sleutel.
 
 ## Lokaal testen
 

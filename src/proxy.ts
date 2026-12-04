@@ -4,11 +4,11 @@ import {
   ACCESS_PATH,
   accessToken,
   getAccessCode,
-  isExemptPath,
+  isGatedPath,
   safeEqual,
 } from '@/lib/access-gate'
 
-// Zet de hele website achter de toegangscode uit SITE_ACCESS_CODE (zie lib/access-gate.ts).
+// Zet de tribune-actie achter de toegangscode uit SITE_ACCESS_CODE (zie lib/access-gate.ts).
 export async function proxy(request: NextRequest) {
   // MCP keys are only for /api/mcp. Payload would also accept them as a login on the rest of the
   // API ("payload-mcp-api-keys API-Key ..."), past the per-key MCP permissions.
@@ -22,13 +22,18 @@ export async function proxy(request: NextRequest) {
   }
 
   const { pathname, search } = request.nextUrl
-  if (isExemptPath(pathname)) {
+  if (!isGatedPath(pathname)) {
     return NextResponse.next()
   }
 
   const cookie = request.cookies.get(ACCESS_COOKIE)?.value
   if (cookie && safeEqual(cookie, await accessToken(code))) {
     return NextResponse.next()
+  }
+
+  // De API krijgt geen doorverwijzing naar een HTML-pagina.
+  if (pathname.startsWith('/api/')) {
+    return NextResponse.json({ error: 'Toegangscode nodig' }, { status: 403 })
   }
 
   const url = request.nextUrl.clone()

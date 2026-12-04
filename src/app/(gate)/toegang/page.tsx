@@ -24,7 +24,7 @@ export default async function AccessPage({ searchParams }: Props) {
       <div className="gate-card">
         <img src="/logo.webp" alt="SVV'04 Schoonebeek" width={278} height={336} />
         <h1>Toegang met code</h1>
-        <p>Deze website is nog niet openbaar. Vul de toegangscode in om verder te gaan.</p>
+        <p>Deze pagina is nog niet openbaar. Vul de toegangscode in om verder te gaan.</p>
         <AccessForm next={safeRedirectTarget(next)} />
       </div>
     </main>
