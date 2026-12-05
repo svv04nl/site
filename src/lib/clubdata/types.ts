@@ -304,15 +304,3 @@ export type RawWedstrijdSpeler = {
 }
 
 export type RawWedstrijdSpelersResponse = RawWedstrijdSpeler[]
-
-// wedstrijd-statistieken endpoint
-export type RawWedstrijdEvenement = {
-  minuut: string | number
-  soort: string // "doelpunt" | "geelkaart" | "roodkaart" | "wissel" | ...
-  teamtype: string // "thuisteam" | "uitteam"
-  spelernaam: string
-  uitvallernaam?: string // for substitutions
-  toevoeging?: string // e.g. "strafschop", "eigen doelpunt"
-}
-
-export type RawWedstrijdEvenementenResponse = RawWedstrijdEvenement[]
