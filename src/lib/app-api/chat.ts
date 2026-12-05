@@ -114,10 +114,10 @@ async function cardsFrom(uis: ToolUi[]): Promise<ChatCardDto[]> {
 
   const matchRefs = uniqueBy(
     uis.flatMap((ui) => ui.matches ?? []),
-    (m) => m.matchUrl,
+    (m) => m.href,
   )
   const matches = await Promise.all(
-    matchRefs.map((m) => (matchCode(m.matchUrl) ? findMatch(matchCode(m.matchUrl)!) : null)),
+    matchRefs.map((m) => (matchCode(m.href) ? findMatch(matchCode(m.href)!) : null)),
   )
   for (const match of matches) {
     if (match) {

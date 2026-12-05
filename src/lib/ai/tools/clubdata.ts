@@ -17,6 +17,7 @@ import type { RawProgrammaResponse } from '@/lib/clubdata/types'
 import { teamHref } from '@/lib/ai/hrefs'
 import { addDays, dateLabel, dateShort, todayInAmsterdam } from '@/lib/ai/time'
 import { MAX_MATCH_CARDS, type MatchCardData } from '@/lib/ai/card-types'
+import { matchCardProps, matchHref } from '@/lib/clubdata/match-card'
 import { stripUi } from '@/lib/ai/tools/ui'
 import { findTeams, type TeamSummary } from '@/lib/ai/tools/site'
 
@@ -95,31 +96,9 @@ const resultRow = (m: ResultMatch) => ({
   matchCode: m.matchCode,
 })
 
-const scheduleCard = (m: ScheduleMatch): MatchCardData => ({
-  date: dateShort(m.dayKey),
-  time: m.time,
-  home: m.homeTeam,
-  away: m.awayTeam,
-  homeRelatiecode: m.homeTeamRelatiecode,
-  awayRelatiecode: m.awayTeamRelatiecode,
-  isOwnHome: m.isOwnHome,
-  isOwnAway: m.isOwnAway,
-  venue: m.venue,
-  status: m.status,
-  matchUrl: `/wedstrijd/${m.matchCode}`,
-})
-
-const resultCard = (m: ResultMatch): MatchCardData => ({
-  date: dateShort(m.dayKey),
-  score: m.score,
-  home: m.homeTeam,
-  away: m.awayTeam,
-  homeRelatiecode: m.homeTeamRelatiecode,
-  awayRelatiecode: m.awayTeamRelatiecode,
-  isOwnHome: m.isOwnHome,
-  isOwnAway: m.isOwnAway,
-  status: m.status,
-  matchUrl: `/wedstrijd/${m.matchCode}`,
+const matchCard = (m: ScheduleMatch | ResultMatch): MatchCardData => ({
+  ...matchCardProps(m),
+  href: matchHref(m),
 })
 
 /** Cards for the first MAX_MATCH_CARDS matches, plus a button to the rest. */
@@ -162,7 +141,7 @@ export const getTeamSchedule = tool({
         teamUrl,
         matches: matches.map(scheduleRow),
         ui: {
-          ...matchUi(matches.map(scheduleCard), {
+          ...matchUi(matches.map(matchCard), {
             label: 'Bekijk het hele programma',
             url: `${teamUrl}?tab=programma`,
           }),
@@ -223,7 +202,7 @@ export const getTeamResults = tool({
         teamUrl,
         results: matches.map(resultRow),
         ui: {
-          ...matchUi(matches.map(resultCard), {
+          ...matchUi(matches.map(matchCard), {
             label: 'Bekijk alle uitslagen',
             url: `${teamUrl}?tab=uitslagen`,
           }),
@@ -365,7 +344,7 @@ export const getClubSchedule = tool({
         from,
         to,
         matches: limited.map(scheduleRow),
-        ui: matchUi(limited.map(scheduleCard), {
+        ui: matchUi(limited.map(matchCard), {
           label: 'Bekijk het hele programma',
           url: '/programma',
         }),
@@ -407,13 +386,13 @@ export const getMatchDetails = tool({
               date: dateShort(info.wedstrijddatum),
               time: info.thuisscore === null ? info.aanvangstijd.slice(0, 5) : undefined,
               score: info.thuisscore === null ? undefined : `${info.thuisscore} - ${info.uitscore}`,
-              home: info.thuisteam,
-              away: info.uitteam,
+              homeTeam: info.thuisteam,
+              awayTeam: info.uitteam,
               // This endpoint has no club codes, so own-club marking goes by name.
               isOwnHome: info.thuisteam.startsWith("SVV'04"),
               isOwnAway: info.uitteam.startsWith("SVV'04"),
               venue: info.veldnaam,
-              matchUrl: `/wedstrijd/${matchCode}`,
+              href: `/wedstrijd/${matchCode}`,
             },
           ],
         },

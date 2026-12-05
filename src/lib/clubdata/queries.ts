@@ -6,7 +6,6 @@ import {
   transformLineup,
   transformResults,
   transformTeamRoster,
-  transformNextMatch,
 } from '@/lib/clubdata/transform'
 import { CLUB_RELATIECODE } from '@/lib/clubdata/config'
 import type {
@@ -252,7 +251,9 @@ export const nextMatchQuery = (teamcode: number | null, maxDays = 365) => ({
       aantaldagen: String(maxDays),
       aantalregels: '1',
     })
-    return transformNextMatch(raw, Number(teamcode))
+    // The team's own match first (the list can hold a match of another team of the club).
+    const matches = transformSchedule(raw, CLUB_RELATIECODE, Number(teamcode))
+    return matches.find((m) => m.isOwn) ?? matches[0] ?? null
   },
   enabled: !!teamcode,
   staleTime: STALE_TIME,

@@ -2,7 +2,8 @@
 
 import React from 'react'
 import { useQuery } from '@tanstack/react-query'
-import NextMatchCard from '@/components/NextMatchCard'
+import MatchCard from '@/components/ui/MatchCard'
+import { matchCardProps } from '@/lib/clubdata/match-card'
 import CalendarButton from '@/components/ui/CalendarDialog'
 import { nextMatchQuery } from '@/lib/clubdata/queries'
 import { MoreLink } from '@/components/ui/MoreLink'
@@ -27,7 +28,7 @@ export default function TeamNextMatchSection({ teamcode, teamName, slug, program
     <div className="sidebar-section team-next">
       <h2 className="sidebar-section-title">Volgende wedstrijd</h2>
       {match ? (
-        <NextMatchCard match={match} teamName={teamName} showTitle={false} />
+        <MatchCard {...matchCardProps(match)} />
       ) : (
         <p className="team-next__empty">Nog geen wedstrijd gepland.</p>
       )}

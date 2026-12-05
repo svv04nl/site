@@ -9,7 +9,6 @@ import type {
   RawPouleUitslagenResponse,
   StandingRow,
 } from './types'
-import type { MatchData } from '@/components/NextMatchCard'
 
 // ─── Date utilities ───────────────────────────────────────────────────────────
 
@@ -49,52 +48,14 @@ function getMondayKey(date: Date): string {
   return format(startOfISOWeek(date), 'yyyy-MM-dd')
 }
 
+/** "za 5 dec": the date on a match card. */
 function formatDisplayDate(d: Date): string {
-  return format(d, 'EEE d MMMM', { locale: nl })
+  return format(d, 'EEE d MMM', { locale: nl })
 }
 
 function formatDayLabel(d: Date): string {
   const label = format(d, 'EEEE d MMMM yyyy', { locale: nl })
   return label.charAt(0).toUpperCase() + label.slice(1)
-}
-
-// ─── Next match ───────────────────────────────────────────────────────────────
-
-export function transformNextMatch(raw: RawProgrammaResponse, teamcode: number): MatchData | null {
-  const match = raw.find((m) => m.eigenteam === 'true') ?? raw[0]
-  if (!match) {
-    return null
-  }
-
-  const isHome = match.thuisteamid === teamcode
-
-  const matchDate = parseDateStr(match.wedstrijddatum) ?? parseDateStr(match.datum)
-  const displayDate = matchDate
-    ? format(matchDate, 'EEE d MMMM', { locale: nl })
-    : (match.datum ?? '')
-  const displayDateShort = matchDate
-    ? format(matchDate, 'EEE d MMM', { locale: nl })
-    : (match.datum ?? '')
-
-  return {
-    date: displayDate,
-    dateShort: displayDateShort,
-    dateISO: matchDate ? matchDate.toISOString() : undefined,
-    time: match.aanvangstijd, // "10:30"
-    matchCode: match.wedstrijdcode,
-    homeTeam: {
-      name: match.thuisteam,
-      clubRelatiecode: match.thuisteamclubrelatiecode || undefined,
-      isOwn: isHome,
-      location: 'Thuis',
-    },
-    awayTeam: {
-      name: match.uitteam,
-      clubRelatiecode: match.uitteamclubrelatiecode || undefined,
-      isOwn: !isHome,
-      location: 'Uit',
-    },
-  }
 }
 
 // ─── Team roster ──────────────────────────────────────────────────────────────

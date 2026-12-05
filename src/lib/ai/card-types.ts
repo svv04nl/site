@@ -2,21 +2,10 @@
 // next to the data the model sees; `stripUi` removes it before the model does,
 // so the cards cost no tokens and the model cannot change what they show.
 
-export type MatchCardData = {
-  /** Short date, e.g. "zo 11 okt". */
-  date: string
-  time?: string
-  score?: string
-  home: string
-  away: string
-  homeRelatiecode?: string
-  awayRelatiecode?: string
-  isOwnHome?: boolean
-  isOwnAway?: boolean
-  venue?: string
-  status?: string
-  matchUrl: string
-}
+import type { MatchCardProps } from '@/lib/clubdata/match-card'
+
+/** A match card in the chat: exactly the MatchCard of the site (see matchCardProps). */
+export type MatchCardData = MatchCardProps & { href: string }
 
 export type ContactCardData = {
   name: string

@@ -81,7 +81,7 @@ function MessageCards({ message }: { message: ChatMessage }) {
 
   const matches = uniqueBy(
     uis.flatMap((ui) => ui.matches ?? []),
-    (m) => m.matchUrl,
+    (m) => m.href,
   )
   const standings = uniqueBy(
     uis.flatMap((ui) => ui.standings ?? []),
@@ -111,21 +111,7 @@ function MessageCards({ message }: { message: ChatMessage }) {
   return (
     <div className="assistant-cards">
       {matches.map((m) => (
-        <MatchCard
-          key={m.matchUrl}
-          date={m.date}
-          homeTeam={m.home}
-          awayTeam={m.away}
-          homeTeamRelatiecode={m.homeRelatiecode}
-          awayTeamRelatiecode={m.awayRelatiecode}
-          isOwnHome={m.isOwnHome}
-          isOwnAway={m.isOwnAway}
-          time={m.time}
-          score={m.score}
-          venue={m.venue}
-          status={m.status}
-          href={m.matchUrl}
-        />
+        <MatchCard key={m.href} {...m} />
       ))}
       {standings.map((table) => (
         <StandingsCard key={table.title} table={table} />

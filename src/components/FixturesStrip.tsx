@@ -2,9 +2,10 @@
 
 import React from 'react'
 import { useQueries } from '@tanstack/react-query'
-import FixtureCard from '@/components/FixtureCard'
+import MatchCard from '@/components/ui/MatchCard'
 import Link from 'next/link'
 import { nextMatchQuery } from '@/lib/clubdata/queries'
+import { matchCardProps } from '@/lib/clubdata/match-card'
 
 export type FixtureTeam = {
   teamcode: number | string
@@ -22,7 +23,7 @@ type Props = {
 /**
  * Container voor de fixtures-strip op de homepage. Haalt per team de volgende
  * wedstrijd op, sorteert ze op datum en toont er maximaal `limit` (standaard 3).
- * De rendering van één wedstrijd zit in de losse FixtureCard-component.
+ * Elke wedstrijd is de gedeelde MatchCard (matchCardProps).
  */
 export default function FixturesStrip({ teams, maxDays = 31, limit = 3 }: Props) {
   const results = useQueries({
@@ -32,7 +33,7 @@ export default function FixturesStrip({ teams, maxDays = 31, limit = 3 }: Props)
   const matches = results
     .map((r) => r.data)
     .filter((m): m is NonNullable<typeof m> => !!m)
-    .sort((a, b) => (a.dateISO ?? '').localeCompare(b.dateISO ?? ''))
+    .sort((a, b) => `${a.dayKey} ${a.time}`.localeCompare(`${b.dayKey} ${b.time}`))
     .slice(0, limit)
 
   if (matches.length === 0) {
@@ -51,10 +52,7 @@ export default function FixturesStrip({ teams, maxDays = 31, limit = 3 }: Props)
         </div>
         <div className="fixtures-strip-list">
           {matches.map((match) => (
-            <FixtureCard
-              key={match.matchCode ?? `${match.dateISO}-${match.homeTeam.name}`}
-              match={match}
-            />
+            <MatchCard key={match.matchCode} {...matchCardProps(match)} />
           ))}
         </div>
       </div>
