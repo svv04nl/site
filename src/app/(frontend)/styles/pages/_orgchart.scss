@@ -1,0 +1,128 @@
+// ─── Org chart block (organogram) ─────────────────────────────────────────────
+// Lines are pseudo-elements behind opaque nodes, so each line can simply run
+// the full height of its stack and disappear behind the last node.
+
+.static-page-body {
+  .orgchart {
+    --orgchart-line: rgba(255, 255, 255, 0.85);
+    background: var(--color-dark);
+    border-radius: 12px;
+    margin: 1.5rem 0 2rem;
+    padding: 2rem 1rem 2.25rem;
+  }
+
+  .orgchart-trunk,
+  .orgchart-column {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    position: relative;
+
+    &::before {
+      background: var(--orgchart-line);
+      bottom: 0;
+      content: '';
+      left: 50%;
+      position: absolute;
+      top: 0;
+      transform: translateX(-50%);
+      width: 3px;
+    }
+  }
+
+  .orgchart-trunk {
+    padding-bottom: 1.75rem;
+  }
+
+  .orgchart-columns {
+    align-items: start;
+    display: grid;
+    grid-template-columns: repeat(var(--orgchart-cols), minmax(0, 1fr));
+    position: relative;
+
+    // Horizontal bar from the centre of the first column to the centre of the last.
+    &::before {
+      background: var(--orgchart-line);
+      content: '';
+      height: 3px;
+      left: calc(50% / var(--orgchart-cols));
+      position: absolute;
+      right: calc(50% / var(--orgchart-cols));
+      top: 0;
+    }
+  }
+
+  .orgchart-column {
+    padding: 3.25rem 0.5rem 0;
+  }
+
+  .orgchart-label {
+    color: var(--color-white);
+    font-family: var(--font-heading);
+    font-size: 0.95rem;
+    font-weight: 700;
+    left: calc(50% + 0.75rem);
+    letter-spacing: 0.04em;
+    position: absolute;
+    text-transform: uppercase;
+    top: 1rem;
+  }
+
+  .orgchart-column:first-child:not(:only-child) .orgchart-label {
+    left: auto;
+    right: calc(50% + 0.75rem);
+  }
+
+  .orgchart-node {
+    background: var(--color-primary);
+    border-radius: 4px;
+    color: var(--color-white);
+    display: flex;
+    flex-direction: column;
+    max-width: 100%;
+    padding: 0.55rem 1rem 0.6rem;
+    position: relative;
+    text-align: center;
+    width: 15rem;
+    z-index: 1;
+  }
+
+  .orgchart-node--top {
+    background: var(--color-white);
+    color: var(--color-dark);
+
+    .orgchart-node-title {
+      color: var(--color-primary);
+    }
+  }
+
+  .orgchart-node-title {
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+
+  .orgchart-node-name {
+    font-size: 0.9rem;
+    line-height: 1.35;
+  }
+
+  @media screen and (max-width: $breakpoint-mobile-lg) {
+    .orgchart-columns {
+      grid-template-columns: 1fr;
+
+      &::before {
+        display: none;
+      }
+    }
+
+    .orgchart-column:first-child:not(:only-child) .orgchart-label {
+      left: calc(50% + 0.75rem);
+      right: auto;
+    }
+  }
+}

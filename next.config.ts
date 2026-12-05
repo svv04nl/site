@@ -67,6 +67,8 @@ const nextConfig: NextConfig = {
       { source: '/jeugd', destination: '/teams', permanent: true },
       // The sponsor options moved to the "Voor jou" page for sponsors.
       { source: '/vereniging/sponsoring', destination: '/sponsoring', permanent: true },
+      // Bestuur merged into the organisation page (same CMS page, new slug).
+      { source: '/vereniging/bestuur', destination: '/vereniging/organisatie', permanent: true },
       // Clubartikelen is called Fanshop now (the page and the article pages under it).
       { source: '/vereniging/clubartikelen', destination: '/vereniging/fanshop', permanent: true },
       {
