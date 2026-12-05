@@ -1,10 +1,10 @@
-// Toegangscode voor de hele website. Staat SITE_ACCESS_CODE niet in de omgeving, dan is de
-// poort uit (lokaal en op previews). De code zelf staat nooit in de repo of in een cookie:
-// het cookie bevat een afgeleid token.
+// Toegangscode voor de tribune-actie (pagina en het starten van een Mollie-betaling), zolang die
+// nog niet openbaar is. Staat SITE_ACCESS_CODE niet in de omgeving, dan is de poort uit (lokaal
+// en op previews). De code zelf staat nooit in de repo of in een cookie: het cookie bevat een
+// afgeleid token.
 //
-// Dit is een zachte afscherming van de pagina's, geen beveiliging van gegevens: de API
-// (Payload, webhooks, cron) en het adminscherm hebben hun eigen toegangscontrole en blijven
-// bereikbaar.
+// Dit is een zachte afscherming, geen beveiliging van gegevens. De Mollie-webhook en de cron
+// blijven bewust open: Mollie en de cron hebben geen cookie.
 
 export const ACCESS_COOKIE = 'site_access'
 export const ACCESS_PATH = '/toegang'
@@ -15,28 +15,12 @@ export function getAccessCode(): string | undefined {
   return code || undefined
 }
 
-// Plekken die altijd bereikbaar moeten blijven: Next-bestanden, alle API-routes (Mollie moet de
-// webhook kunnen aanroepen en de cron zijn route; de rest heeft eigen controle), het adminscherm
-// met eigen login, de downloads voor de admin (Claude-extensie), de media (waren op Vercel Blob
-// ook openbaar), de toegangspagina zelf en wat die pagina of zoekmachines nodig hebben.
-const EXEMPT_DIRS = ['/_next', '/api', '/media', '/admin', '/downloads', ACCESS_PATH]
-const EXEMPT_FILES = new Set([
-  '/robots.txt',
-  '/favicon.ico',
-  '/favicon.svg',
-  '/favicon-96x96.png',
-  '/apple-touch-icon.png',
-  '/site.webmanifest',
-  '/logo.webp',
-])
+// Wat achter de code zit. Een map telt als het pad er exact mee overeenkomt of eronder valt;
+// alleen "begint met" is te ruim (/tribunes zou dan ook dicht zijn).
+const GATED_DIRS = ['/tribune', '/api/donatie']
 
-// Een map is vrijgesteld als het pad er exact mee overeenkomt of eronder valt. Alleen
-// "begint met" is te ruim: /administratie zou dan langs de poort komen.
-export function isExemptPath(pathname: string): boolean {
-  if (EXEMPT_FILES.has(pathname)) {
-    return true
-  }
-  return EXEMPT_DIRS.some((dir) => pathname === dir || pathname.startsWith(`${dir}/`))
+export function isGatedPath(pathname: string): boolean {
+  return GATED_DIRS.some((dir) => pathname === dir || pathname.startsWith(`${dir}/`))
 }
 
 function toHex(buffer: ArrayBuffer): string {
