@@ -27,7 +27,9 @@ export const OrgChartBlock: Block = {
       name: 'middle',
       type: 'group',
       label: 'Onder de top (optioneel)',
-      admin: { description: 'Bijv. het hoofd jeugdopleidingen, op de lijn tussen top en kolommen.' },
+      admin: {
+        description: 'Bijv. het hoofd jeugdopleidingen, op de lijn tussen top en kolommen.',
+      },
       fields: nodeFields.map((f) => ({ ...f, required: false }) as Field),
     },
     {
@@ -38,7 +40,12 @@ export const OrgChartBlock: Block = {
       minRows: 1,
       maxRows: 3,
       fields: [
-        { name: 'label', type: 'text', label: 'Label', admin: { description: 'Bijv. "Senioren".' } },
+        {
+          name: 'label',
+          type: 'text',
+          label: 'Label',
+          admin: { description: 'Bijv. "Senioren".' },
+        },
         {
           name: 'nodes',
           type: 'array',
