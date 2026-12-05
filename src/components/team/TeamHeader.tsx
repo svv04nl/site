@@ -46,13 +46,7 @@ function TeamForm() {
  * Top of a team page: class and match day, the name (the part after "SVV'04" in red) and the
  * form. The youngest teams get no form: the bond keeps no scores for them, so TeamForm stays empty.
  */
-export default function TeamHeader({
-  name,
-  category,
-}: {
-  name: string
-  category?: string | null
-}) {
+export default function TeamHeader({ name, category }: { name: string; category?: string | null }) {
   const { teamcode } = useTeam()
   const { klasse, speeldag } = useTeamClass(teamcode)
   const eyebrow = [klasse, speeldag || category].filter(Boolean).join(' · ')
