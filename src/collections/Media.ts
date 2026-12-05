@@ -50,8 +50,12 @@ export const Media: CollectionConfig = {
           ...(doc.filename ? { url: `${origin}${mediaFileUrl(doc.filename, doc.prefix)}` } : {}),
           sizes,
         }
+        // Payload points thumbnailURL at its own /api/media/file route, which reads from disk and
+        // fails in the Worker; the admin uses it for every preview.
         if (!canTransform(doc.mimeType)) {
-          return withUrls
+          return doc.mimeType?.startsWith('image/')
+            ? { ...withUrls, thumbnailURL: withUrls.url }
+            : withUrls
         }
 
         const version = encodeURIComponent(doc.updatedAt ?? '')
@@ -66,7 +70,7 @@ export const Media: CollectionConfig = {
             url: `${origin}/api/img/${name}/${doc.id}?v=${version}`,
           }
         }
-        return { ...withUrls, sizes }
+        return { ...withUrls, sizes, thumbnailURL: sizes.featuredPost?.url ?? withUrls.url }
       },
     ],
   },
