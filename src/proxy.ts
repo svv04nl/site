@@ -7,9 +7,19 @@ import {
   isGatedPath,
   safeEqual,
 } from '@/lib/access-gate'
+import { siteEnv } from '@/lib/site-env'
+
+export async function proxy(request: NextRequest) {
+  const response = await gate(request)
+  // Previews op preview.svv04.nl blijven uit zoekmachines; op workers.dev doet Cloudflare dit zelf.
+  if (siteEnv() === 'preview') {
+    response.headers.set('X-Robots-Tag', 'noindex, nofollow')
+  }
+  return response
+}
 
 // Zet de tribune-actie achter de toegangscode uit SITE_ACCESS_CODE (zie lib/access-gate.ts).
-export async function proxy(request: NextRequest) {
+async function gate(request: NextRequest) {
   // MCP keys are only for /api/mcp. Payload would also accept them as a login on the rest of the
   // API ("payload-mcp-api-keys API-Key ..."), past the per-key MCP permissions.
   if (request.headers.get('authorization')?.startsWith('payload-mcp-api-keys ')) {

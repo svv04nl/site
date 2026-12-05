@@ -20,8 +20,11 @@ De site draait als één Cloudflare Worker (`site`, account **SVV04**), gebouwd 
 | Crons         | `triggers.crons`                            | 04:00 UTC sync-staff, 04:30 UTC reconcile-donations          |
 | CI/CD         | `.github/workflows/`                        | `deploy.yml` (main), `preview.yml` (PR's)                    |
 
-Adressen: productie op `site.svv04.workers.dev` (tot `svv04.nl` naar Cloudflare gaat), previews
-op `<branch-slug>-site.svv04.workers.dev`.
+Adressen: productie op `svv04.nl` (en `site.svv04.workers.dev`), previews op
+`<branch-slug>.preview.svv04.nl` (en `<branch-slug>-site.svv04.workers.dev`). `preview.svv04.nl`
+is een custom domain alleen voor Previews (`previews_enabled`, `enabled: false` in
+`wrangler.jsonc`); Cloudflare maakt het wildcard-record en -certificaat zelf aan. Daar zet
+Cloudflare geen `X-Robots-Tag: noindex` zoals op workers.dev, dus doet `src/proxy.ts` dat.
 
 **Media zijn gedeeld.** Lokaal (`next dev`, `wrangler dev`), previews en productie gebruiken
 dezelfde bucket `svv04-media` (de binding staat op `remote: true`). Een bestand dat je lokaal of
@@ -127,8 +130,7 @@ domain lukt alleen als de hostnaam geen ander DNS-record heeft, dus in deze volg
    contactformulier en de assistent werken.
 5. Zet de app (`../app`, `AppConfig.swift`) op `https://svv04.nl`.
 
-`preview.svv04.nl` is vervallen: haal het custom domain weg bij de Worker (_Workers → site →
-Settings → Domains & Routes_); wrangler laat een domein dat uit de config verdwijnt staan.
+`preview.svv04.nl` serveert de site niet meer; de hostnaam is nu van de PR-previews.
 Oude adressen onder `/web2022` werken niet meer.
 
 De toegangscode (`SITE_ACCESS_CODE`) geldt alleen voor de tribune-actie: `/tribune` en het

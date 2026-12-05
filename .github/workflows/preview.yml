@@ -1,7 +1,8 @@
 # A Preview per pull request, like on Vercel: its own Neon branch (a copy of production), the
 # PR's migrations on that branch, and a Worker Preview with a stable URL posted on the PR.
 # The address is the slug of the branch name: feature/Sponsoren-blok becomes
-# feature-sponsoren-blok-site.svv04.workers.dev, with Neon branch preview/feature-sponsoren-blok.
+# feature-sponsoren-blok.preview.svv04.nl (also on feature-sponsoren-blok-site.svv04.workers.dev),
+# with Neon branch preview/feature-sponsoren-blok.
 # Closing the PR deletes the Neon branch and the Preview.
 name: Preview
 
@@ -116,10 +117,11 @@ jobs:
           rm "$RUNNER_TEMP/preview-secrets.json"
           # esbuild writes its warnings to stdout too; wrangler's JSON starts at the first line
           # that begins with '{'. The Preview URL is the one named after the branch; it always
-          # serves the latest push.
+          # serves the latest push. The one on preview.svv04.nl first, workers.dev as a fallback.
           json=$(sed -n '/^{/,$p' "$RUNNER_TEMP/preview.json" | jq -c .)
           echo "$json" | jq .
-          url=$(echo "$json" | grep -oE "https://$PREVIEW_NAME-[a-z0-9.-]+\.workers\.dev" | head -1)
+          url=$(echo "$json" | grep -oE "https://$PREVIEW_NAME\.preview\.svv04\.nl" | head -1)
+          [ -n "$url" ] || url=$(echo "$json" | grep -oE "https://$PREVIEW_NAME-[a-z0-9.-]+\.workers\.dev" | head -1)
           [ -n "$url" ] || { echo "No Preview URL in the wrangler output"; exit 1; }
           echo "url=$url" >> "$GITHUB_OUTPUT"
 
