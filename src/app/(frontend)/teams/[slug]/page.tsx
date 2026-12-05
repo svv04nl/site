@@ -14,7 +14,6 @@ import TeamNextMatchSection from '@/components/team/TeamNextMatchSection'
 import LeagueSection from '@/components/team/LeagueSection'
 import TeamHeader from '@/components/team/TeamHeader'
 import TeamStaffSection from '@/components/team/TeamStaffSection'
-import { hasStandings } from '@/components/team/team-category'
 
 export const dynamic = 'force-dynamic'
 
@@ -44,8 +43,6 @@ export default async function TeamPage({ params }: Props) {
   const teamcode = team.teamcode ?? null
 
   const categoryLabel = team.category ?? null
-  // The youngest teams: no standing, results or form (see hasStandings).
-  const showStandings = hasStandings(categoryLabel)
 
   const { docs: teamPosts } = await payload.find({
     collection: 'posts',
@@ -70,7 +67,7 @@ export default async function TeamPage({ params }: Props) {
         />
 
         <div className="page-inner">
-          <TeamHeader name={team.name} category={categoryLabel} showForm={showStandings} />
+          <TeamHeader name={team.name} category={categoryLabel} />
         </div>
 
         {/* Laptop: photo and tabs left, the sidebar right. Phone: the next match first, then the
@@ -95,7 +92,7 @@ export default async function TeamPage({ params }: Props) {
               )}
             </div>
             <div className="team-layout__tabs">
-              <LeagueSection showStandings={showStandings} />
+              <LeagueSection />
             </div>
           </div>
           <div className="team-layout__side sidebar-col">
