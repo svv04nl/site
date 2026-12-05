@@ -813,13 +813,13 @@ Project-specific patterns for this club website, on top of the generic Payload r
 
 ### MCP server (`/api/mcp`)
 
-`@payloadcms/plugin-mcp` in `payload.config.ts` lets an AI client (Claude) read and write `posts` and `pages` (find, create, update; no delete). Keys live in the admin under MCP > API keys, only admins manage them; a key acts as its linked user, with that user's access rules, and only gets the operations ticked on it. Connect a client to `https://<site>/api/mcp` with header `Authorization: Bearer <key>`.
+Our own MCP server lets an AI client (Claude) read and write `posts` and `pages`: route `src/app/(frontend)/api/mcp/route.ts`, logic in `src/lib/mcp/`. The tools are task-focused and take and return markdown (converted with Payload's Lexical converters); a tool refuses to replace content that holds blocks, images or internal links. Connect a client to `https://<site>/api/mcp` with header `Authorization: Bearer <key>`.
 
-- News written over MCP stays a concept: the Posts `beforeChange` hook turns `status: 'published'` back into `draft` when `req.payloadAPI === 'MCP'`. Pages have no concept state, so page edits are live at once.
-- `src/proxy.ts` refuses the key format `payload-mcp-api-keys API-Key ...` everywhere: Payload would otherwise accept an MCP key as a login on the whole REST/GraphQL API, past the per-key ticks.
-- `req.user` can now be a key record too, so narrow with `user.collection === 'users'` before reading `user.role`.
+- Keys live in `src/collections/McpKeys.ts` (admin: MCP > API keys, admin-only). Same slug and table as the former `@payloadcms/plugin-mcp` collection. A key is linked to a user and Claude gets that user's rights: an editor reads news and writes it as a concept, an admin can also update pages. There are no per-key ticks. The route authenticates through Payload's API-key strategy in-process.
+- News written over MCP stays a concept: every write passes `context: { mcp: true }`, and the Posts `beforeChange` hook turns `status: 'published'` back into `draft`. Pages have no concept state, so page edits are live at once.
+- `src/proxy.ts` refuses the key format `payload-mcp-api-keys API-Key ...` on every HTTP request: Payload would otherwise accept an MCP key as a login on the whole REST/GraphQL API.
+- `req.user` can be a key record too, so narrow with `user.collection === 'users'` before reading `user.role`.
 - Claude Desktop connects through the extension `public/downloads/svv04-claude.mcpb` (instructions above the key list, `components/admin/ClaudeSetup.tsx`): a small stdio proxy in `mcpb/` that forwards to `/api/mcp` with the key, since Desktop's own connectors cannot send a header. After changing `mcpb/`, run `pnpm mcpb:build` and commit the new `.mcpb` (bump `version` in `mcpb/manifest.json`).
-- To open another collection, add it to the plugin's `collections` and create a migration (new tick columns on the key table).
 
 ### App API (`/api/app/*`)
 

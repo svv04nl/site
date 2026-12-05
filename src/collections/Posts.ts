@@ -100,14 +100,10 @@ export const Posts: CollectionConfig = {
   },
   hooks: {
     beforeChange: [
-      async ({ data, operation, originalDoc, req }) => {
+      async ({ context, data, operation, originalDoc, req }) => {
         // An AI client over MCP only writes concepts; a person publishes in the admin.
-        // (The plugin sets payloadAPI to 'MCP', which Payload's type does not list.)
-        if (
-          (req.payloadAPI as string) === 'MCP' &&
-          data.status === 'published' &&
-          originalDoc?.status !== 'published'
-        ) {
+        // The MCP server passes context.mcp on every write.
+        if (context?.mcp && data.status === 'published' && originalDoc?.status !== 'published') {
           data.status = 'draft'
         }
 

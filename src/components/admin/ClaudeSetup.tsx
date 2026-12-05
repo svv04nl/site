@@ -21,9 +21,10 @@ export function ClaudeSetup() {
         </p>
         <ol style={{ paddingLeft: '1.25rem', margin: '0 0 0.75rem' }}>
           <li>
-            Maak hieronder een key: kies bij <strong>User</strong> je eigen account (voor
-            pagina&apos;s een admin), vink rechts aan wat Claude mag, zet{' '}
-            <strong>Enable API Key</strong> aan, kopieer de key en sla op.
+            Maak hieronder een key: kies bij <strong>User</strong> voor wie Claude werkt, zet{' '}
+            <strong>Enable API Key</strong> aan, kopieer de key en sla op. Claude krijgt de rechten
+            van die gebruiker. Een editor leest nieuws en schrijft het als concept, een admin werkt
+            ook pagina&apos;s bij.
           </li>
           <li>
             Download de extensie hieronder en open het bestand. Claude Desktop vraagt of je hem wilt
