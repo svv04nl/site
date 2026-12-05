@@ -14,6 +14,7 @@ import PackageTiersBlockComponent from '@/blocks/PackageTiersBlock/Component'
 import AdFormatsBlockComponent from '@/blocks/AdFormatsBlock/Component'
 import BoardMembersBlockComponent from '@/blocks/BoardMembersBlock/Component'
 import TeamDirectoryBlockComponent from '@/blocks/TeamDirectoryBlock/Component'
+import OrgChartBlockComponent from '@/blocks/OrgChartBlock/Component'
 import SectionHeaderBlockComponent from '@/blocks/SectionHeaderBlock/Component'
 import ProductGridBlockComponent from '@/blocks/ProductGridBlock/Component'
 import FeatureCardBlockComponent from '@/blocks/FeatureCardBlock/Component'
@@ -146,6 +147,13 @@ export const cmsJsxConverters: JSXConvertersFunction = (args) => ({
     ),
     teamDirectoryBlock: ({ node }: { node: any }) => (
       <TeamDirectoryBlockComponent units={node.fields.units} />
+    ),
+    orgChartBlock: ({ node }: { node: any }) => (
+      <OrgChartBlockComponent
+        top={node.fields.top}
+        middle={node.fields.middle}
+        columns={node.fields.columns}
+      />
     ),
     documentCardsBlock: ({ node }: { node: any }) => (
       <DocumentCardsBlockComponent

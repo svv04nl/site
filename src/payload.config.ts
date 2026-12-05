@@ -29,6 +29,7 @@ import { PackageTiersBlock } from './blocks/PackageTiersBlock/config'
 import { AdFormatsBlock } from './blocks/AdFormatsBlock/config'
 import { BoardMembersBlock } from './blocks/BoardMembersBlock/config'
 import { TeamDirectoryBlock } from './blocks/TeamDirectoryBlock/config'
+import { OrgChartBlock } from './blocks/OrgChartBlock/config'
 import { SectionHeaderBlock } from './blocks/SectionHeaderBlock/config'
 import { ProductGridBlock } from './blocks/ProductGridBlock/config'
 import { FeatureCardBlock } from './blocks/FeatureCardBlock/config'
@@ -195,6 +196,7 @@ export default buildConfig({
           AdFormatsBlock,
           BoardMembersBlock,
           TeamDirectoryBlock,
+          OrgChartBlock,
           SectionHeaderBlock,
           ProductGridBlock,
           FeatureCardBlock,
