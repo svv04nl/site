@@ -867,7 +867,7 @@ Each block is a `config.ts` (Payload `Block` definition) + `Component.tsx` (rend
 
 - `teamDirectoryBlock` — "wie is wie" cards per function or commission (title, names, optional linked `contacts` doc or role email). A linked contact supplies phone and email; people without a contact record only get a name (no private phone numbers on the site). Styles in `styles/pages/_board.scss`; the email link rule is shared in `src/lib/contact-links.ts`.
 
-- `orgChartBlock`: organogram (top, optional middle node, 1 to 3 labelled columns of nodes, one name per line), drawn in CSS with lines behind the nodes and stacked on mobile. Used for the technische commissie on `/vereniging/organisatie`. Styles in `styles/pages/_orgchart.scss`.
+- `orgChartBlock`: organogram (top, optional middle node, 1 to 3 labelled columns of nodes, one name per line), drawn in CSS with lines behind the nodes and stacked on mobile. Used for the technische commissie on `/vereniging/organisatie` (the former Bestuur page, merged; `/vereniging/bestuur` redirects there). Styles in `styles/pages/_orgchart.scss`.
 
 - `whatsappRequestBlock`: the "Vraag toegang aan" form for the WhatsApp community. The invite link is never on the site: a request mails secretaris@svv04.nl a signed approve link (`src/lib/whatsapp-request.ts`, no data stored, valid 30 days), and one click there mails `WHATSAPP_INVITE_URL` to the requester. The link's GET only shows a confirm button, because mail scanners open links.
 
