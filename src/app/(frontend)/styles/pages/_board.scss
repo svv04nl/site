@@ -5,11 +5,15 @@ $board-photo-size: 88px;
 
 .static-page-body {
   .board-members {
-    display: flex;
-    flex-direction: column;
+    display: grid;
     gap: 0.75rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     list-style: none;
     margin: 1.5rem 0 2rem;
+
+    @media screen and (max-width: $breakpoint-medium) {
+      grid-template-columns: 1fr;
+    }
   }
 
   .board-member {
@@ -21,6 +25,11 @@ $board-photo-size: 88px;
     gap: 1.25rem;
     margin: 0;
     padding: 1.1rem 1.25rem;
+
+    // An odd card at the end takes the full row instead of leaving a gap.
+    &:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
 
     @media screen and (max-width: $breakpoint-mobile-lg) {
       flex-direction: column;
@@ -62,8 +71,12 @@ $board-photo-size: 88px;
     }
   }
 
+  // Column, so the contact row lines up at the bottom of cards side by side.
   .board-member-body {
+    align-self: stretch;
+    display: flex;
     flex: 1;
+    flex-direction: column;
     min-width: 0;
     width: 100%;
   }
@@ -88,6 +101,7 @@ $board-photo-size: 88px;
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
+    margin-bottom: 0.75rem;
   }
 
   .board-member-area-heading {
@@ -121,7 +135,7 @@ $board-photo-size: 88px;
     display: flex;
     flex-wrap: wrap;
     gap: 0.35rem 1.5rem;
-    margin-top: 0.75rem;
+    margin-top: auto;
     padding-top: 0.6rem;
 
     a {
