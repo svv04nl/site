@@ -5,6 +5,7 @@ import { useQuery } from '@tanstack/react-query'
 import cx from 'classnames'
 import { lineupQuery } from '@/lib/clubdata/queries'
 import type { PouleInfo } from '@/lib/clubdata/types'
+import PouleControls from '@/components/team/PouleControls'
 
 type Props = {
   poules: PouleInfo[]
@@ -26,25 +27,13 @@ export default function LineupTab({ poules, initialIndex = 0 }: Props) {
 
   return (
     <div>
-      <div className="league-controls">
-        <h2 className="league-title">Indeling</h2>
-        <div className="league-controls-right">
-          {poules.length > 1 && (
-            <select
-              className="league-fase-select"
-              value={selectedIndex}
-              onChange={(e) => setExplicitIndex(Number(e.target.value))}
-            >
-              {poules.map((p, i) => (
-                <option key={p.poulecode} value={i}>
-                  {p.klasse}
-                </option>
-              ))}
-            </select>
-          )}
-        </div>
-      </div>
-      {selectedPoule?.klassepoule && <p className="league-subtitle">{selectedPoule.klassepoule}</p>}
+      <PouleControls
+        title="Indeling"
+        choices={poules.map((p, i) => ({ value: String(i), label: p.klasse }))}
+        value={String(selectedIndex)}
+        onChange={(value) => setExplicitIndex(Number(value))}
+        subtitle={selectedPoule?.klassepoule}
+      />
 
       {isError && <p className="league-error">Gegevens konden niet worden geladen.</p>}
 

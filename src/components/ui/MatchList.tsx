@@ -154,7 +154,12 @@ export default function MatchList({
     return <LoadingSpinner />
   }
   if (matches.length === 0) {
-    return <p className="league-empty">{emptyMessage}</p>
+    return (
+      <>
+        <p className="league-empty">{emptyMessage}</p>
+        {footer}
+      </>
+    )
   }
 
   const days = groupByDay(matches, variant === 'programma' ? 'asc' : 'desc')

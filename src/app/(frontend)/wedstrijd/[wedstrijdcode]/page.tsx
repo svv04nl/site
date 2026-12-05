@@ -28,6 +28,7 @@ import { SITE_URL } from '@/lib/app-api/config'
 import { useClientValue } from '@/lib/use-client-value'
 import type { RawWedstrijdSpeler } from '@/lib/clubdata/types'
 import LoadingSpinner from '@/components/ui/LoadingSpinner'
+import MatchEvents from '@/components/MatchEvents'
 
 function parseDateStr(s: string): Date | null {
   if (!s) {
@@ -269,6 +270,14 @@ export default function WedstrijdDetailPage() {
                   )}
                 </div>
               </section>
+            )}
+
+            {hasScore && (
+              <MatchEvents
+                wedstrijdcode={Number(wedstrijdcode)}
+                homeTeam={info.thuisteam}
+                awayTeam={info.uitteam}
+              />
             )}
 
             {/* Opmerkingen */}

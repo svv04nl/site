@@ -325,3 +325,71 @@
   font-size: 0.9rem;
   font-weight: 600;
 }
+
+// ─── Doelpunten en kaarten (MatchEvents) ─────────────────────────────────────
+
+.match-events {
+  display: grid;
+  gap: 1rem 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+}
+
+.match-events__team {
+  padding: 1rem 1.25rem;
+}
+
+.match-events__team-name {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  margin: 0 0 0.75rem;
+}
+
+.match-events__title {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin: 0.75rem 0 0.4rem;
+
+  &:first-of-type {
+    margin-top: 0;
+  }
+}
+
+.match-events__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  li {
+    align-items: center;
+    display: flex;
+    font-size: 0.9rem;
+    gap: 0.5rem;
+  }
+}
+
+.match-events__none {
+  color: #888;
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.match-events__ball {
+  color: var(--color-dark);
+  flex: none;
+}
+
+.match-events__card {
+  background: #f2c200;
+  border-radius: 2px;
+  flex: none;
+  height: 0.9rem;
+  width: 0.65rem;
+
+  &--red {
+    background: var(--color-primary);
+  }
+}

@@ -1,120 +1,117 @@
 'use client'
 
 import React, { useState } from 'react'
-import { useQuery } from '@tanstack/react-query'
+import cx from 'classnames'
+import { useQueries, useQuery } from '@tanstack/react-query'
 import { standingsQuery, periodStandingQuery, periodNumbersQuery } from '@/lib/clubdata/queries'
 import StandingTable from '@/components/ui/StandingTable'
 import FilterToggle from '@/components/ui/FilterToggle'
+import LoadingSpinner from '@/components/ui/LoadingSpinner'
+import PouleControls, { type PouleChoice } from '@/components/team/PouleControls'
 import type { PouleInfo } from '@/lib/clubdata/types'
-import cx from 'classnames'
+
+export type Competition = 'competitie' | 'beker'
 
 type Props = {
-  poules: PouleInfo[]
+  regularPoules: PouleInfo[]
+  cupPoules: PouleInfo[]
   initialIndex?: number
+  /** Opened with ?tab=beker: start on the cup. */
+  initialCompetition?: Competition
 }
 
-type Mode = 'seizoen' | number // number = periodeNummer
+type Choice = PouleChoice & { poule: PouleInfo; periode?: number }
 
-export default function StandingsTab({ poules, initialIndex = 0 }: Props) {
-  const [mode, setMode] = useState<Mode>('seizoen')
-  const [explicitIndex, setExplicitIndex] = useState<number | undefined>(undefined)
+/**
+ * The Stand tab. "Competitie | Beker" when a cup poule has a table (a knock-out round has none);
+ * one dropdown with the phases and their periods, or the cup poules.
+ */
+export default function StandingsTab({
+  regularPoules,
+  cupPoules,
+  initialIndex = 0,
+  initialCompetition = 'competitie',
+}: Props) {
+  const periodQueries = useQueries({
+    queries: regularPoules.map((p) => periodNumbersQuery(p.poulecode)),
+  })
+  const cupStandings = useQueries({ queries: cupPoules.map((p) => standingsQuery(p.poulecode)) })
+  const cupWithTable = cupPoules.filter((_, i) => (cupStandings[i]?.data?.length ?? 0) > 0)
 
-  const selectedIndex = explicitIndex ?? initialIndex
-  const selectedPoule = poules[selectedIndex]
-  const poulecode = selectedPoule?.poulecode
-
-  const { data: periodes } = useQuery(periodNumbersQuery(poulecode))
-
-  const hasPeriodes = (periodes?.length ?? 0) > 0
-  const isPeriodeMode = mode !== 'seizoen'
-  const periodeNummer = isPeriodeMode ? (mode as number) : 1
-
-  const {
-    data: seizoenStanding,
-    isLoading: seizoenLoading,
-    isError: seizoenError,
-  } = useQuery(standingsQuery(isPeriodeMode ? undefined : poulecode))
-
-  const {
-    data: periodeStanding,
-    isLoading: periodeLoading,
-    isError: periodeError,
-  } = useQuery(periodStandingQuery(isPeriodeMode ? poulecode : undefined, periodeNummer))
-
-  const standing = isPeriodeMode ? periodeStanding : seizoenStanding
-  const isLoading = isPeriodeMode ? periodeLoading : seizoenLoading
-  const isError = isPeriodeMode ? periodeError : seizoenError
-  const hasStandings = !isError && standing?.length !== 0
-
-  if (!hasStandings) {
-    return (
-      <div className="league-no-standings">
-        <h2 className="league-no-standings-title">Geen uitslagen en standen</h2>
-        <p className="league-no-standings-body">
-          Bij deze competitie worden geen uitslagen en standen weergegeven. De spelers in deze
-          leeftijdscategorieën bevinden zich in een ontwikkelfase, waarbij de competitie geen doel
-          maar een middel is dat bijdraagt aan het spelplezier en de individuele ontwikkeling.
-        </p>
-      </div>
-    )
+  const choices: Record<Competition, Choice[]> = {
+    competitie: regularPoules.flatMap((poule, i) => [
+      { value: String(poule.poulecode), label: poule.klasse, poule },
+      ...(periodQueries[i]?.data ?? []).map(({ periodenummer }) => ({
+        value: `${poule.poulecode}-${periodenummer}`,
+        label: `${poule.klasse} · Periode ${periodenummer}`,
+        poule,
+        periode: periodenummer,
+      })),
+    ]),
+    beker: cupWithTable.map((poule) => ({
+      value: String(poule.poulecode),
+      label: poule.klasse,
+      poule,
+    })),
   }
 
-  if (!poulecode) {
+  const [competition, setCompetition] = useState<Competition>(initialCompetition)
+  const [picked, setPicked] = useState<Partial<Record<Competition, string>>>({})
+  const active = cupWithTable.length > 0 ? competition : 'competitie'
+  const fallback =
+    active === 'competitie'
+      ? String(regularPoules[initialIndex]?.poulecode)
+      : choices.beker[0]?.value
+  const choice =
+    choices[active].find((c) => c.value === (picked[active] ?? fallback)) ?? choices[active][0]
+
+  const season = useQuery(standingsQuery(choice?.periode ? undefined : choice?.poule.poulecode))
+  const period = useQuery(
+    periodStandingQuery(choice?.periode ? choice.poule.poulecode : undefined, choice?.periode ?? 1),
+  )
+  const { data: standing, isLoading, isError } = choice?.periode ? period : season
+
+  if (!choice) {
     return <p className="league-empty">Geen competitiegegevens beschikbaar.</p>
-  }
-
-  const handlePouleChange = (index: number) => {
-    setExplicitIndex(index)
-    setMode('seizoen')
   }
 
   return (
     <div>
-      <div className="league-controls">
-        <h2 className="league-title">Stand</h2>
-        <div className="league-controls-right">
-          {hasPeriodes && (
-            <FilterToggle<Mode>
+      <PouleControls
+        title="Stand"
+        choices={choices[active]}
+        value={choice.value}
+        onChange={(value) => setPicked((p) => ({ ...p, [active]: value }))}
+        toggle={
+          cupWithTable.length > 0 && (
+            <FilterToggle<Competition>
               options={[
-                { value: 'seizoen', label: 'Seizoen' },
-                ...periodes!.map((p) => ({
-                  value: p.periodenummer,
-                  label: `Periode ${p.periodenummer}`,
-                })),
+                { value: 'competitie', label: 'Competitie' },
+                { value: 'beker', label: 'Beker' },
               ]}
-              value={mode}
-              onChange={setMode}
+              value={active}
+              onChange={setCompetition}
             />
-          )}
-          {!isPeriodeMode && poules.length > 1 && (
-            <select
-              className="league-fase-select"
-              value={selectedIndex}
-              onChange={(e) => handlePouleChange(Number(e.target.value))}
-            >
-              {poules.map((p, i) => (
-                <option key={p.poulecode} value={i}>
-                  {p.klasse}
-                </option>
-              ))}
-            </select>
-          )}
-        </div>
-      </div>
-
-      {selectedPoule?.klassepoule && (
-        <p className="league-subtitle">
-          {isPeriodeMode
-            ? `${selectedPoule.klassepoule} (Periode ${periodeNummer})`
-            : selectedPoule.klassepoule}
-        </p>
-      )}
+          )
+        }
+        subtitle={
+          choice.poule.klassepoule &&
+          (choice.periode
+            ? `${choice.poule.klassepoule} (Periode ${choice.periode})`
+            : choice.poule.klassepoule)
+        }
+      />
 
       {isError && <p className="league-error">Gegevens konden niet worden geladen.</p>}
-
-      <div className={cx('loading-fade', { 'is-loading': isLoading })}>
-        <StandingTable rows={standing ?? []} />
-      </div>
+      {isLoading && !standing && <LoadingSpinner />}
+      {!isError && !isLoading && standing?.length === 0 && (
+        <p className="league-empty">Geen stand gevonden.</p>
+      )}
+      {(standing?.length ?? 0) > 0 && (
+        <div className={cx('loading-fade', { 'is-loading': isLoading })}>
+          <StandingTable rows={standing ?? []} />
+        </div>
+      )}
     </div>
   )
 }

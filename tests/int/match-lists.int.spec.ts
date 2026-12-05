@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { groupByDay, uniqueMatches } from '@/lib/clubdata/transform'
 import { withinWeeks } from '@/lib/clubdata/paging'
 import { matchCardProps } from '@/lib/clubdata/match-card'
+import { linesFor } from '@/components/MatchEvents'
 
 const m = (matchCode: number, dayKey: string) => ({ matchCode, dayKey })
 
@@ -91,5 +92,41 @@ describe('matchCardProps', () => {
     })
     expect(props).toMatchObject({ time: '14:30', venue: 'Sportpark', date: 'za 5 dec' })
     expect(props.score).toBeUndefined()
+  })
+})
+
+describe('linesFor (match page goals and cards)', () => {
+  const ev = (
+    soort: string,
+    teamtype: string,
+    spelernaam: string,
+    minuut: number,
+    toevoeging = '',
+  ) => ({
+    soort,
+    teamtype,
+    spelernaam,
+    minuut,
+    toevoeging,
+  })
+  const events = [
+    ev('Doelpunt', 'Thuisteam', 'Jan', 34),
+    ev('Doelpunt', 'Uitteam', 'Piet', 12, 'eigen doelpunt'),
+    ev('Gele kaart', 'Uitteam', 'Klaas', 50),
+    ev('Rode kaart', 'Thuisteam', '', 80),
+  ]
+
+  it('counts an own goal for the other side, in minute order', () => {
+    const home = linesFor(events, 'thuisteam')
+    expect(home.goals.map((g) => [g.name, g.minute])).toEqual([
+      ['Eigen doelpunt tegenstander', '12'],
+      ['Jan', '34'],
+    ])
+    expect(linesFor(events, 'uitteam').goals).toEqual([])
+  })
+
+  it('lists cards per side, a hidden name as Afgeschermd', () => {
+    expect(linesFor(events, 'thuisteam').cards).toMatchObject([{ name: 'Afgeschermd', red: true }])
+    expect(linesFor(events, 'uitteam').cards).toMatchObject([{ name: 'Klaas', red: false }])
   })
 })
