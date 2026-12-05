@@ -43,18 +43,10 @@ function TeamForm() {
 }
 
 /**
- * Top of a team page: class and match day, the name (the part after "SVV'04" in red) and, for
- * teams with a standing, the form. The youngest teams get no form (the bond keeps no results for them).
+ * Top of a team page: class and match day, the name (the part after "SVV'04" in red) and the
+ * form. The youngest teams get no form: the bond keeps no scores for them, so TeamForm stays empty.
  */
-export default function TeamHeader({
-  name,
-  category,
-  showForm,
-}: {
-  name: string
-  category?: string | null
-  showForm: boolean
-}) {
+export default function TeamHeader({ name, category }: { name: string; category?: string | null }) {
   const { teamcode } = useTeam()
   const { klasse, speeldag } = useTeamClass(teamcode)
   const eyebrow = [klasse, speeldag || category].filter(Boolean).join(' · ')
@@ -70,7 +62,7 @@ export default function TeamHeader({
           {rest && <span>{rest}</span>}
         </h1>
       </div>
-      {showForm && <TeamForm />}
+      <TeamForm />
     </div>
   )
 }
