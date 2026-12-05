@@ -319,8 +319,8 @@ export const activiteitenQuery = (aantaldagen = 365, { fresh = false } = {}) => 
   staleTime: STALE_TIME,
 })
 
-/** How many weeks /programma/uitslagen can show: one at first, then one more per "Meer laden". */
-export const CLUB_RESULTS_WEEKS = 3
+/** How many weeks /programma/uitslagen can show: three at first, three more per "Meer laden". */
+export const CLUB_RESULTS_WEEKS = 12
 
 /**
  * Results of the whole club, one week per request so the first one is quick. Week 1 also takes

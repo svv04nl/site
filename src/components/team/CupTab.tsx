@@ -3,13 +3,12 @@
 import React, { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { standingsQuery, cupResultsQuery, pouleScheduleQuery } from '@/lib/clubdata/queries'
-import { groupScheduleByWeek } from '@/lib/clubdata/transform'
 import { ResultCard } from '@/components/team/TeamResultCards'
 import { seasonStartKey, useCupElimination } from '@/components/team/team-utils'
 import StandingTable from '@/components/ui/StandingTable'
 import FilterToggle from '@/components/ui/FilterToggle'
 import { OWN_FILTER } from '@/components/team/team-utils'
-import ScheduleWeekGroups from '@/components/ui/ScheduleWeekGroups'
+import MatchList from '@/components/ui/MatchList'
 import type { PouleInfo } from '@/lib/clubdata/types'
 import cx from 'classnames'
 
@@ -32,7 +31,6 @@ export default function CupTab({ poules, teamcode }: Props) {
   const { data: standing, isLoading: standingLoading } = useQuery(standingsQuery(poulecode))
 
   const filteredUpcoming = filterOwn ? (schedule ?? []).filter((m) => m.isOwn) : (schedule ?? [])
-  const weekGroups = groupScheduleByWeek(filteredUpcoming)
   const start = seasonStartKey()
   const thisSeason = (results ?? []).filter((m) => m.dayKey >= start)
   const filtered = filterOwn ? thisSeason.filter((m) => m.isOwn) : thisSeason
@@ -73,12 +71,11 @@ export default function CupTab({ poules, teamcode }: Props) {
         </div>
       </div>
 
-      <ScheduleWeekGroups
-        weekGroups={weekGroups}
+      <MatchList
+        matches={filteredUpcoming}
+        variant="programma"
         isLoading={scheduleLoading}
         emptyMessage="Geen programma gevonden."
-        tableOnDesktop
-        showWeekLabel={false}
       />
 
       <div style={{ marginBottom: '2rem' }} />

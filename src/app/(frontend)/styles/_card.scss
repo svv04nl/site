@@ -437,3 +437,28 @@
     font-weight: 400 !important;
   }
 }
+
+// "Competitie", "Beker" or "Oefenwedstrijd" on a match (card and list). The cup stands out.
+.match-kind {
+  background: #ececec;
+  border-radius: 4px;
+  color: #555;
+  font-family: var(--font-heading);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  padding: 0.25rem 0.45rem;
+  text-transform: uppercase;
+  white-space: nowrap;
+
+  &--beker {
+    background: var(--color-primary);
+    color: var(--color-white);
+  }
+
+  &--oefen {
+    background: var(--color-dark);
+    color: var(--color-white);
+  }
+}

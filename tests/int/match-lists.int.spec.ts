@@ -1,6 +1,8 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest'
 import { groupByDay, uniqueMatches } from '@/lib/clubdata/transform'
+import { withinWeeks } from '@/lib/clubdata/paging'
+import { matchCardProps } from '@/lib/clubdata/match-card'
 
 const m = (matchCode: number, dayKey: string) => ({ matchCode, dayKey })
 
@@ -29,5 +31,65 @@ describe('uniqueMatches', () => {
     expect(
       uniqueMatches([first, { matchCode: 1, kind: 'competitie' }, { matchCode: 2, kind: 'x' }]),
     ).toEqual([first, { matchCode: 2, kind: 'x' }])
+  })
+})
+
+describe('withinWeeks', () => {
+  const today = new Date('2026-12-05T12:00:00')
+  const list = [m(1, '2026-12-05'), m(2, '2026-12-25'), m(3, '2026-12-26'), m(4, 'unknown')]
+
+  it('keeps three weeks ahead (today up to, not including, the same weekday three weeks on)', () => {
+    const { shown, hasMore } = withinWeeks(list, 3, 'ahead', today)
+    expect(shown.map((x) => x.matchCode)).toEqual([1, 2, 4])
+    expect(hasMore).toBe(true)
+  })
+
+  it('looks back for results', () => {
+    const results = [m(1, '2026-12-05'), m(2, '2026-11-15'), m(3, '2026-11-14')]
+    const { shown, hasMore } = withinWeeks(results, 3, 'back', today)
+    expect(shown.map((x) => x.matchCode)).toEqual([1, 2])
+    expect(hasMore).toBe(true)
+    expect(withinWeeks(results, 6, 'back', today).hasMore).toBe(false)
+  })
+})
+
+describe('matchCardProps', () => {
+  const base = {
+    matchCode: 7,
+    date: 'za 5 dec',
+    homeTeam: "SVV'04 1",
+    awayTeam: 'Dwingeloo 1',
+    isOwnHome: true,
+    isOwnAway: false,
+    isOwn: true,
+    status: 'Uitgespeeld',
+    weekKey: '2026-11-30',
+    dayKey: '2026-12-05',
+  }
+
+  it('gives a result its score, kind and link, without the date under a day heading', () => {
+    const props = matchCardProps({ ...base, kind: 'beker', score: '5 - 2' }, { withDate: false })
+    expect(props).toMatchObject({ score: '5 - 2', kind: 'beker', href: '/wedstrijd/7' })
+    expect(props.date).toBeUndefined()
+    expect(props.time).toBeUndefined()
+  })
+
+  it('shows the status instead of a score for a match that was not played', () => {
+    expect(
+      matchCardProps({ ...base, kind: 'competitie', score: '', status: 'Afgelast' }).score,
+    ).toBe('Afgelast')
+  })
+
+  it('gives a programma match its time and venue', () => {
+    const props = matchCardProps({
+      ...base,
+      time: '14:30',
+      venue: 'Sportpark',
+      venuePlaats: 'Schoonebeek',
+      competitie: '',
+      status: 'Te spelen',
+    })
+    expect(props).toMatchObject({ time: '14:30', venue: 'Sportpark', date: 'za 5 dec' })
+    expect(props.score).toBeUndefined()
   })
 })

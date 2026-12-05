@@ -14,13 +14,6 @@
   margin-bottom: 1.5rem;
 }
 
-// /programma/uitslagen: "Meer laden" under the results.
-.club-results-more {
-  display: flex;
-  justify-content: center;
-  margin-top: 0.5rem;
-}
-
 // Uitslagen / Programma and "Zet in mijn agenda", right of the switch; full width on a phone.
 .programma-actions {
   display: flex;
@@ -380,12 +373,6 @@
   }
 }
 
-.league-week-group {
-  & + & {
-    margin-top: 3rem;
-  }
-}
-
 .league-week-title {
   font-family: var(--font-heading);
   font-size: 1.25rem;
@@ -402,9 +389,6 @@
 
   col.col-time {
     width: 90px;
-  }
-  col.col-date {
-    width: 140px;
   }
   col.col-score {
     width: 110px;
@@ -447,12 +431,6 @@
   tr:nth-child(even) td {
     background: #f9f9f9;
   }
-}
-
-.league-schedule-th-team {
-  align-items: center;
-  display: inline-flex;
-  gap: 0.35rem;
 }
 
 .league-schedule-team-cell {
@@ -509,17 +487,6 @@
   font-size: 0.875rem;
 }
 
-.league-schedule-day-row td {
-  background: #f3f3f3 !important;
-  color: var(--color-dark);
-  font-family: var(--font-heading);
-  font-size: 1rem;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  padding: 0.65rem 0.75rem;
-  text-transform: uppercase;
-}
-
 .league-day-title {
   color: var(--color-dark);
   font-family: var(--font-heading);
@@ -531,26 +498,6 @@
 
   &:first-child {
     margin-top: 0;
-  }
-}
-
-// One day of results (heading + table, or cards on small screens).
-.league-results-day {
-  & + & {
-    margin-top: 2rem;
-  }
-}
-
-.league-day-group {
-  & + & {
-    margin-top: 2rem;
-  }
-
-  // Wraps a desktop-table day heading + its table — hide the whole group on
-  // mobile, not just the table, otherwise the heading is left behind and
-  // duplicates the one rendered inside .card-match-list below.
-  @media (max-width: $breakpoint-medium) {
-    display: none;
   }
 }
 
@@ -687,4 +634,33 @@
   &.is-loading {
     opacity: 0.5;
   }
+}
+
+// ─── Match list (MatchList) ──────────────────────────────────────────────────
+
+.match-list__day {
+  & + & {
+    margin-top: 2rem;
+  }
+
+  .league-day-title {
+    margin-top: 0;
+  }
+}
+
+.match-list__more {
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+// The kind of a match under its time or score in the table.
+.league-schedule-time .match-kind,
+.league-schedule-score .match-kind {
+  display: table;
+  margin-top: 0.3rem;
+}
+
+.league-schedule-score .match-kind {
+  margin-inline: auto;
 }

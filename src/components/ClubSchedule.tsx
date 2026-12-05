@@ -4,11 +4,8 @@ import React, { useMemo, useState } from 'react'
 import Link from 'next/link'
 import { useClientValue } from '@/lib/use-client-value'
 import { useQuery } from '@tanstack/react-query'
-import {
-  groupScheduleByWeek,
-  filterScheduleByRange,
-  type ScheduleRange,
-} from '@/lib/clubdata/transform'
+import { filterScheduleByRange, type ScheduleRange } from '@/lib/clubdata/transform'
+import { PAGE_WEEKS, withinWeeks } from '@/lib/clubdata/paging'
 import { clubScheduleQuery } from '@/lib/clubdata/queries'
 import {
   amsterdamToday,
@@ -16,7 +13,7 @@ import {
   testCancelledCodes,
   type CancellationTestMode,
 } from '@/lib/clubdata/cancellation'
-import ScheduleWeekGroups from '@/components/ui/ScheduleWeekGroups'
+import MatchList, { MoreButton } from '@/components/ui/MatchList'
 import FilterToggle, { type FilterOption } from '@/components/ui/FilterToggle'
 import ProgramCalendarButton from '@/components/ProgramCalendarButton'
 
@@ -35,6 +32,7 @@ type Props = {
 
 export default function ClubSchedule({ range, emptyMessage }: Props) {
   const [filter, setFilter] = useState<Filter>('alles')
+  const [weeks, setWeeks] = useState(PAGE_WEEKS)
 
   const { data, isLoading, isError } = useQuery(clubScheduleQuery(filter))
 
@@ -49,8 +47,11 @@ export default function ClubSchedule({ range, emptyMessage }: Props) {
     return data.map((m) => (codes.has(m.matchCode) ? { ...m, status: 'Afgelast' } : m))
   }, [data, testMode])
 
-  const scopedMatches = range ? filterScheduleByRange(matches ?? [], range) : (matches ?? [])
-  const weekGroups = groupScheduleByWeek(scopedMatches)
+  // The fixed pages (vandaag, deze week, volgende week) show their own range; /programma shows
+  // three weeks at a time.
+  const { shown, hasMore } = range
+    ? { shown: filterScheduleByRange(matches ?? [], range), hasMore: false }
+    : withinWeeks(matches ?? [], weeks, 'ahead')
 
   return (
     <div className="programma-section">
@@ -71,12 +72,12 @@ export default function ClubSchedule({ range, emptyMessage }: Props) {
       )}
 
       {!isError && (
-        <ScheduleWeekGroups
-          weekGroups={weekGroups}
+        <MatchList
+          matches={shown}
+          variant="programma"
           isLoading={isLoading}
           emptyMessage={emptyMessage ?? 'Geen wedstrijden gevonden.'}
-          tableOnDesktop
-          showWeekLabel={false}
+          footer={hasMore && <MoreButton onClick={() => setWeeks((w) => w + PAGE_WEEKS)} />}
         />
       )}
     </div>
