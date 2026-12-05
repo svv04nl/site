@@ -26,7 +26,11 @@ function resolveInternalUrl(relationTo: string, doc: any): string {
 // default <picture> converter would pick them and crop the image to 2:1 / 12:5.
 const RATIO_PRESERVING_SIZES = ['teamCard', 'teamPhoto'] as const
 
-function uploadImage(doc: any, alt: string) {
+// Max display width per editor size option; full follows the column.
+const IMAGE_SIZE_WIDTH: Record<string, number> = { medium: 480, small: 320 }
+
+function uploadImage(doc: any, alt: string, display?: string) {
+  const maxWidth = display ? IMAGE_SIZE_WIDTH[display] : undefined
   const candidates: { url: string; width: number }[] = []
   for (const name of RATIO_PRESERVING_SIZES) {
     const size = doc.sizes?.[name]
@@ -42,9 +46,14 @@ function uploadImage(doc: any, alt: string) {
   return (
     <ZoomableImage
       alt={alt}
+      className={maxWidth ? `zoomable-image--${display}` : undefined}
       height={doc.height ?? undefined}
       loading="lazy"
-      sizes="(max-width: 900px) 100vw, 900px"
+      sizes={
+        maxWidth
+          ? `(max-width: ${maxWidth}px) 100vw, ${maxWidth}px`
+          : '(max-width: 900px) 100vw, 900px'
+      }
       src={doc.url}
       srcSet={candidates.map((c) => `${c.url} ${c.width}w`).join(', ') || undefined}
       width={doc.width ?? undefined}
@@ -73,7 +82,7 @@ export const defaultJSXConverters: JSXConvertersFunction = ({ defaultConverters 
         </a>
       )
     }
-    return uploadImage(doc, alt)
+    return uploadImage(doc, alt, (node as any).fields?.size)
   },
   link: ({ node, nodesToJSX }) => {
     const children = nodesToJSX({ nodes: (node as any).children })

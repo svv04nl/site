@@ -27,7 +27,8 @@
     "db:dev:reset": "neon branches reset dev --parent",
     "test": "pnpm run test:int && pnpm run test:e2e",
     "test:e2e": "cross-env NODE_OPTIONS=\"--no-deprecation --import=tsx/esm\" playwright test --config=playwright.config.ts",
-    "test:int": "cross-env NODE_OPTIONS=--no-deprecation vitest run --config ./vitest.config.mts"
+    "test:int": "cross-env NODE_OPTIONS=--no-deprecation vitest run --config ./vitest.config.mts",
+    "mcpb:build": "rm -rf build/mcpb && esbuild mcpb/server/index.js --bundle --platform=node --format=esm --target=node20 --banner:js=\"import { createRequire } from 'module'; const require = createRequire(import.meta.url);\" --outfile=build/mcpb/server/index.mjs && cp mcpb/manifest.json build/mcpb/ && cp public/apple-touch-icon.png build/mcpb/icon.png && pnpm dlx @anthropic-ai/mcpb pack build/mcpb public/downloads/svv04-claude.mcpb"
   },
   "dependencies": {
     "@ai-sdk/provider": "^4.0.25",
@@ -66,6 +67,7 @@
   },
   "devDependencies": {
     "@eslint/eslintrc": "3.3.5",
+    "@modelcontextprotocol/sdk": "1.27.1",
     "@playwright/test": "1.58.2",
     "@testing-library/react": "16.3.0",
     "@types/google.maps": "^3.65.5",
@@ -74,6 +76,7 @@
     "@types/react": "19.2.14",
     "@types/react-dom": "19.2.3",
     "@vitejs/plugin-react": "4.5.2",
+    "esbuild": "0.27.4",
     "eslint": "^9.16.0",
     "eslint-config-next": "16.4.6",
     "eslint-config-prettier": "10.1.8",

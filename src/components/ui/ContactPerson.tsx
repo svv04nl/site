@@ -59,7 +59,7 @@ export function ContactPerson({ contact, linkEmailToContactForm, layout = 'stack
         <span className="contact-person-name">{roleLabel || contact.name}</span>
       </div>
       {roleLabel && <p className="contact-person-role">{contact.name}</p>}
-      {contact.phone && !whatsapp && (
+      {contact.phone && (
         <div className="contact-info-row">
           <PhoneIcon />
           <a href={`tel:${contact.phone.replace(/\s/g, '')}`}>{contact.phone}</a>
@@ -72,15 +72,21 @@ export function ContactPerson({ contact, linkEmailToContactForm, layout = 'stack
         </div>
       )}
       {whatsapp && (
-        <a
-          href={`https://wa.me/${whatsapp.slice(1)}`}
-          className="btn btn--whatsapp btn--block contact-whatsapp"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <WhatsAppIcon />
-          Stuur een WhatsApp
-        </a>
+        <div className="contact-actions">
+          <a href={`tel:${whatsapp}`} className="btn btn--primary">
+            <PhoneIcon />
+            Bellen
+          </a>
+          <a
+            href={`https://wa.me/${whatsapp.slice(1)}`}
+            className="btn btn--whatsapp"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <WhatsAppIcon />
+            WhatsApp
+          </a>
+        </div>
       )}
     </div>
   )
