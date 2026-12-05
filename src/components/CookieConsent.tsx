@@ -97,9 +97,16 @@ function CookieBanner({
   const titleId = useId()
   const firstRef = useRef<HTMLButtonElement>(null)
 
-  // No onClose: the popup stays until a choice is made.
+  // No onClose: the popup stays until a choice is made. The wcc-* classes carry no style: they
+  // match the click list of the "I still don't care about cookies" extension, which then clicks
+  // "Alles weigeren" (selector `.wcc-consent-container .wcc-btn-reject` in its
+  // 0_defaultClickHandler.js). shortcut: only that extension, as long as the rule stays in its list.
   return (
-    <Popup titleId={titleId} focusRef={firstRef} className="cookie-popup cookie-popup--banner">
+    <Popup
+      titleId={titleId}
+      focusRef={firstRef}
+      className="cookie-popup cookie-popup--banner wcc-consent-container"
+    >
       <Eyebrow />
       <h2 id={titleId} className="cookie-title">
         Even over cookies
@@ -113,7 +120,7 @@ function CookieBanner({
         <button
           ref={firstRef}
           type="button"
-          className="btn btn--dark"
+          className="btn btn--dark wcc-btn-reject"
           onClick={() => onChoose({ stats: false })}
         >
           Alles weigeren
