@@ -177,11 +177,7 @@ export type ScheduleMatch = {
   dayKey: string // "YYYY-MM-DD"
 }
 
-export type ScheduleDayGroup = {
-  dayKey: string
-  label: string // e.g. "Zondag 10 september 2026"
-  matches: ScheduleMatch[]
-}
+export type ScheduleDayGroup = DayGroup<ScheduleMatch>
 
 export type ScheduleWeekGroup = {
   weekKey: string
@@ -236,23 +232,35 @@ export function transformSchedule(
   })
 }
 
-function groupMatchesByDay(matches: ScheduleMatch[]): ScheduleDayGroup[] {
-  const map = new Map<string, ScheduleMatch[]>()
+export type DayGroup<M> = {
+  dayKey: string
+  /** "Zaterdag 19 december 2026"; empty for matches without a date. */
+  label: string
+  matches: M[]
+}
 
+/** Matches per day: the programma oldest first ('asc'), results newest first ('desc'). */
+export function groupByDay<M extends { dayKey: string }>(
+  matches: M[],
+  order: 'asc' | 'desc' = 'asc',
+): DayGroup<M>[] {
+  const map = new Map<string, M[]>()
   for (const m of matches) {
-    if (!map.has(m.dayKey)) {
-      map.set(m.dayKey, [])
-    }
-    map.get(m.dayKey)!.push(m)
+    map.set(m.dayKey, [...(map.get(m.dayKey) ?? []), m])
   }
-
   return Array.from(map.entries())
-    .sort(([a], [b]) => a.localeCompare(b))
-    .map(([dayKey, dMatches]) => ({
+    .sort(([a], [b]) => (order === 'asc' ? a.localeCompare(b) : b.localeCompare(a)))
+    .map(([dayKey, dayMatches]) => ({
       dayKey,
       label: dayKey === 'unknown' ? '' : formatDayLabel(parse(dayKey, 'yyyy-MM-dd', new Date())),
-      matches: dMatches,
+      matches: dayMatches,
     }))
+}
+
+/** One match per match code, the first one kept (lists that overlap, like poule and team lists). */
+export function uniqueMatches<M extends { matchCode: number }>(matches: M[]): M[] {
+  const seen = new Set<number>()
+  return matches.filter((m) => !seen.has(m.matchCode) && Boolean(seen.add(m.matchCode)))
 }
 
 export function groupScheduleByWeek(matches: ScheduleMatch[]): ScheduleWeekGroup[] {
@@ -270,7 +278,7 @@ export function groupScheduleByWeek(matches: ScheduleMatch[]): ScheduleWeekGroup
     .map(([weekKey, wMatches]) => ({
       weekKey,
       label: `Week ${getISOWeek(parse(weekKey, 'yyyy-MM-dd', new Date()))}`,
-      days: groupMatchesByDay(wMatches),
+      days: groupByDay(wMatches),
     }))
 }
 
@@ -378,6 +386,12 @@ export function transformLineup(raw: RawPouleIndelingResponse): LineupEntry[] {
 /** Competition, cup or friendly. Unknown from pouleuitslagen, so the poule decides there. */
 export type MatchKind = 'competitie' | 'beker' | 'oefen'
 
+/** The label a match card shows for its kind; a competition match gets none (yet). */
+export const KIND_LABEL: Partial<Record<MatchKind, string>> = {
+  beker: 'Beker',
+  oefen: 'Oefenwedstrijd',
+}
+
 export type ResultMatch = {
   matchCode: number
   kind: MatchKind
@@ -451,44 +465,4 @@ export function transformResults(
       dayKey,
     }
   })
-}
-
-export function groupResultsByDay(
-  matches: ResultMatch[],
-): { dayKey: string; label: string; matches: ResultMatch[] }[] {
-  const map = new Map<string, ResultMatch[]>()
-  for (const m of matches) {
-    if (!map.has(m.dayKey)) {
-      map.set(m.dayKey, [])
-    }
-    map.get(m.dayKey)!.push(m)
-  }
-
-  return Array.from(map.entries())
-    .sort(([a], [b]) => b.localeCompare(a)) // newest first
-    .map(([dayKey, dMatches]) => ({
-      dayKey,
-      label: dayKey === 'unknown' ? '' : formatDayLabel(parse(dayKey, 'yyyy-MM-dd', new Date())),
-      matches: dMatches,
-    }))
-}
-
-export function groupResultsByWeek(
-  matches: ResultMatch[],
-): { weekKey: string; label: string; matches: ResultMatch[] }[] {
-  const map = new Map<string, ResultMatch[]>()
-  for (const m of matches) {
-    if (!map.has(m.weekKey)) {
-      map.set(m.weekKey, [])
-    }
-    map.get(m.weekKey)!.push(m)
-  }
-
-  return Array.from(map.entries())
-    .sort(([a], [b]) => b.localeCompare(a)) // newest first
-    .map(([weekKey, wMatches]) => ({
-      weekKey,
-      label: `Week ${getISOWeek(parse(weekKey, 'yyyy-MM-dd', new Date()))}`,
-      matches: wMatches,
-    }))
 }

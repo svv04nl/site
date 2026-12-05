@@ -3,6 +3,7 @@
 import React, { useMemo, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { getWeekMatches, getDayOptions, getScheduleForDay, getTournamentTeamsForDay } from './data'
+import FilterToggle from '@/components/ui/FilterToggle'
 import {
   POSTER_DIMENSIONS,
   paginateTeamGroups,
@@ -125,18 +126,14 @@ export default function ProgrammaSocialsPage() {
                 marginBottom: '1.5rem',
               }}
             >
-              <div className="league-filter-toggle">
-                {(Object.keys(FORMAT_LABELS) as PosterFormat[]).map((key) => (
-                  <button
-                    key={key}
-                    type="button"
-                    onClick={() => setFormat(key)}
-                    className={`league-filter-btn${format === key ? ' is-active' : ''}`}
-                  >
-                    {FORMAT_LABELS[key]}
-                  </button>
-                ))}
-              </div>
+              <FilterToggle
+                options={(Object.keys(FORMAT_LABELS) as PosterFormat[]).map((key) => ({
+                  value: key,
+                  label: FORMAT_LABELS[key],
+                }))}
+                value={format}
+                onChange={setFormat}
+              />
 
               <button
                 type="button"

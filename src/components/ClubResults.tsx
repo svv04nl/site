@@ -3,13 +3,15 @@
 import React, { useMemo, useState } from 'react'
 import Link from 'next/link'
 import { useQueries } from '@tanstack/react-query'
-import { groupResultsByDay, type ResultMatch } from '@/lib/clubdata/transform'
+import { groupByDay, type ResultMatch } from '@/lib/clubdata/transform'
 import { CLUB_RESULTS_WEEKS, clubResultsQuery } from '@/lib/clubdata/queries'
 import ResultsList from '@/components/ui/ResultsList'
+import FilterToggle, { type FilterOption } from '@/components/ui/FilterToggle'
+import LoadingSpinner from '@/components/ui/LoadingSpinner'
 
 type Filter = 'thuis' | 'uit' | 'alles'
 
-const FILTERS: { value: Filter; label: string }[] = [
+const FILTERS: FilterOption<Filter>[] = [
   { value: 'thuis', label: 'Thuis' },
   { value: 'uit', label: 'Uit' },
   { value: 'alles', label: 'Alle wedstrijden' },
@@ -38,7 +40,7 @@ export default function ClubResults() {
         byCode.set(String(m.matchCode), m)
       }
     }
-    return groupResultsByDay([...byCode.values()])
+    return groupByDay([...byCode.values()], 'desc')
     // dataKey changes whenever one of the weeks has new data.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dataKey])
@@ -46,18 +48,7 @@ export default function ClubResults() {
   return (
     <div className="programma-section">
       <div className="programma-controls">
-        <div className="league-filter-toggle">
-          {FILTERS.map(({ value, label }) => (
-            <button
-              key={value}
-              className={`league-filter-btn${filter === value ? ' is-active' : ''}`}
-              onClick={() => setFilter(value)}
-              type="button"
-            >
-              {label}
-            </button>
-          ))}
-        </div>
+        <FilterToggle options={FILTERS} value={filter} onChange={setFilter} />
         <div className="programma-actions">
           <Link href="/programma" className="btn btn--outline-dark">
             Programma
@@ -73,9 +64,7 @@ export default function ClubResults() {
 
       {!isError &&
         (firstLoading ? (
-          <div className="schedule-loading" aria-label="Laden…">
-            <span className="schedule-spinner" />
-          </div>
+          <LoadingSpinner />
         ) : (
           <>
             {dayGroups.length === 0 && !moreLoading && (

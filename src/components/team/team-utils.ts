@@ -10,8 +10,15 @@ import {
   teamResultsQuery,
 } from '@/lib/clubdata/queries'
 import { cancellationLabel } from '@/lib/clubdata/cancellation'
-import type { ResultMatch } from '@/lib/clubdata/transform'
+import { uniqueMatches, type ResultMatch } from '@/lib/clubdata/transform'
+import type { FilterOption } from '@/components/ui/FilterToggle'
 import type { PouleInfo } from '@/lib/clubdata/types'
+
+/** The filter on a team's lists: every match in the poule, or only ours. */
+export const OWN_FILTER: FilterOption<boolean>[] = [
+  { value: false, label: 'Alle wedstrijden' },
+  { value: true, label: 'Eigen club' },
+]
 
 const faseNumber = (klasse: string) => {
   const match = klasse.match(/\((\d+)[a-z]*\s+fase\)/i)
@@ -57,10 +64,6 @@ export function outcomeOf(m: ResultMatch): Outcome | null {
   return ours > theirs ? 'W' : ours < theirs ? 'V' : 'G'
 }
 
-/**
- * Our played matches in all regular poules of this season (every phase), newest first. Looking
- * at the current phase only gave just the last two or three matches right after a new phase began.
- */
 /** "2026-07-01": the first day of the current season (a season runs from 1 July). */
 export function seasonStartKey(now = new Date()): string {
   const year = now.getMonth() >= 6 ? now.getFullYear() : now.getFullYear() - 1
@@ -82,11 +85,12 @@ export function useOwnResults(teamcode: number | null) {
   // The poule results only cover the current poule; the team's own list covers the season.
   const teamQuery = useQuery(teamResultsQuery(teamcode))
   const start = seasonStartKey()
-  const seen = new Set<number>()
-  const results = [...queries.flatMap((q) => q.data ?? []), ...(teamQuery.data ?? [])]
+  const results = uniqueMatches([
+    ...queries.flatMap((q) => q.data ?? []),
+    ...(teamQuery.data ?? []),
+  ])
     .filter((m) => m.isOwn && m.dayKey >= start && parseScore(m.score))
     .filter((m) => !cancellationLabel(m.status))
-    .filter((m) => !seen.has(m.matchCode) && Boolean(seen.add(m.matchCode)))
     .sort((a, b) => b.dayKey.localeCompare(a.dayKey))
   return {
     results,

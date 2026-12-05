@@ -2,15 +2,16 @@
 
 import React, { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
-import cx from 'classnames'
 import { standingsQuery, cupResultsQuery, pouleScheduleQuery } from '@/lib/clubdata/queries'
 import { groupScheduleByWeek } from '@/lib/clubdata/transform'
 import { ResultCard } from '@/components/team/TeamResultCards'
 import { seasonStartKey, useCupElimination } from '@/components/team/team-utils'
-import ClubLogo from '@/components/ClubLogo'
+import StandingTable from '@/components/ui/StandingTable'
+import FilterToggle from '@/components/ui/FilterToggle'
+import { OWN_FILTER } from '@/components/team/team-utils'
 import ScheduleWeekGroups from '@/components/ui/ScheduleWeekGroups'
 import type { PouleInfo } from '@/lib/clubdata/types'
-import { SectionHeader } from '../ui/SectionHeader'
+import cx from 'classnames'
 
 type Props = {
   poules: PouleInfo[]
@@ -68,22 +69,7 @@ export default function CupTab({ poules, teamcode }: Props) {
       <div className="league-controls">
         <h3 className="league-title">Programma</h3>
         <div className="league-controls-right">
-          <div className="league-filter-toggle">
-            <button
-              className={cx('league-filter-btn', { 'is-active': !filterOwn })}
-              onClick={() => setFilterOwn(false)}
-              type="button"
-            >
-              Alle wedstrijden
-            </button>
-            <button
-              className={cx('league-filter-btn', { 'is-active': filterOwn })}
-              onClick={() => setFilterOwn(true)}
-              type="button"
-            >
-              Eigen club
-            </button>
-          </div>
+          <FilterToggle options={OWN_FILTER} value={filterOwn} onChange={setFilterOwn} />
         </div>
       </div>
 
@@ -101,10 +87,7 @@ export default function CupTab({ poules, teamcode }: Props) {
       <h3 className="league-title">Uitslagen</h3>
 
       {filtered.length > 0 ? (
-        <div
-          className="result-cards"
-          style={{ opacity: resultsLoading ? 0.5 : 1, transition: 'opacity 0.15s' }}
-        >
+        <div className={cx('result-cards', 'loading-fade', { 'is-loading': resultsLoading })}>
           {[...filtered]
             .sort((a, b) => b.dayKey.localeCompare(a.dayKey))
             .map((m) => (
@@ -120,87 +103,8 @@ export default function CupTab({ poules, teamcode }: Props) {
       {/* Stand */}
       <h3 className="league-title">Stand</h3>
       {standing ? (
-        <div style={{ opacity: standingLoading ? 0.5 : 1, transition: 'opacity 0.15s' }}>
-          <table className="league-table">
-            <thead>
-              <tr>
-                <th>#</th>
-                <th />
-                <th>Team</th>
-                <th>GW</th>
-                <th>W</th>
-                <th>G</th>
-                <th>V</th>
-                <th>DV</th>
-                <th>DT</th>
-                <th>DS</th>
-                <th>
-                  <svg
-                    width="12"
-                    height="12"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-label="Aantekening"
-                  >
-                    <circle cx="12" cy="12" r="10" />
-                    <line x1="12" y1="8" x2="12" y2="12" />
-                    <line x1="12" y1="16" x2="12.01" y2="16" />
-                  </svg>
-                </th>
-                <th>P</th>
-              </tr>
-            </thead>
-            <tbody>
-              {standing.map((row) => (
-                <tr key={row.position} className={cx({ 'league-table-own-row': row.isOwn })}>
-                  <td className="league-table-pos">{row.position}</td>
-                  <td className="league-table-logo-cell">
-                    <ClubLogo
-                      clubcode={row.clubRelatiecode}
-                      name={row.teamName}
-                      className="league-table-logo"
-                    />
-                  </td>
-                  <td className={cx('league-table-name', { 'is-own': row.isOwn })}>
-                    {row.teamName}
-                  </td>
-                  <td>{row.played}</td>
-                  <td>{row.won}</td>
-                  <td>{row.drawn}</td>
-                  <td>{row.lost}</td>
-                  <td>{row.goalsFor}</td>
-                  <td>{row.goalsAgainst}</td>
-                  <td>{row.goalDiff}</td>
-                  <td className="league-table-note-cell">
-                    {row.note && (
-                      <span
-                        className="league-table-note-icon"
-                        title={row.note}
-                        aria-label={row.note}
-                      >
-                        <svg
-                          width="12"
-                          height="12"
-                          viewBox="0 0 24 24"
-                          fill="currentColor"
-                          aria-hidden="true"
-                        >
-                          <circle cx="12" cy="12" r="10" />
-                          <line x1="12" y1="8" x2="12" y2="12" stroke="white" strokeWidth="2" />
-                          <line x1="12" y1="16" x2="12.01" y2="16" stroke="white" strokeWidth="2" />
-                        </svg>
-                      </span>
-                    )}
-                  </td>
-                  <td className="league-table-pts">{row.points}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <div className={cx('loading-fade', { 'is-loading': standingLoading })}>
+          <StandingTable rows={standing} />
         </div>
       ) : (
         !standingLoading && <p className="league-empty">Geen standgegevens gevonden.</p>

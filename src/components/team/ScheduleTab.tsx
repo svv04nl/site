@@ -2,18 +2,13 @@
 
 import React, { useState } from 'react'
 import { useQueries, useQuery } from '@tanstack/react-query'
-import cx from 'classnames'
 import { pouleScheduleQuery, teamScheduleQuery } from '@/lib/clubdata/queries'
 import MatchCard from '@/components/ui/MatchCard'
 import type { PouleInfo } from '@/lib/clubdata/types'
-import type { MatchKind } from '@/lib/clubdata/transform'
-import { useCupElimination } from '@/components/team/team-utils'
-
-// A competition match needs no label; cup matches and friendlies get one (as on the results).
-const KIND_LABEL: Partial<Record<MatchKind, string>> = {
-  beker: 'Beker',
-  oefen: 'Oefenwedstrijd',
-}
+import { KIND_LABEL, uniqueMatches } from '@/lib/clubdata/transform'
+import FilterToggle from '@/components/ui/FilterToggle'
+import { OWN_FILTER, useCupElimination } from '@/components/team/team-utils'
+import LoadingSpinner from '@/components/ui/LoadingSpinner'
 
 const ALL_VALUE = 'all'
 // The same as the results: a few cards at a time.
@@ -60,10 +55,9 @@ export default function ScheduleTab({ teamcode, poules, cupPoulecodes = [] }: Pr
     ? [...poules.flatMap((_, i) => fromPoule(i)), ...(teamQuery.data ?? [])]
     : fromPoule(selectedIndex)
 
-  const seen = new Set<number>()
-  const matches = (filterOwn ? allMatches.filter((m) => m.isOwn) : allMatches)
-    .filter((m) => !seen.has(m.matchCode) && Boolean(seen.add(m.matchCode)))
-    .sort((a, b) => `${a.dayKey} ${a.time}`.localeCompare(`${b.dayKey} ${b.time}`))
+  const matches = uniqueMatches(filterOwn ? allMatches.filter((m) => m.isOwn) : allMatches).sort(
+    (a, b) => `${a.dayKey} ${a.time}`.localeCompare(`${b.dayKey} ${b.time}`),
+  )
 
   return (
     <div>
@@ -88,28 +82,14 @@ export default function ScheduleTab({ teamcode, poules, cupPoulecodes = [] }: Pr
             </select>
           )}
 
-          <div className="league-filter-toggle">
-            <button
-              className={cx('league-filter-btn', { 'is-active': !filterOwn })}
-              onClick={() => {
-                setFilterOwn(false)
-                setShown(PAGE)
-              }}
-              type="button"
-            >
-              Alle wedstrijden
-            </button>
-            <button
-              className={cx('league-filter-btn', { 'is-active': filterOwn })}
-              onClick={() => {
-                setFilterOwn(true)
-                setShown(PAGE)
-              }}
-              type="button"
-            >
-              Eigen club
-            </button>
-          </div>
+          <FilterToggle
+            options={OWN_FILTER}
+            value={filterOwn}
+            onChange={(own) => {
+              setFilterOwn(own)
+              setShown(PAGE)
+            }}
+          />
         </div>
       </div>
 
@@ -125,11 +105,7 @@ export default function ScheduleTab({ teamcode, poules, cupPoulecodes = [] }: Pr
       )}
 
       {/* The same match cards as the results, on every screen. */}
-      {!isError && isLoading && matches.length === 0 && (
-        <div className="schedule-loading" aria-label="Laden…">
-          <span className="schedule-spinner" />
-        </div>
-      )}
+      {!isError && isLoading && matches.length === 0 && <LoadingSpinner />}
       {!isError && !isLoading && matches.length === 0 && (
         <p className="league-empty">Geen wedstrijden gevonden.</p>
       )}
