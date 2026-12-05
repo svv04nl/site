@@ -58,10 +58,11 @@ export default function StandingsTab({
   const [competition, setCompetition] = useState<Competition>(initialCompetition)
   const [picked, setPicked] = useState<Partial<Record<Competition, string>>>({})
   const active = cupWithTable.length > 0 ? competition : 'competitie'
+  // The current phase of the competition; the latest round of the cup.
   const fallback =
     active === 'competitie'
       ? String(regularPoules[initialIndex]?.poulecode)
-      : choices.beker[0]?.value
+      : choices.beker.at(-1)?.value
   const choice =
     choices[active].find((c) => c.value === (picked[active] ?? fallback)) ?? choices[active][0]
 
