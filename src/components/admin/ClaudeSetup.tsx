@@ -38,6 +38,10 @@ export function ClaudeSetup() {
             Zet de extensie aan. In een nieuw gesprek staat &quot;SVV&apos;04 website&quot; onder
             het tools-icoon. Probeer: &quot;Zet dit verslag als nieuwsbericht klaar: ...&quot;
           </li>
+          <li>
+            Foto&apos;s toevoegen? Vraag Claude om een uploadlink. Die opent een pagina waar je
+            foto&apos;s in sleept; de link werkt een uur.
+          </li>
         </ol>
         <a
           className="btn btn--style-primary btn--size-small"

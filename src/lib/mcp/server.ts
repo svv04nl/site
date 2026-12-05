@@ -2,7 +2,9 @@ import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { WebStandardStreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js'
 import type { Payload } from 'payload'
 import { authenticate } from './auth'
+import { registerCollectionTools } from './collections'
 import { registerTools } from './tools'
+import { registerUploadTools } from './uploads'
 
 const unauthorized = () =>
   Response.json(
@@ -27,12 +29,10 @@ export async function handleMcpRequest(request: Request, payload: Payload): Prom
     return unauthorized()
   }
   const server = new McpServer({ name: 'svv04', version: '1.0.0' })
-  registerTools(server, {
-    payload,
-    config: payload.config,
-    user,
-    origin: new URL(request.url).origin,
-  })
+  const ctx = { payload, config: payload.config, user, origin: new URL(request.url).origin }
+  registerTools(server, ctx)
+  registerCollectionTools(server, ctx)
+  registerUploadTools(server, ctx)
   const transport = new WebStandardStreamableHTTPServerTransport({
     sessionIdGenerator: undefined,
     enableJsonResponse: true,
