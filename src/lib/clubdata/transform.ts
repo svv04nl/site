@@ -1,4 +1,4 @@
-import { parse, parseISO, isValid, startOfISOWeek, addDays, format, getISOWeek } from 'date-fns'
+import { parse, parseISO, isValid, startOfISOWeek, addDays, format } from 'date-fns'
 import { nl } from 'date-fns/locale'
 import type {
   RawProgrammaResponse,
