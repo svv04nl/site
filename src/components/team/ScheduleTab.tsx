@@ -6,11 +6,12 @@ import cx from 'classnames'
 import { pouleScheduleQuery, teamScheduleQuery } from '@/lib/clubdata/queries'
 import MatchCard from '@/components/ui/MatchCard'
 import type { PouleInfo } from '@/lib/clubdata/types'
-import type { MatchKind } from '@/lib/clubdata/transform'
+import { groupMatchesByDay, type MatchKind } from '@/lib/clubdata/transform'
 import { useCupElimination } from '@/components/team/team-utils'
 
-// A competition match needs no label; cup matches and friendlies get one (as on the results).
-const KIND_LABEL: Partial<Record<MatchKind, string>> = {
+// Every card says what kind of match it is (as on the results).
+const KIND_LABEL: Record<MatchKind, string> = {
+  competitie: 'Competitie',
   beker: 'Beker',
   oefen: 'Oefenwedstrijd',
 }
@@ -60,8 +61,11 @@ export default function ScheduleTab({ teamcode, poules, cupPoulecodes = [] }: Pr
     ? [...poules.flatMap((_, i) => fromPoule(i)), ...(teamQuery.data ?? [])]
     : fromPoule(selectedIndex)
 
+  // The full programma is the team's own matches only: other clubs' matches from every poule and
+  // the cup in one list was confusing. "Alle wedstrijden" is there per competition.
+  const ownOnly = isAll || filterOwn
   const seen = new Set<number>()
-  const matches = (filterOwn ? allMatches.filter((m) => m.isOwn) : allMatches)
+  const matches = (ownOnly ? allMatches.filter((m) => m.isOwn) : allMatches)
     .filter((m) => !seen.has(m.matchCode) && Boolean(seen.add(m.matchCode)))
     .sort((a, b) => `${a.dayKey} ${a.time}`.localeCompare(`${b.dayKey} ${b.time}`))
 
@@ -88,28 +92,30 @@ export default function ScheduleTab({ teamcode, poules, cupPoulecodes = [] }: Pr
             </select>
           )}
 
-          <div className="league-filter-toggle">
-            <button
-              className={cx('league-filter-btn', { 'is-active': !filterOwn })}
-              onClick={() => {
-                setFilterOwn(false)
-                setShown(PAGE)
-              }}
-              type="button"
-            >
-              Alle wedstrijden
-            </button>
-            <button
-              className={cx('league-filter-btn', { 'is-active': filterOwn })}
-              onClick={() => {
-                setFilterOwn(true)
-                setShown(PAGE)
-              }}
-              type="button"
-            >
-              Eigen club
-            </button>
-          </div>
+          {!isAll && (
+            <div className="league-filter-toggle">
+              <button
+                className={cx('league-filter-btn', { 'is-active': !filterOwn })}
+                onClick={() => {
+                  setFilterOwn(false)
+                  setShown(PAGE)
+                }}
+                type="button"
+              >
+                Alle wedstrijden
+              </button>
+              <button
+                className={cx('league-filter-btn', { 'is-active': filterOwn })}
+                onClick={() => {
+                  setFilterOwn(true)
+                  setShown(PAGE)
+                }}
+                type="button"
+              >
+                Eigen club
+              </button>
+            </div>
+          )}
         </div>
       </div>
 
@@ -135,28 +141,33 @@ export default function ScheduleTab({ teamcode, poules, cupPoulecodes = [] }: Pr
       )}
       {matches.length > 0 && (
         <div className="result-cards">
-          {matches.slice(0, shown).map((m) => (
-            <article key={m.matchCode} className="result-card">
-              {m.kind && KIND_LABEL[m.kind] && (
-                <p className={`result-card__kind result-card__kind--${m.kind}`}>
-                  {KIND_LABEL[m.kind]}
-                </p>
-              )}
-              <MatchCard
-                date={m.date}
-                time={m.time}
-                homeTeam={m.homeTeam}
-                awayTeam={m.awayTeam}
-                homeTeamRelatiecode={m.homeTeamRelatiecode}
-                awayTeamRelatiecode={m.awayTeamRelatiecode}
-                isOwnHome={m.isOwnHome}
-                isOwnAway={m.isOwnAway}
-                isOwn={m.isOwn}
-                venue={m.venue}
-                status={m.status}
-                href={`/wedstrijd/${m.matchCode}`}
-              />
-            </article>
+          {groupMatchesByDay(matches.slice(0, shown)).map((day) => (
+            <section key={day.dayKey} className="result-cards__day">
+              {day.label && <h3 className="league-day-title">{day.label}</h3>}
+              {day.matches.map((m) => (
+                <article key={m.matchCode} className="result-card">
+                  {m.kind && (
+                    <p className={`result-card__kind result-card__kind--${m.kind}`}>
+                      {KIND_LABEL[m.kind]}
+                    </p>
+                  )}
+                  <MatchCard
+                    date={m.date}
+                    time={m.time}
+                    homeTeam={m.homeTeam}
+                    awayTeam={m.awayTeam}
+                    homeTeamRelatiecode={m.homeTeamRelatiecode}
+                    awayTeamRelatiecode={m.awayTeamRelatiecode}
+                    isOwnHome={m.isOwnHome}
+                    isOwnAway={m.isOwnAway}
+                    isOwn={m.isOwn}
+                    venue={m.venue}
+                    status={m.status}
+                    href={`/wedstrijd/${m.matchCode}`}
+                  />
+                </article>
+              ))}
+            </section>
           ))}
           {matches.length > shown && (
             <button

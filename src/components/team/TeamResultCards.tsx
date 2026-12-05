@@ -54,8 +54,9 @@ function BallIcon() {
   )
 }
 
-// A competition match needs no label; cup matches and friendlies get one.
-const KIND_LABEL: Partial<Record<ResultMatch['kind'], string>> = {
+// Every card says what kind of match it is.
+const KIND_LABEL: Record<ResultMatch['kind'], string> = {
+  competitie: 'Competitie',
   beker: 'Beker',
   oefen: 'Oefenwedstrijd',
 }

@@ -236,7 +236,7 @@ export function transformSchedule(
   })
 }
 
-function groupMatchesByDay(matches: ScheduleMatch[]): ScheduleDayGroup[] {
+export function groupMatchesByDay(matches: ScheduleMatch[]): ScheduleDayGroup[] {
   const map = new Map<string, ScheduleMatch[]>()
 
   for (const m of matches) {
