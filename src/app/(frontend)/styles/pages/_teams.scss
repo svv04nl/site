@@ -28,7 +28,7 @@
   }
 
   // Phone: a compact row per team, small photo on the left and the name next to it.
-  @media (max-width: $breakpoint-mobile) {
+  @media (max-width: $breakpoint-mobile-lg) {
     gap: 0.625rem;
     grid-template-columns: 1fr;
 
