@@ -4,7 +4,10 @@ export type PouleChoice = { value: string; label: string }
 
 type Props = {
   title: string
-  /** The dropdown (poule, phase, period); left out with one choice or none. */
+  /**
+   * The dropdown (poule, phase, period). Left out with one choice, unless there is a toggle:
+   * then it stays (disabled), so switching the toggle does not move the controls.
+   */
   choices?: PouleChoice[]
   value?: string
   onChange?: (value: string) => void
@@ -28,9 +31,10 @@ export default function PouleControls({
         <h2 className="league-title">{title}</h2>
         {(choices.length > 1 || toggle) && (
           <div className="league-controls-right">
-            {choices.length > 1 && (
+            {(choices.length > 1 || (toggle && choices.length === 1)) && (
               <select
                 className="league-fase-select"
+                disabled={choices.length < 2}
                 value={value}
                 onChange={(e) => onChange?.(e.target.value)}
               >

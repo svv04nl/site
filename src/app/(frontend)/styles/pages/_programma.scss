@@ -302,6 +302,12 @@
   @media screen and (max-width: $breakpoint-mobile-lg) {
     width: 100%;
   }
+
+  // One choice only: shown for the layout, nothing to pick.
+  &:disabled {
+    cursor: default;
+    opacity: 1;
+  }
 }
 
 .league-filter-toggle {
