@@ -63,12 +63,10 @@ export default function MatchCard({
   status,
   homeNote,
   awayNote,
-  location,
   kind,
   href,
 }: MatchCardProps) {
   const centerLabel = score ?? time ?? ''
-  const where = location !== undefined ? location : isOwnHome ? 'Thuis' : isOwnAway ? 'Uit' : null
   // A cancelled match keeps its card, greyed out, with the time struck through and a red label.
   const cancelled = cancellationLabel(status)
   const showStatus = !cancelled && status && status !== 'Te spelen' && status !== 'Uitgespeeld'
@@ -79,7 +77,6 @@ export default function MatchCard({
       <Club name={homeTeam} clubcode={homeTeamRelatiecode} own={isOwnHome} note={homeNote} />
 
       <div className="match-card-info">
-        <KindLabel kind={kind} />
         {date && <time className="match-card-date">{date}</time>}
         {centerLabel && (
           <div
@@ -88,8 +85,8 @@ export default function MatchCard({
             {cancelled && !score ? <s>{centerLabel}</s> : centerLabel}
           </div>
         )}
+        <KindLabel kind={kind} />
         {cancelled && <span className="match-status-chip">{cancelled}</span>}
-        {where && <span className="match-card-location">{where}</span>}
         {(venue || showStatus) && (
           <div className="match-card-meta">
             {venue && <span>{venue}</span>}
