@@ -91,6 +91,17 @@ export const Media: CollectionConfig = {
           'Voor de zoekfunctie van de assistent. Wordt gevuld met `pnpm media:pdf-text`; draai dat opnieuw na een nieuwe of gewijzigde PDF.',
       },
     },
+    {
+      name: 'mcpUploadBatch',
+      type: 'text',
+      index: true,
+      admin: {
+        readOnly: true,
+        position: 'sidebar',
+        description:
+          'Uploadlink waarmee dit bestand is toegevoegd (via Claude). Alleen voor zoeken.',
+      },
+    },
   ],
   upload: {
     // Blijven staan voor de bestaande formaten in de database. Nieuwe uploads krijgen ze niet

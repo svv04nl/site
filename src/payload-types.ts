@@ -228,6 +228,10 @@ export interface Media {
    * Voor de zoekfunctie van de assistent. Wordt gevuld met `pnpm media:pdf-text`; draai dat opnieuw na een nieuwe of gewijzigde PDF.
    */
   text?: string | null;
+  /**
+   * Uploadlink waarmee dit bestand is toegevoegd (via Claude). Alleen voor zoeken.
+   */
+  mcpUploadBatch?: string | null;
   prefix?: string | null;
   updatedAt: string;
   createdAt: string;
@@ -1096,6 +1100,7 @@ export interface PayloadMcpApiKeysSelect<T extends boolean = true> {
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
   text?: T;
+  mcpUploadBatch?: T;
   prefix?: T;
   updatedAt?: T;
   createdAt?: T;

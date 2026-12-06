@@ -34,6 +34,7 @@ import * as migration_20261201_230005_clubartikelen_compact from './20261201_230
 import * as migration_20261201_230006_fanshop from './20261201_230006_fanshop';
 import * as migration_20261204_081940_mcp_api_keys from './20261204_081940_mcp_api_keys';
 import * as migration_20261204_154518_mcp_own_keys from './20261204_154518_mcp_own_keys';
+import * as migration_20261205_131126_mcp_upload_batch from './20261205_131126_mcp_upload_batch';
 
 export const migrations = [
   {
@@ -214,6 +215,11 @@ export const migrations = [
   {
     up: migration_20261204_154518_mcp_own_keys.up,
     down: migration_20261204_154518_mcp_own_keys.down,
-    name: '20261204_154518_mcp_own_keys'
+    name: '20261204_154518_mcp_own_keys',
+  },
+  {
+    up: migration_20261205_131126_mcp_upload_batch.up,
+    down: migration_20261205_131126_mcp_upload_batch.down,
+    name: '20261205_131126_mcp_upload_batch'
   },
 ];
