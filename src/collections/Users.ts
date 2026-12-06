@@ -1,4 +1,5 @@
-import type { Access, CollectionConfig, FieldAccess } from 'payload'
+import type { Access, CollectionConfig, Endpoint, FieldAccess } from 'payload'
+import { auth0Strategy } from '@/lib/auth0-strategy'
 
 const isAdmin = ({ req: { user } }: { req: { user: any } }) => user?.role === 'admin'
 
@@ -17,6 +18,27 @@ const adminOrSelf: Access = ({ req: { user } }) => {
 const adminOnlyField: FieldAccess = ({ req: { user } }) =>
   user?.collection === 'users' && user.role === 'admin'
 
+// The admin refreshes the session after you save your own account. A user logged in through Auth0
+// has no Payload session to refresh (the default would answer 403 and log them out), so for
+// them the answer is simply "fine"; everyone else gets Payload's own handler.
+const refreshToken: Endpoint = {
+  path: '/refresh-token',
+  method: 'post',
+  handler: (req) => {
+    if ((req.user as { _strategy?: string } | null)?._strategy === 'auth0') {
+      return Response.json({ user: req.user, collection: 'users', strategy: 'auth0' })
+    }
+    const original = req.payload.collections.users.config.endpoints
+    const fallback = (original || []).find(
+      (endpoint) =>
+        endpoint !== refreshToken &&
+        endpoint.path === '/refresh-token' &&
+        endpoint.method === 'post',
+    )
+    return fallback ? fallback.handler(req) : Response.json({}, { status: 403 })
+  },
+}
+
 export const Users: CollectionConfig = {
   slug: 'users',
   labels: {
@@ -26,7 +48,8 @@ export const Users: CollectionConfig = {
   admin: {
     useAsTitle: 'email',
   },
-  auth: true,
+  auth: { strategies: [auth0Strategy] },
+  endpoints: [refreshToken],
   access: {
     read: adminOrSelf,
     create: isAdmin,

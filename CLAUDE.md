@@ -811,9 +811,11 @@ Project-specific patterns for this club website, on top of the generic Payload r
 - The contact card links to `/contact?afdeling=<role slug>` (first role with a topic); the function shown on it is that contact's first role title, `contact.label` only overrides it.
 - The sponsor options live on `/sponsoring` (a content layout), not on `/vereniging/sponsoring` (hidden from navigation and redirected in `next.config.ts`; its child page `advertenties-aanleveren` stays under the old path).
 
-### MCP server (`/api/mcp`)
+### MCP server (`/mcp`)
 
-Our own MCP server lets an AI client (Claude) manage content: news and pages, contacts, sponsors, fanshop products, team texts and trainings, and read the "Voor jou" pages. Route `src/app/(frontend)/api/mcp/route.ts`, logic in `src/lib/mcp/`. The tools are task-focused and take and return markdown (converted with Payload's Lexical converters); a tool refuses to replace content that holds blocks, images or internal links. Connect a client to `https://<site>/api/mcp` with header `Authorization: Bearer <key>`.
+Our own MCP server lets an AI client (Claude) manage content: news and pages, contacts, sponsors, fanshop products, team texts and trainings, and read the "Voor jou" pages. Route `src/app/(frontend)/mcp/route.ts` (and the older `/api/mcp`, same handlers), logic in `src/lib/mcp/`. The tools are task-focused and take and return markdown (converted with Payload's Lexical converters); a tool refuses to replace content that holds blocks, images or internal links. A client connects to `https://<site>/mcp` and logs in with Auth0 (OAuth, see below), or sends `Authorization: Bearer <key>` with an API key.
+
+- **OAuth**: `/.well-known/oauth-protected-resource/mcp` (`lib/mcp/metadata.ts`) points clients to Auth0; they register themselves (DCR or a Client ID Metadata Document) and send an Auth0 access token. `lib/mcp/auth.ts` checks it with audience `<origin>/mcp` and finds the Payload user by the verified email claim the Auth0 Action adds. A valid login without a Payload account gets a 401 saying so. Each address needs its own API in Auth0 whose identifier is exactly that `/mcp` URL (variable `mcp_addresses` in the OpenTofu project `~/Code/zod/auth0/svv04`). Auth0 has no wildcard for these, so to test MCP on a preview, add its address there, `tofu apply`, and remove it afterwards.
 
 - Tools live in `src/lib/mcp/tools.ts` (posts, pages, teams list, media search), `collections.ts` (contacts, sponsors, products, teams, audiences; team fields Sportlink fills, like `teamcode` and `name`, are left out) and `uploads.ts`. No delete tools.
 - Images: `create_upload_link` gives a signed link (`/upload/<token>`, HMAC with `PAYLOAD_SECRET`, one hour, bound to the key's user, nothing stored) to a page where the user drops images; `POST /api/mcp-upload/<token>` stores them in Media with `mcpUploadBatch`, and `list_uploads` finds them. `upload_image_from_url` fetches a public https image. Only JPEG/PNG/WebP/GIF/AVIF up to 10 MB. Testing uploads with `wrangler dev` writes to the shared production bucket (MEDIA is `remote: true`); use a copy of `wrangler.jsonc` with `remote: false` for MEDIA.
@@ -822,6 +824,16 @@ Our own MCP server lets an AI client (Claude) manage content: news and pages, co
 - `src/proxy.ts` refuses the key format `payload-mcp-api-keys API-Key ...` on every HTTP request: Payload would otherwise accept an MCP key as a login on the whole REST/GraphQL API.
 - `req.user` can be a key record too, so narrow with `user.collection === 'users'` before reading `user.role`.
 - Claude Desktop connects through the extension `public/downloads/svv04-claude.mcpb` (instructions above the key list, `components/admin/ClaudeSetup.tsx`): a small stdio proxy in `mcpb/` that forwards to `/api/mcp` with the key, since Desktop's own connectors cannot send a header. After changing `mcpb/`, run `pnpm mcpb:build` and commit the new `.mcpb` (bump `version` in `mcpb/manifest.json`).
+
+### Auth0 login (admin and MCP)
+
+Auth0 tenant `svv04.eu.auth0.com` (configured as code in `~/Code/zod/auth0/svv04`, OpenTofu; change it there, not in the dashboard) says who someone is; Payload's `users` keep the accounts and roles, matched on verified email. Code in `src/lib/auth0.ts`. Settings: `AUTH0_DOMAIN` and `AUTH0_CLIENT_ID` as vars in `wrangler.jsonc`, secret `AUTH0_CLIENT_SECRET`; without the secret the Auth0 login is off and only the password works.
+
+- Admin: the login page shows "Inloggen met je SVV'04-account" (`components/admin/Auth0Login.tsx`). `/auth/login` → Auth0 (app "SVV'04 beheer", PKCE) → `/auth/callback` sets our signed cookie `svv04-session` (7 days, keyed from `PAYLOAD_SECRET`), read by the `auth0` strategy on Users (`lib/auth0-strategy.ts`, refuses other origins). `/auth/logout` clears it and Payload's cookie and logs out of Auth0. The password login stays as an emergency route.
+- Such a user has no Payload session, so Users has its own `/refresh-token` endpoint that answers 200 for them (Payload's would 403 and log them out).
+- Someone new: make the Payload user first (same email), then they log in with Google or get an Auth0 account (sign-up is off in Auth0: invite only). Removing the Payload user ends both admin and MCP access at once.
+- Auth0 also has: DCR and CIMD on, connections at domain level (needed for self-registered clients), the post-login Action "E-mail in access token" (claims `https://svv04.nl/email` and `_verified`), and per MCP address an API with a default grant for third-party clients.
+- Testing with `wrangler dev`: pass `--local-upstream localhost:3000`, otherwise `request.url` gets the host of the first route (svv04.nl) and the token audience doesn't match.
 
 ### App API (`/api/app/*`)
 

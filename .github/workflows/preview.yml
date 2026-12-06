@@ -98,11 +98,13 @@ jobs:
             --arg CRON_SECRET "$CRON_SECRET" \
             --arg MOLLIE_API_KEY "$MOLLIE_API_KEY" \
             --arg AI_ASSISTANT_ENABLED "$AI_ASSISTANT_ENABLED" \
+            --arg AUTH0_CLIENT_SECRET "$AUTH0_CLIENT_SECRET" \
             '$ARGS.named | with_entries(select(.value != ""))' > "$RUNNER_TEMP/preview-secrets.json"
         env:
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
           MOLLIE_API_KEY: ${{ secrets.MOLLIE_API_KEY }}
           AI_ASSISTANT_ENABLED: ${{ vars.AI_ASSISTANT_ENABLED }}
+          AUTH0_CLIENT_SECRET: ${{ secrets.AUTH0_CLIENT_SECRET }}
 
       - name: Populate cache
         run: pnpm opennextjs-cloudflare populateCache remote
