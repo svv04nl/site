@@ -20,8 +20,6 @@ export type MatchCardProps = {
   /** Small line under the home / away club, e.g. "Kleedkamer 3". */
   homeNote?: string
   awayNote?: string
-  /** "Thuis" or "Uit". Derived from isOwnHome/isOwnAway when omitted. */
-  location?: 'Thuis' | 'Uit' | null
   href?: string
 }
 
