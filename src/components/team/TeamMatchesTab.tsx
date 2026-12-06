@@ -25,8 +25,8 @@ type Props = {
 }
 
 /**
- * Programma or Uitslagen on a team page. By default all our matches (competition, cup and
- * friendlies); with one competition chosen, "Ons team / Hele poule". Three weeks at a time.
+ * Programma or Uitslagen on a team page: all competitions or one, and "Ons team / Hele poule"
+ * (only our matches, or every match in the poules). Three weeks at a time.
  */
 export default function TeamMatchesTab({ variant, teamcode, regularPoules, cupPoules }: Props) {
   const [selected, setSelected] = useState(ALL)
@@ -37,8 +37,8 @@ export default function TeamMatchesTab({ variant, teamcode, regularPoules, cupPo
   const isCup = cupPoules.some((p) => p.poulecode === poulecode)
   const poule = [...regularPoules, ...cupPoules].find((p) => p.poulecode === poulecode)
 
-  const ownSchedule = useOwnSchedule(variant === 'programma' ? teamcode : null)
-  const ownResults = useOwnResults(variant === 'uitslagen' ? teamcode : null)
+  const ownSchedule = useOwnSchedule(variant === 'programma' ? teamcode : null, { ownOnly })
+  const ownResults = useOwnResults(variant === 'uitslagen' ? teamcode : null, { ownOnly })
   const pouleMatches = usePouleMatches(variant, poulecode, isCup, teamcode)
   const eliminatedIn = useCupElimination(variant === 'programma' ? teamcode : null)
 
@@ -66,9 +66,7 @@ export default function TeamMatchesTab({ variant, teamcode, regularPoules, cupPo
         ]}
         value={selected}
         onChange={choose}
-        toggle={
-          poule && <FilterToggle options={OWN_FILTER} value={ownOnly} onChange={setOwnOnly} />
-        }
+        toggle={<FilterToggle options={OWN_FILTER} value={ownOnly} onChange={setOwnOnly} />}
         subtitle={poule?.klassepoule}
       />
 

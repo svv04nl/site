@@ -83,7 +83,7 @@ export function seasonStartKey(now = new Date()): string {
  * Our played matches this season, newest first: competition, cup and (when the bond lists them)
  * friendlies. The poule lists go first, so a match keeps the kind its poule gives it.
  */
-export function useOwnResults(teamcode: number | null) {
+export function useOwnResults(teamcode: number | null, { ownOnly = true } = {}) {
   const { regularPoules, cupPoules, isLoading: poulesLoading } = useTeamPoules(teamcode)
   const queries = useQueries({
     queries: [
@@ -98,7 +98,7 @@ export function useOwnResults(teamcode: number | null) {
     ...queries.flatMap((q) => q.data ?? []),
     ...(teamQuery.data ?? []),
   ])
-    .filter((m) => m.isOwn && m.dayKey >= start && parseScore(m.score))
+    .filter((m) => (!ownOnly || m.isOwn) && m.dayKey >= start && parseScore(m.score))
     .filter((m) => !cancellationLabel(m.status))
     .sort((a, b) => b.dayKey.localeCompare(a.dayKey))
   return {
@@ -163,10 +163,11 @@ export function useTeamClass(teamcode: number | null) {
 }
 
 /**
- * Our matches still to play: every poule (competition and cup) plus the team's own list, which
- * also holds the friendlies. The poule lists go first, so a cup match keeps its kind.
+ * Our matches still to play (`ownOnly: false`: every match in our poules): every poule
+ * (competition and cup) plus the team's own list, which also holds the friendlies. The poule
+ * lists go first, so a cup match keeps its kind.
  */
-export function useOwnSchedule(teamcode: number | null) {
+export function useOwnSchedule(teamcode: number | null, { ownOnly = true } = {}) {
   const { regularPoules, cupPoules, isLoading: poulesLoading } = useTeamPoules(teamcode)
   const poules = [...regularPoules, ...cupPoules]
   const queries = useQueries({
@@ -177,7 +178,7 @@ export function useOwnSchedule(teamcode: number | null) {
     ...queries.flatMap((q, i) => withKind(q.data, i >= regularPoules.length)),
     ...(teamQuery.data ?? []),
   ])
-    .filter((m) => m.isOwn)
+    .filter((m) => !ownOnly || m.isOwn)
     .sort(byKickoff)
   return {
     matches,
