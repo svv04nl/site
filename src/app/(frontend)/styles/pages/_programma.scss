@@ -373,6 +373,9 @@
   col.col-score {
     width: 110px;
   }
+  col.col-kind {
+    width: 130px;
+  }
   col.col-home {
     width: 26%;
   }
@@ -634,13 +637,7 @@
   margin-top: 2rem;
 }
 
-// The kind of a match under its time or score in the table.
-.league-schedule-time .match-kind,
-.league-schedule-score .match-kind {
-  display: table;
-  margin-top: 0.3rem;
-}
-
-.league-schedule-score .match-kind {
-  margin-inline: auto;
+// The kind of a match, in its own column of the table.
+.league-schedule-kind .match-kind {
+  display: inline-block;
 }

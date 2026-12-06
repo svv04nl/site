@@ -8,7 +8,7 @@ import ClubLogo from '@/components/ClubLogo'
 import MatchCard, { KindLabel } from '@/components/ui/MatchCard'
 import LoadingSpinner from '@/components/ui/LoadingSpinner'
 import { cancellationLabel } from '@/lib/clubdata/cancellation'
-import { groupByDay } from '@/lib/clubdata/transform'
+import { groupByDay, type MatchKind } from '@/lib/clubdata/transform'
 import {
   isResult,
   matchCardProps,
@@ -38,7 +38,16 @@ function TeamCell({
   )
 }
 
-/** A programma row: time and kind, home, away, venue (or the cancellation). */
+/** The kind of a match in its own column. */
+function KindCell({ kind }: { kind?: MatchKind }) {
+  return (
+    <td className="league-schedule-kind">
+      <KindLabel kind={kind} />
+    </td>
+  )
+}
+
+/** A programma row: time, kind, home, away, venue (or the cancellation). */
 function ProgrammaRow({ m }: { m: Exclude<ListMatch, { score: string }> }) {
   const cancelled = cancellationLabel(m.status)
   return (
@@ -47,8 +56,8 @@ function ProgrammaRow({ m }: { m: Exclude<ListMatch, { score: string }> }) {
         <Link href={matchHref(m)} className="league-row-link" onClick={(e) => e.stopPropagation()}>
           {cancelled ? <s>{m.time}</s> : m.time}
         </Link>
-        <KindLabel kind={m.kind} />
       </td>
+      <KindCell kind={m.kind} />
       <td>
         <TeamCell name={m.homeTeam} clubcode={m.homeTeamRelatiecode} own={m.isOwnHome} />
       </td>
@@ -62,11 +71,12 @@ function ProgrammaRow({ m }: { m: Exclude<ListMatch, { score: string }> }) {
   )
 }
 
-/** A results row: home with its logo next to the score, the score and kind, away. */
+/** A results row: kind, home with its logo next to the score, the score, away. */
 function ResultRow({ m }: { m: Extract<ListMatch, { score: string }> }) {
   const text = resultText(m)
   return (
     <>
+      <KindCell kind={m.kind} />
       <td className="league-results-home">
         <TeamCell
           name={m.homeTeam}
@@ -81,7 +91,6 @@ function ResultRow({ m }: { m: Extract<ListMatch, { score: string }> }) {
         <Link href={matchHref(m)} className="league-row-link" onClick={(e) => e.stopPropagation()}>
           {text}
         </Link>
-        <KindLabel kind={m.kind} />
       </td>
       <td>
         <TeamCell name={m.awayTeam} clubcode={m.awayTeamRelatiecode} own={m.isOwnAway} />
@@ -95,6 +104,7 @@ const COLUMNS = {
     <>
       <colgroup>
         <col className="col-time" />
+        <col className="col-kind" />
         <col className="col-home" />
         <col className="col-away" />
         <col className="col-venue" />
@@ -102,6 +112,7 @@ const COLUMNS = {
       <thead>
         <tr>
           <th>Tijd</th>
+          <th>Soort</th>
           <th>Thuisteam</th>
           <th>Uitteam</th>
           <th>Accommodatie</th>
@@ -112,12 +123,14 @@ const COLUMNS = {
   uitslagen: (
     <>
       <colgroup>
+        <col className="col-kind" />
         <col />
         <col className="col-score" />
         <col />
       </colgroup>
       <thead>
         <tr>
+          <th>Soort</th>
           <th className="league-results-th-home">Thuisteam</th>
           <th className="league-schedule-th-score">Uitslag</th>
           <th>Uitteam</th>
