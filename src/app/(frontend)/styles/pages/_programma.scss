@@ -285,7 +285,11 @@
 }
 
 .league-fase-select {
-  background: var(--color-white);
+  // The small grey triangle of the contact form instead of the browser's own arrow.
+  appearance: none;
+  background: var(--color-white)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5'%3E%3Cpath d='M0 0h8L4 5z' fill='%23999'/%3E%3C/svg%3E")
+    no-repeat right 0.875rem center;
   border: 1px solid #ddd;
   border-radius: 6px;
   box-sizing: border-box;
@@ -296,15 +300,16 @@
   font-weight: 700;
   height: 2.125rem;
   letter-spacing: 0.04em;
-  padding: 0 0.75rem;
+  padding: 0 2.25rem 0 0.75rem;
   text-transform: uppercase;
 
   @media screen and (max-width: $breakpoint-mobile-lg) {
     width: 100%;
   }
 
-  // One choice only: shown for the layout, nothing to pick.
+  // One choice only: shown for the layout, nothing to pick, so no arrow.
   &:disabled {
+    background-image: none;
     cursor: default;
     opacity: 1;
   }
