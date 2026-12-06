@@ -12,7 +12,7 @@ export default function TeamRoster({ data, playersOnly = false }: Props) {
 
   return (
     <div className="card-selection card">
-      {players.length > 0 && (
+      {(players.length > 0 || hiddenCount > 0) && (
         <section className="team-selection-group">
           <h3 className="team-selection-role">Spelers</h3>
           <ul className="team-selection-list">

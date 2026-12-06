@@ -27,7 +27,23 @@
     grid-template-columns: repeat(2, 1fr);
   }
 
-  @media (max-width: $breakpoint-mobile) {
+  // Phone: a compact row per team, small photo on the left and the name next to it.
+  @media (max-width: $breakpoint-mobile-lg) {
+    gap: 0.625rem;
     grid-template-columns: 1fr;
+
+    .card-team {
+      align-items: center;
+      flex-direction: row;
+    }
+
+    .card-team-img-wrap {
+      flex-shrink: 0;
+      width: 6.5rem;
+    }
+
+    .card-team-body {
+      padding: 0.5rem 0.875rem;
+    }
   }
 }

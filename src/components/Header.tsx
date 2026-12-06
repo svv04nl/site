@@ -122,6 +122,20 @@ export default function Header({
     setOpenSubmenu(null)
   }
 
+  // Lock the page while the mobile menu is open, so a swipe scrolls the menu and not the page behind it.
+  useEffect(() => {
+    if (!mobileOpen) {
+      return
+    }
+    const html = document.documentElement
+    const previous = [html.style.overflow, document.body.style.overflow]
+    html.style.overflow = 'hidden'
+    document.body.style.overflow = 'hidden'
+    return () => {
+      ;[html.style.overflow, document.body.style.overflow] = previous
+    }
+  }, [mobileOpen])
+
   // Cmd/Ctrl+K opens search from anywhere; Escape closes it. With the assistant on, the
   // assistant takes over both (see AssistantProvider).
   useEffect(() => {
