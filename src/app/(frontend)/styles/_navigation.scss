@@ -123,8 +123,12 @@
     border-top: 1px solid #eee;
     display: none;
 
+    // Scrolls on its own below the sticky bar; the page behind is locked (Header.tsx).
     &.is-open {
       display: block;
+      max-height: calc(100dvh - var(--mainbar-height));
+      overflow-y: auto;
+      overscroll-behavior: contain;
     }
   }
 
