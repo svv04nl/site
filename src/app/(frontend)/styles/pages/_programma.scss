@@ -14,13 +14,6 @@
   margin-bottom: 1.5rem;
 }
 
-// /programma/uitslagen: "Meer laden" under the results.
-.club-results-more {
-  display: flex;
-  justify-content: center;
-  margin-top: 0.5rem;
-}
-
 // Uitslagen / Programma and "Zet in mijn agenda", right of the switch; full width on a phone.
 .programma-actions {
   display: flex;
@@ -96,26 +89,6 @@
 
 .league-content {
   padding: var(--container-padding);
-}
-
-.league-no-standings {
-  padding: 3rem 1rem;
-  text-align: center;
-}
-
-.league-no-standings-title {
-  font-family: var(--font-heading);
-  font-size: clamp(1.4rem, 3vw, 1.75rem);
-  font-weight: 700;
-  margin: 0 0 1.25rem;
-}
-
-.league-no-standings-body {
-  color: #555;
-  font-size: 1rem;
-  line-height: 1.6;
-  margin: 0 auto;
-  max-width: 480px;
 }
 
 .league-empty {
@@ -294,25 +267,32 @@
   -webkit-overflow-scrolling: touch;
 }
 
+// Table or cards by the width of the list itself, not the screen: on a team page the list sits
+// in a narrower column next to the sidebar.
 .schedule--table-on-desktop {
+  container-type: inline-size;
+
   .card-match-list {
     display: none;
 
-    @media (max-width: $breakpoint-medium) {
+    @container (max-width: 760px) {
       display: flex;
     }
   }
 
-  // Below the breakpoint the matches are shown as cards instead of the table.
   .league-week-table-wrap {
-    @media (max-width: $breakpoint-medium) {
+    @container (max-width: 760px) {
       display: none;
     }
   }
 }
 
 .league-fase-select {
-  background: var(--color-white);
+  // The small grey triangle of the contact form instead of the browser's own arrow.
+  appearance: none;
+  background: var(--color-white)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5'%3E%3Cpath d='M0 0h8L4 5z' fill='%23999'/%3E%3C/svg%3E")
+    no-repeat right 0.875rem center;
   border: 1px solid #ddd;
   border-radius: 6px;
   box-sizing: border-box;
@@ -323,11 +303,18 @@
   font-weight: 700;
   height: 2.125rem;
   letter-spacing: 0.04em;
-  padding: 0 0.75rem;
+  padding: 0 2.25rem 0 0.75rem;
   text-transform: uppercase;
 
   @media screen and (max-width: $breakpoint-mobile-lg) {
     width: 100%;
+  }
+
+  // One choice only: shown for the layout, nothing to pick, so no arrow.
+  &:disabled {
+    background-image: none;
+    cursor: default;
+    opacity: 1;
   }
 }
 
@@ -380,12 +367,6 @@
   }
 }
 
-.league-week-group {
-  & + & {
-    margin-top: 3rem;
-  }
-}
-
 .league-week-title {
   font-family: var(--font-heading);
   font-size: 1.25rem;
@@ -403,11 +384,11 @@
   col.col-time {
     width: 90px;
   }
-  col.col-date {
-    width: 140px;
-  }
   col.col-score {
     width: 110px;
+  }
+  col.col-kind {
+    width: 130px;
   }
   col.col-home {
     width: 26%;
@@ -447,12 +428,6 @@
   tr:nth-child(even) td {
     background: #f9f9f9;
   }
-}
-
-.league-schedule-th-team {
-  align-items: center;
-  display: inline-flex;
-  gap: 0.35rem;
 }
 
 .league-schedule-team-cell {
@@ -509,17 +484,6 @@
   font-size: 0.875rem;
 }
 
-.league-schedule-day-row td {
-  background: #f3f3f3 !important;
-  color: var(--color-dark);
-  font-family: var(--font-heading);
-  font-size: 1rem;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  padding: 0.65rem 0.75rem;
-  text-transform: uppercase;
-}
-
 .league-day-title {
   color: var(--color-dark);
   font-family: var(--font-heading);
@@ -531,26 +495,6 @@
 
   &:first-child {
     margin-top: 0;
-  }
-}
-
-// One day of results (heading + table, or cards on small screens).
-.league-results-day {
-  & + & {
-    margin-top: 2rem;
-  }
-}
-
-.league-day-group {
-  & + & {
-    margin-top: 2rem;
-  }
-
-  // Wraps a desktop-table day heading + its table — hide the whole group on
-  // mobile, not just the table, otherwise the heading is left behind and
-  // duplicates the one rendered inside .card-match-list below.
-  @media (max-width: $breakpoint-medium) {
-    display: none;
   }
 }
 
@@ -687,4 +631,27 @@
   &.is-loading {
     opacity: 0.5;
   }
+}
+
+// ─── Match list (MatchList) ──────────────────────────────────────────────────
+
+.match-list__day {
+  & + & {
+    margin-top: 2rem;
+  }
+
+  .league-day-title {
+    margin-top: 0;
+  }
+}
+
+.match-list__more {
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+// The kind of a match, in its own column of the table.
+.league-schedule-kind .match-kind {
+  display: inline-block;
 }

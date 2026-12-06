@@ -1,27 +1,12 @@
 import React from 'react'
 import Link from 'next/link'
 import { cancellationLabel } from '@/lib/clubdata/cancellation'
+import type { MatchCardProps } from '@/lib/clubdata/match-card'
+import { KIND_LABEL, type MatchKind } from '@/lib/clubdata/transform'
 
-type Props = {
-  /** Omit when the card sits under a heading that already shows the day. */
-  date?: string
-  homeTeam: string
-  awayTeam: string
-  homeTeamRelatiecode?: string
-  awayTeamRelatiecode?: string
-  isOwnHome?: boolean
-  isOwnAway?: boolean
-  isOwn?: boolean
-  time?: string
-  score?: string
-  venue?: string
-  status?: string
-  /** Small line under the home / away club, e.g. "Kleedkamer 3". */
-  homeNote?: string
-  awayNote?: string
-  /** "Thuis" or "Uit". Derived from isOwnHome/isOwnAway when omitted. */
-  location?: 'Thuis' | 'Uit' | null
-  href?: string
+/** "Competitie", "Beker" or "Oefenwedstrijd": on match cards and in the match list tables. */
+export function KindLabel({ kind }: { kind?: MatchKind }) {
+  return kind ? <span className={`match-kind match-kind--${kind}`}>{KIND_LABEL[kind]}</span> : null
 }
 
 // First two letters of the first word, for clubs without a logo.
@@ -78,11 +63,10 @@ export default function MatchCard({
   status,
   homeNote,
   awayNote,
-  location,
+  kind,
   href,
-}: Props) {
+}: MatchCardProps) {
   const centerLabel = score ?? time ?? ''
-  const where = location !== undefined ? location : isOwnHome ? 'Thuis' : isOwnAway ? 'Uit' : null
   // A cancelled match keeps its card, greyed out, with the time struck through and a red label.
   const cancelled = cancellationLabel(status)
   const showStatus = !cancelled && status && status !== 'Te spelen' && status !== 'Uitgespeeld'
@@ -101,8 +85,8 @@ export default function MatchCard({
             {cancelled && !score ? <s>{centerLabel}</s> : centerLabel}
           </div>
         )}
+        <KindLabel kind={kind} />
         {cancelled && <span className="match-status-chip">{cancelled}</span>}
-        {where && <span className="match-card-location">{where}</span>}
         {(venue || showStatus) && (
           <div className="match-card-meta">
             {venue && <span>{venue}</span>}

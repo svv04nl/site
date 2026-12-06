@@ -8,17 +8,26 @@ import {
   resultsQuery,
   teamPoulesQuery,
   teamResultsQuery,
+  teamScheduleQuery,
 } from '@/lib/clubdata/queries'
 import { cancellationLabel } from '@/lib/clubdata/cancellation'
-import { uniqueMatches, type ResultMatch } from '@/lib/clubdata/transform'
+import { uniqueMatches, type MatchKind, type ResultMatch } from '@/lib/clubdata/transform'
 import type { FilterOption } from '@/components/ui/FilterToggle'
 import type { PouleInfo } from '@/lib/clubdata/types'
 
-/** The filter on a team's lists: every match in the poule, or only ours. */
+/** The filter on a team's lists, with one poule chosen: only our matches, or the whole poule. */
 export const OWN_FILTER: FilterOption<boolean>[] = [
-  { value: false, label: 'Alle wedstrijden' },
-  { value: true, label: 'Eigen club' },
+  { value: true, label: 'Ons team' },
+  { value: false, label: 'Hele poule' },
 ]
+
+/** A cup poule's matches are cup matches, whatever their own fields say. */
+function withKind<M extends { kind?: MatchKind }>(matches: M[] | undefined, cup: boolean): M[] {
+  return cup ? (matches ?? []).map((m) => ({ ...m, kind: 'beker' as const })) : (matches ?? [])
+}
+
+const byKickoff = (a: { dayKey: string; time?: string }, b: { dayKey: string; time?: string }) =>
+  `${a.dayKey} ${a.time ?? ''}`.localeCompare(`${b.dayKey} ${b.time ?? ''}`)
 
 const faseNumber = (klasse: string) => {
   const match = klasse.match(/\((\d+)[a-z]*\s+fase\)/i)
@@ -74,7 +83,7 @@ export function seasonStartKey(now = new Date()): string {
  * Our played matches this season, newest first: competition, cup and (when the bond lists them)
  * friendlies. The poule lists go first, so a match keeps the kind its poule gives it.
  */
-export function useOwnResults(teamcode: number | null) {
+export function useOwnResults(teamcode: number | null, { ownOnly = true } = {}) {
   const { regularPoules, cupPoules, isLoading: poulesLoading } = useTeamPoules(teamcode)
   const queries = useQueries({
     queries: [
@@ -89,7 +98,7 @@ export function useOwnResults(teamcode: number | null) {
     ...queries.flatMap((q) => q.data ?? []),
     ...(teamQuery.data ?? []),
   ])
-    .filter((m) => m.isOwn && m.dayKey >= start && parseScore(m.score))
+    .filter((m) => (!ownOnly || m.isOwn) && m.dayKey >= start && parseScore(m.score))
     .filter((m) => !cancellationLabel(m.status))
     .sort((a, b) => b.dayKey.localeCompare(a.dayKey))
   return {
@@ -151,4 +160,57 @@ export function useTeamClass(teamcode: number | null) {
     klasse: currentPoule?.klasse ?? '',
     speeldag: day ? day.charAt(0).toUpperCase() + day.slice(1).toLowerCase() : '',
   }
+}
+
+/**
+ * Our matches still to play (`ownOnly: false`: every match in our poules): every poule
+ * (competition and cup) plus the team's own list, which also holds the friendlies. The poule
+ * lists go first, so a cup match keeps its kind.
+ */
+export function useOwnSchedule(teamcode: number | null, { ownOnly = true } = {}) {
+  const { regularPoules, cupPoules, isLoading: poulesLoading } = useTeamPoules(teamcode)
+  const poules = [...regularPoules, ...cupPoules]
+  const queries = useQueries({
+    queries: poules.map((p) => pouleScheduleQuery(p.poulecode, teamcode ?? 0)),
+  })
+  const teamQuery = useQuery(teamScheduleQuery(teamcode))
+  const matches = uniqueMatches([
+    ...queries.flatMap((q, i) => withKind(q.data, i >= regularPoules.length)),
+    ...(teamQuery.data ?? []),
+  ])
+    .filter((m) => !ownOnly || m.isOwn)
+    .sort(byKickoff)
+  return {
+    matches,
+    isLoading: poulesLoading || teamQuery.isLoading || queries.some((q) => q.isLoading),
+    isError: queries.length > 0 && queries.every((q) => q.isError),
+  }
+}
+
+/** Every match of one poule: its programma or its results, cup matches marked as such. */
+export function usePouleMatches(
+  variant: 'programma' | 'uitslagen',
+  poulecode: number | undefined,
+  isCup: boolean,
+  teamcode: number | null,
+) {
+  const schedule = useQuery({
+    ...pouleScheduleQuery(poulecode ?? 0, teamcode ?? 0),
+    enabled: variant === 'programma' && !!poulecode,
+  })
+  const results = useQuery({
+    ...resultsQuery(poulecode),
+    enabled: variant === 'uitslagen' && !isCup && !!poulecode,
+  })
+  const cupResults = useQuery({
+    ...cupResultsQuery(poulecode),
+    enabled: variant === 'uitslagen' && isCup && !!poulecode,
+  })
+  const query = variant === 'programma' ? schedule : isCup ? cupResults : results
+  const start = seasonStartKey()
+  const matches =
+    variant === 'programma'
+      ? withKind(schedule.data, isCup).sort(byKickoff)
+      : (query.data ?? []).filter((m) => m.dayKey >= start)
+  return { matches, isLoading: query.isLoading, isError: query.isError }
 }

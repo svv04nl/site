@@ -6,11 +6,9 @@ import {
   transformLineup,
   transformResults,
   transformTeamRoster,
-  transformNextMatch,
 } from '@/lib/clubdata/transform'
 import { CLUB_RELATIECODE } from '@/lib/clubdata/config'
 import type {
-  RawWedstrijdEvenement,
   RawProgrammaResponse,
   RawPoulestandResponse,
   RawPeriodestandResponse,
@@ -24,7 +22,6 @@ import type {
   PouleInfo,
   RawWedstrijdInformatie as RawGameInfoResponse,
   RawWedstrijdSpelersResponse as RawGamePlayersResponse,
-  RawWedstrijdEvenementenResponse,
   RawActiviteitenResponse,
 } from '@/lib/clubdata/types'
 
@@ -252,7 +249,9 @@ export const nextMatchQuery = (teamcode: number | null, maxDays = 365) => ({
       aantaldagen: String(maxDays),
       aantalregels: '1',
     })
-    return transformNextMatch(raw, Number(teamcode))
+    // The team's own match first (the list can hold a match of another team of the club).
+    const matches = transformSchedule(raw, CLUB_RELATIECODE, Number(teamcode))
+    return matches.find((m) => m.isOwn) ?? matches[0] ?? null
   },
   enabled: !!teamcode,
   staleTime: STALE_TIME,
@@ -319,8 +318,8 @@ export const activiteitenQuery = (aantaldagen = 365, { fresh = false } = {}) => 
   staleTime: STALE_TIME,
 })
 
-/** How many weeks /programma/uitslagen can show: one at first, then one more per "Meer laden". */
-export const CLUB_RESULTS_WEEKS = 3
+/** How many weeks /programma/uitslagen can show: three at first, three more per "Meer laden". */
+export const CLUB_RESULTS_WEEKS = 12
 
 /**
  * Results of the whole club, one week per request so the first one is quick. Week 1 also takes
@@ -351,26 +350,6 @@ export const clubScheduleQuery = (filter: 'thuis' | 'uit' | 'alles') => ({
       uit: filter !== 'thuis' ? 'ja' : 'nee',
     })
     return transformSchedule(raw, CLUB_RELATIECODE)
-  },
-  staleTime: STALE_TIME,
-})
-
-/**
- * Goals and cards of one played match (wedstrijd-statistieken). Not every competition fills
- * them in, and the endpoint can fail for an old match: then the list is empty and the result
- * card shows only the score.
- */
-export const matchEventsQuery = (wedstrijdcode: number) => ({
-  queryKey: ['match-events', wedstrijdcode] as const,
-  queryFn: async (): Promise<RawWedstrijdEvenement[]> => {
-    try {
-      const raw = await fetchClubData<unknown>('wedstrijd-statistieken', {
-        wedstrijdcode: String(wedstrijdcode),
-      })
-      return Array.isArray(raw) ? (raw as RawWedstrijdEvenement[]) : []
-    } catch {
-      return []
-    }
   },
   staleTime: STALE_TIME,
 })

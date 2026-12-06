@@ -1,4 +1,4 @@
-import { parse, parseISO, isValid, startOfISOWeek, addDays, format, getISOWeek } from 'date-fns'
+import { parse, parseISO, isValid, startOfISOWeek, addDays, format } from 'date-fns'
 import { nl } from 'date-fns/locale'
 import type {
   RawProgrammaResponse,
@@ -9,7 +9,6 @@ import type {
   RawPouleUitslagenResponse,
   StandingRow,
 } from './types'
-import type { MatchData } from '@/components/NextMatchCard'
 
 // ─── Date utilities ───────────────────────────────────────────────────────────
 
@@ -49,52 +48,14 @@ function getMondayKey(date: Date): string {
   return format(startOfISOWeek(date), 'yyyy-MM-dd')
 }
 
+/** "za 5 dec": the date on a match card. */
 function formatDisplayDate(d: Date): string {
-  return format(d, 'EEE d MMMM', { locale: nl })
+  return format(d, 'EEE d MMM', { locale: nl })
 }
 
 function formatDayLabel(d: Date): string {
   const label = format(d, 'EEEE d MMMM yyyy', { locale: nl })
   return label.charAt(0).toUpperCase() + label.slice(1)
-}
-
-// ─── Next match ───────────────────────────────────────────────────────────────
-
-export function transformNextMatch(raw: RawProgrammaResponse, teamcode: number): MatchData | null {
-  const match = raw.find((m) => m.eigenteam === 'true') ?? raw[0]
-  if (!match) {
-    return null
-  }
-
-  const isHome = match.thuisteamid === teamcode
-
-  const matchDate = parseDateStr(match.wedstrijddatum) ?? parseDateStr(match.datum)
-  const displayDate = matchDate
-    ? format(matchDate, 'EEE d MMMM', { locale: nl })
-    : (match.datum ?? '')
-  const displayDateShort = matchDate
-    ? format(matchDate, 'EEE d MMM', { locale: nl })
-    : (match.datum ?? '')
-
-  return {
-    date: displayDate,
-    dateShort: displayDateShort,
-    dateISO: matchDate ? matchDate.toISOString() : undefined,
-    time: match.aanvangstijd, // "10:30"
-    matchCode: match.wedstrijdcode,
-    homeTeam: {
-      name: match.thuisteam,
-      clubRelatiecode: match.thuisteamclubrelatiecode || undefined,
-      isOwn: isHome,
-      location: 'Thuis',
-    },
-    awayTeam: {
-      name: match.uitteam,
-      clubRelatiecode: match.uitteamclubrelatiecode || undefined,
-      isOwn: !isHome,
-      location: 'Uit',
-    },
-  }
 }
 
 // ─── Team roster ──────────────────────────────────────────────────────────────
@@ -177,14 +138,6 @@ export type ScheduleMatch = {
   dayKey: string // "YYYY-MM-DD"
 }
 
-export type ScheduleDayGroup = DayGroup<ScheduleMatch>
-
-export type ScheduleWeekGroup = {
-  weekKey: string
-  label: string
-  days: ScheduleDayGroup[]
-}
-
 export function transformSchedule(
   raw: RawProgrammaResponse,
   clubRelatiecode: string,
@@ -261,25 +214,6 @@ export function groupByDay<M extends { dayKey: string }>(
 export function uniqueMatches<M extends { matchCode: number }>(matches: M[]): M[] {
   const seen = new Set<number>()
   return matches.filter((m) => !seen.has(m.matchCode) && Boolean(seen.add(m.matchCode)))
-}
-
-export function groupScheduleByWeek(matches: ScheduleMatch[]): ScheduleWeekGroup[] {
-  const map = new Map<string, ScheduleMatch[]>()
-
-  for (const m of matches) {
-    if (!map.has(m.weekKey)) {
-      map.set(m.weekKey, [])
-    }
-    map.get(m.weekKey)!.push(m)
-  }
-
-  return Array.from(map.entries())
-    .sort(([a], [b]) => a.localeCompare(b))
-    .map(([weekKey, wMatches]) => ({
-      weekKey,
-      label: `Week ${getISOWeek(parse(weekKey, 'yyyy-MM-dd', new Date()))}`,
-      days: groupByDay(wMatches),
-    }))
 }
 
 export type ScheduleRange = 'vandaag' | 'deze-week' | 'volgende-week'
@@ -386,8 +320,9 @@ export function transformLineup(raw: RawPouleIndelingResponse): LineupEntry[] {
 /** Competition, cup or friendly. Unknown from pouleuitslagen, so the poule decides there. */
 export type MatchKind = 'competitie' | 'beker' | 'oefen'
 
-/** The label a match card shows for its kind; a competition match gets none (yet). */
-export const KIND_LABEL: Partial<Record<MatchKind, string>> = {
+/** The label every match shows for its kind. */
+export const KIND_LABEL: Record<MatchKind, string> = {
+  competitie: 'Competitie',
   beker: 'Beker',
   oefen: 'Oefenwedstrijd',
 }

@@ -3,11 +3,11 @@
 import React, { useMemo, useState } from 'react'
 import Link from 'next/link'
 import { useQueries } from '@tanstack/react-query'
-import { groupByDay, type ResultMatch } from '@/lib/clubdata/transform'
+import { uniqueMatches } from '@/lib/clubdata/transform'
+import { PAGE_WEEKS } from '@/lib/clubdata/paging'
 import { CLUB_RESULTS_WEEKS, clubResultsQuery } from '@/lib/clubdata/queries'
-import ResultsList from '@/components/ui/ResultsList'
+import MatchList, { MoreButton } from '@/components/ui/MatchList'
 import FilterToggle, { type FilterOption } from '@/components/ui/FilterToggle'
-import LoadingSpinner from '@/components/ui/LoadingSpinner'
 
 type Filter = 'thuis' | 'uit' | 'alles'
 
@@ -23,7 +23,7 @@ const FILTERS: FilterOption<Filter>[] = [
  */
 export default function ClubResults() {
   const [filter, setFilter] = useState<Filter>('alles')
-  const [weeks, setWeeks] = useState(1)
+  const [weeks, setWeeks] = useState(PAGE_WEEKS)
 
   const queries = useQueries({
     queries: Array.from({ length: weeks }, (_, i) => clubResultsQuery(filter, i + 1)),
@@ -33,17 +33,13 @@ export default function ClubResults() {
   const isError = queries[0]?.isError ?? false
 
   const dataKey = queries.map((q) => q.dataUpdatedAt).join(',')
-  const dayGroups = useMemo(() => {
-    const byCode = new Map<string, ResultMatch>()
-    for (const q of queries) {
-      for (const m of q.data ?? []) {
-        byCode.set(String(m.matchCode), m)
-      }
-    }
-    return groupByDay([...byCode.values()], 'desc')
+  // The weekly windows overlap a little; one match per code.
+  const matches = useMemo(
+    () => uniqueMatches(queries.flatMap((q) => q.data ?? [])),
     // dataKey changes whenever one of the weeks has new data.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [dataKey])
+    [dataKey],
+  )
 
   return (
     <div className="programma-section">
@@ -62,36 +58,24 @@ export default function ClubResults() {
         </p>
       )}
 
-      {!isError &&
-        (firstLoading ? (
-          <LoadingSpinner />
-        ) : (
-          <>
-            {dayGroups.length === 0 && !moreLoading && (
-              <p className="league-empty">Geen uitslagen in deze periode.</p>
-            )}
-            {dayGroups.map((group) => (
-              <div key={group.dayKey} className="league-results-day">
-                {group.label && <h2 className="league-day-title">{group.label}</h2>}
-                <ResultsList matches={group.matches} />
-              </div>
-            ))}
-            <div className="club-results-more">
-              {weeks < CLUB_RESULTS_WEEKS || moreLoading ? (
-                <button
-                  type="button"
-                  className="btn btn--outline-dark"
-                  onClick={() => setWeeks((w) => Math.min(w + 1, CLUB_RESULTS_WEEKS))}
-                  disabled={moreLoading}
-                >
-                  {moreLoading ? 'Laden…' : 'Meer laden'}
-                </button>
-              ) : (
-                <p className="league-empty">Oudere uitslagen vind je op de pagina van elk team.</p>
-              )}
-            </div>
-          </>
-        ))}
+      {!isError && (
+        <MatchList
+          matches={matches}
+          variant="uitslagen"
+          isLoading={firstLoading}
+          emptyMessage="Geen uitslagen in deze periode."
+          footer={
+            weeks < CLUB_RESULTS_WEEKS || moreLoading ? (
+              <MoreButton
+                loading={moreLoading}
+                onClick={() => setWeeks((w) => Math.min(w + PAGE_WEEKS, CLUB_RESULTS_WEEKS))}
+              />
+            ) : (
+              <p className="league-empty">Oudere uitslagen vind je op de pagina van elk team.</p>
+            )
+          }
+        />
+      )}
     </div>
   )
 }
