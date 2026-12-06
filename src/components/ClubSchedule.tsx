@@ -17,9 +17,16 @@ import {
   type CancellationTestMode,
 } from '@/lib/clubdata/cancellation'
 import ScheduleWeekGroups from '@/components/ui/ScheduleWeekGroups'
+import FilterToggle, { type FilterOption } from '@/components/ui/FilterToggle'
 import ProgramCalendarButton from '@/components/ProgramCalendarButton'
 
 type Filter = 'thuis' | 'uit' | 'alles'
+
+const FILTERS: FilterOption<Filter>[] = [
+  { value: 'thuis', label: 'Thuis' },
+  { value: 'uit', label: 'Uit' },
+  { value: 'alles', label: 'Alle wedstrijden' },
+]
 
 type Props = {
   range?: ScheduleRange
@@ -48,29 +55,7 @@ export default function ClubSchedule({ range, emptyMessage }: Props) {
   return (
     <div className="programma-section">
       <div className="programma-controls">
-        <div className="league-filter-toggle">
-          <button
-            className={`league-filter-btn${filter === 'thuis' ? ' is-active' : ''}`}
-            onClick={() => setFilter('thuis')}
-            type="button"
-          >
-            Thuis
-          </button>
-          <button
-            className={`league-filter-btn${filter === 'uit' ? ' is-active' : ''}`}
-            onClick={() => setFilter('uit')}
-            type="button"
-          >
-            Uit
-          </button>
-          <button
-            className={`league-filter-btn${filter === 'alles' ? ' is-active' : ''}`}
-            onClick={() => setFilter('alles')}
-            type="button"
-          >
-            Alle wedstrijden
-          </button>
-        </div>
+        <FilterToggle options={FILTERS} value={filter} onChange={setFilter} />
         <div className="programma-actions">
           <Link href="/programma/uitslagen" className="btn btn--outline-dark">
             Uitslagen

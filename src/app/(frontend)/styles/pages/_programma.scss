@@ -679,3 +679,12 @@
     }
   }
 }
+
+// A list or table that stays visible, faded, while newer data loads.
+.loading-fade {
+  transition: opacity 0.15s;
+
+  &.is-loading {
+    opacity: 0.5;
+  }
+}

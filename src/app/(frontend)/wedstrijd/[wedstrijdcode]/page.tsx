@@ -27,6 +27,7 @@ import { CLUB_RELATIECODE } from '@/lib/clubdata/config'
 import { SITE_URL } from '@/lib/app-api/config'
 import { useClientValue } from '@/lib/use-client-value'
 import type { RawWedstrijdSpeler } from '@/lib/clubdata/types'
+import LoadingSpinner from '@/components/ui/LoadingSpinner'
 
 function parseDateStr(s: string): Date | null {
   if (!s) {
@@ -115,11 +116,7 @@ export default function WedstrijdDetailPage() {
       />
 
       <div className="page-inner">
-        {isLoading && (
-          <div className="schedule-loading" aria-label="Laden…">
-            <span className="schedule-spinner" />
-          </div>
-        )}
+        {isLoading && <LoadingSpinner />}
 
         {detailQuery.isError && (
           <div className="card" style={{ padding: '2rem' }}>

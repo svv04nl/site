@@ -7,6 +7,8 @@ import type { ScheduleWeekGroup, ScheduleMatch } from '@/lib/clubdata/transform'
 import MatchCard from '@/components/ui/MatchCard'
 import ClubLogo from '@/components/ClubLogo'
 import { cancellationLabel } from '@/lib/clubdata/cancellation'
+import LoadingSpinner from '@/components/ui/LoadingSpinner'
+import cx from 'classnames'
 
 const ShieldIcon = () => (
   <svg
@@ -117,11 +119,7 @@ export default function ScheduleWeekGroups({
   const router = useRouter()
 
   if (isLoading && weekGroups.length === 0) {
-    return (
-      <div className="schedule-loading" aria-label="Laden…">
-        <span className="schedule-spinner" />
-      </div>
-    )
+    return <LoadingSpinner />
   }
 
   if (!isLoading && weekGroups.length === 0) {
@@ -130,8 +128,10 @@ export default function ScheduleWeekGroups({
 
   return (
     <div
-      style={{ opacity: isLoading ? 0.5 : 1, transition: 'opacity 0.15s' }}
-      className={tableOnDesktop ? 'schedule--table-on-desktop' : undefined}
+      className={cx('loading-fade', {
+        'is-loading': isLoading,
+        'schedule--table-on-desktop': tableOnDesktop,
+      })}
     >
       {weekGroups.map((group) => (
         <div key={group.weekKey} className="league-week-group">

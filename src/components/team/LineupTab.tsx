@@ -49,7 +49,7 @@ export default function LineupTab({ poules, initialIndex = 0 }: Props) {
       {isError && <p className="league-error">Gegevens konden niet worden geladen.</p>}
 
       {!isError && entries ? (
-        <div style={{ opacity: isLoading ? 0.5 : 1, transition: 'opacity 0.15s' }}>
+        <div className={cx('loading-fade', { 'is-loading': isLoading })}>
           <table className="league-table league-lineup-table">
             <colgroup>
               <col className="col-pos" />

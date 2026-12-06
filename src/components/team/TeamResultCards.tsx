@@ -3,10 +3,11 @@
 import React, { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { matchEventsQuery } from '@/lib/clubdata/queries'
-import type { ResultMatch } from '@/lib/clubdata/transform'
+import { KIND_LABEL, type ResultMatch } from '@/lib/clubdata/transform'
 import { useTeam } from '@/components/team/TeamContext'
 import MatchCard from '@/components/ui/MatchCard'
 import { useOwnResults } from '@/components/team/team-utils'
+import LoadingSpinner from '@/components/ui/LoadingSpinner'
 
 // Goals and cards come per match from the bond, so a few cards at a time keeps it light.
 const PAGE = 5
@@ -52,12 +53,6 @@ function BallIcon() {
       <path d="M12 7l4 3-1.5 4.5h-5L8 10z" fill="currentColor" />
     </svg>
   )
-}
-
-// A competition match needs no label; cup matches and friendlies get one.
-const KIND_LABEL: Partial<Record<ResultMatch['kind'], string>> = {
-  beker: 'Beker',
-  oefen: 'Oefenwedstrijd',
 }
 
 /** One played match as a card, with our goals and cards under it. Also used in the Beker tab. */
@@ -130,11 +125,7 @@ export default function TeamResultCards() {
     return <p className="league-error">Gegevens konden niet worden geladen.</p>
   }
   if (isLoading && results.length === 0) {
-    return (
-      <div className="schedule-loading" aria-label="Laden…">
-        <span className="schedule-spinner" />
-      </div>
-    )
+    return <LoadingSpinner />
   }
   if (results.length === 0) {
     return <p className="league-empty">Nog geen uitslagen dit seizoen.</p>
