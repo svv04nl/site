@@ -31,7 +31,9 @@ async function authenticateJwt(
     }
     const user = await findUserByEmail(payload, email)
     return user ? { user } : { user: null, reason: 'no_account', email }
-  } catch {
+  } catch (error) {
+    // Expired, wrong audience or a JWKS problem; the reason helps when a connector won't connect.
+    console.warn('MCP: Auth0 token rejected:', error instanceof Error ? error.message : error)
     return { user: null, reason: 'invalid_token' }
   }
 }
