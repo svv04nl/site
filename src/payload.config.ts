@@ -99,6 +99,10 @@ export default buildConfig({
     importMap: {
       baseDir: path.resolve(dirname),
     },
+    components: {
+      beforeLogin: ['/components/admin/Auth0Login#Auth0Login'],
+      logout: { Button: '/components/admin/Auth0Logout#Auth0Logout' },
+    },
   },
   email: resendAdapter({
     defaultFromAddress: 'noreply@svv04.nl',

@@ -61,6 +61,9 @@ Zetten of wijzigen met `pnpm wrangler secret put <NAAM>`.
 | `AI_ASSISTANT_ENABLED` | `true` of `false`                                               |
 | `SITE_ACCESS_CODE`     | Toegangscode voor `/tribune` en `/api/donatie` (Mollie)         |
 | `WHATSAPP_INVITE_URL`  | Uitnodigingslink van de WhatsApp-community (nooit op de site)   |
+| `AUTH0_CLIENT_SECRET`  | Auth0-login voor beheer en MCP (zonder: alleen wachtwoord)      |
+
+`AUTH0_DOMAIN` en `AUTH0_CLIENT_ID` staan als gewone `vars` in `wrangler.jsonc`.
 
 ### GitHub
 
@@ -81,6 +84,7 @@ Environments `Production` en `Preview`.
 | `RESEND_API_KEY`                        | ✓            | ✓                         |
 | `CRON_SECRET`                           |              | ✓                         |
 | `MOLLIE_API_KEY`                        |              | **test**-sleutel          |
+| `AUTH0_CLIENT_SECRET`                   |              | ✓                         |
 | `NEON_API_KEY` (repo, Neon-koppeling)   | ✓            | ✓                         |
 
 Op `main` zijn geen checks verplicht; een PR is wel verplicht, en alleen squash-merges.

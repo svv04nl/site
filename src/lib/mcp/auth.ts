@@ -1,7 +1,53 @@
 import type { Payload } from 'payload'
 import type { User } from '@/payload-types'
+import {
+  auth0Config,
+  EMAIL_CLAIM,
+  EMAIL_VERIFIED_CLAIM,
+  findUserByEmail,
+  verifyAuth0Jwt,
+} from '@/lib/auth0'
 
 const KEYS = 'payload-mcp-api-keys'
+
+export type McpAuth =
+  | { user: User }
+  // no_token: nothing usable sent; invalid_token: rejected; no_account: valid Auth0 login, no Payload user
+  | { user: null; reason: 'no_token' | 'invalid_token' | 'no_account'; email?: string }
+
+const JWT = /^[\w-]+\.[\w-]+\.[\w-]+$/
+
+async function authenticateJwt(
+  payload: Payload,
+  request: Request,
+  token: string,
+): Promise<McpAuth> {
+  const config = auth0Config()!
+  try {
+    const claims = await verifyAuth0Jwt(config, token, `${new URL(request.url).origin}/mcp`)
+    const email = claims[EMAIL_CLAIM]
+    if (typeof email !== 'string' || claims[EMAIL_VERIFIED_CLAIM] !== true) {
+      return { user: null, reason: 'invalid_token' }
+    }
+    const user = await findUserByEmail(payload, email)
+    return user ? { user } : { user: null, reason: 'no_account', email }
+  } catch {
+    return { user: null, reason: 'invalid_token' }
+  }
+}
+
+/** An Auth0 access token (JWT) when Auth0 is configured, otherwise an API key. */
+export async function authenticate(payload: Payload, request: Request): Promise<McpAuth> {
+  const token = /^Bearer\s+(\S+)$/i.exec(request.headers.get('authorization') ?? '')?.[1]
+  if (!token) {
+    return { user: null, reason: 'no_token' }
+  }
+  if (JWT.test(token) && auth0Config()) {
+    return authenticateJwt(payload, request, token)
+  }
+  const user = await authenticateKey(payload, token)
+  return user ? { user } : { user: null, reason: 'invalid_token' }
+}
 
 /**
  * Turns `Authorization: Bearer <key>` into the user the key is linked to, or null.
@@ -9,11 +55,7 @@ const KEYS = 'payload-mcp-api-keys'
  * clears its apiKeyIndex (baseFields/apiKey.js), so a disabled key no longer matches;
  * the enableAPIKey check below is a second guard.
  */
-export async function authenticate(payload: Payload, request: Request): Promise<User | null> {
-  const key = /^Bearer\s+(\S+)$/i.exec(request.headers.get('authorization') ?? '')?.[1]
-  if (!key) {
-    return null
-  }
+async function authenticateKey(payload: Payload, key: string): Promise<User | null> {
   const { user: keyDoc } = await payload.auth({
     headers: new Headers({ Authorization: `${KEYS} API-Key ${key}` }),
   })

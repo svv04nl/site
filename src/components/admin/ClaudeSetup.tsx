@@ -15,9 +15,15 @@ export function ClaudeSetup() {
       >
         <h3 style={{ marginTop: 0 }}>Claude koppelen aan de website</h3>
         <p style={{ marginTop: 0 }}>
-          Met een key kan Claude Desktop (Mac of Windows) nieuws en pagina&apos;s lezen en bewerken.
-          Nieuwe nieuwsberichten worden altijd een concept: publiceren doe je zelf, hier in de
-          admin.
+          <strong>Zonder key:</strong> open in Claude (browser, telefoon of Desktop){' '}
+          <strong>Instellingen &gt; Connectors &gt; Aangepaste connector toevoegen</strong>, vul het
+          adres <code>https://svv04.nl/mcp</code> in en log in met je SVV&apos;04-account. Claude
+          krijgt de rechten van dat account.
+        </p>
+        <p style={{ marginTop: 0 }}>
+          <strong>Alternatief met een key:</strong> met een key kan Claude Desktop (Mac of Windows)
+          nieuws en pagina&apos;s lezen en bewerken. Nieuwe nieuwsberichten worden altijd een
+          concept: publiceren doe je zelf, hier in de admin.
         </p>
         <ol style={{ paddingLeft: '1.25rem', margin: '0 0 0.75rem' }}>
           <li>
@@ -53,8 +59,7 @@ export function ClaudeSetup() {
         </a>
         <p style={{ margin: '0.75rem 0 0', color: 'var(--theme-elevation-500)' }}>
           Key kwijt of iemand stopt? Verwijder de key of zet Enable API Key uit; hij werkt dan
-          meteen niet meer. Werkt alleen in Claude Desktop, niet in claude.ai in de browser of op je
-          telefoon.
+          meteen niet meer. De extensie werkt alleen in Claude Desktop.
         </p>
       </div>
     </div>

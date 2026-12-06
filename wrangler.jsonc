@@ -78,7 +78,13 @@
 
   // Which environment this is: "production" here, "preview" on Previews, unset locally.
   // Read it through isProduction() in src/lib/site-env.ts (replaces Vercel's VERCEL_ENV).
-  "vars": { "SITE_ENV": "production" },
+  // Auth0 (beheerlogin en MCP, zie src/lib/auth0.ts). Domein en client-id zijn openbaar; zonder de
+  // secret AUTH0_CLIENT_SECRET staat de Auth0-login uit en werkt alleen het wachtwoord.
+  "vars": {
+    "SITE_ENV": "production",
+    "AUTH0_DOMAIN": "svv04.eu.auth0.com",
+    "AUTH0_CLIENT_ID": "BQcaqjTb7IseZMZhfmKJ5hMnglKUEGNI",
+  },
 
   // Alle overige instellingen (DATABASE_URL, PAYLOAD_SECRET, ...) zijn secrets: zie
   // docs/cloudflare.md.
@@ -100,6 +106,10 @@
     ],
     "images": { "binding": "IMAGES" },
     "ai": { "binding": "AI", "remote": true },
-    "vars": { "SITE_ENV": "preview" },
+    "vars": {
+      "SITE_ENV": "preview",
+      "AUTH0_DOMAIN": "svv04.eu.auth0.com",
+      "AUTH0_CLIENT_ID": "BQcaqjTb7IseZMZhfmKJ5hMnglKUEGNI",
+    },
   },
 }
