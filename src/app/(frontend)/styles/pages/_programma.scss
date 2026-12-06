@@ -267,18 +267,21 @@
   -webkit-overflow-scrolling: touch;
 }
 
+// Table or cards by the width of the list itself, not the screen: on a team page the list sits
+// in a narrower column next to the sidebar.
 .schedule--table-on-desktop {
+  container-type: inline-size;
+
   .card-match-list {
     display: none;
 
-    @media (max-width: $breakpoint-medium) {
+    @container (max-width: 760px) {
       display: flex;
     }
   }
 
-  // Below the breakpoint the matches are shown as cards instead of the table.
   .league-week-table-wrap {
-    @media (max-width: $breakpoint-medium) {
+    @container (max-width: 760px) {
       display: none;
     }
   }
